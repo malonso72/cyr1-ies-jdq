@@ -39,7 +39,7 @@ function ok(cond, msg) {
   for (const arg of args) {
     const n = parseInt(arg, 10);
     const nn = /b$/.test(arg) ? String(n).padStart(2, '0') + 'b' : String(n).padStart(2, '0');
-    const dibujo = ['12', '14', '15'].includes(arg);
+    const dibujo = ['12', '14', '15', '16', '17', '18', '19'].includes(arg);
     const abs = RAIZ + 's' + nn + '.html';
     const errs = [];
     const vc = new VirtualConsole();
@@ -78,8 +78,7 @@ function ok(cond, msg) {
 
     // SVG accesibles
     const svgs = q('svg');
-    // S17 y S20 son de diseño y presentación: no llevan bloques
-    ok(svgs.length > 0 || n === 17 || n === 20 || dibujo, P + 'no hay ningún SVG de bloques');
+    ok(svgs.length > 0 || dibujo, P + 'no hay ningún SVG de bloques');
     svgs.forEach((s, i) => {
       ok(s.getAttribute('role') === 'img', P + 'svg ' + i + ' sin role=img');
       ok((s.getAttribute('aria-label') || '').length > 15, P + 'svg ' + i + ' sin aria-label útil');
@@ -120,10 +119,10 @@ function ok(cond, msg) {
     }
 
     // «Tu actividad» en apartados: N.1 (la actividad), N.2 (el paso que sigue) y, donde ya
-    // está escrito, N.3 (seudocódigo). La entrega exige todas las partes. Nada de esto en S17–S20.
+    // está escrito, N.3 (seudocódigo). La entrega exige todas las partes. Todas las sesiones.
     const subs = q('.ej-main h3.sub');
     const partes = d.querySelector('.entrega .partes');
-    if (n <= 16) {
+    {
       const hAct = q('.ej-main h2').find(h => /Tu actividad/.test(h.textContent));
       const nAct = hAct ? hAct.querySelector('.h2n').textContent.trim() : '?';
       const etiquetas = subs.map(h => h.querySelector('.subn')?.textContent.trim());
@@ -153,8 +152,6 @@ function ok(cond, msg) {
         ok(q('.logro li').some(li => /apartado \d+\.3/.test(li.textContent)), P + 'falta la línea del apartado .3 en los logros');
         ok(!/\{h\d\}|\{d\d\}|_ |\[\]/.test(d.querySelector('ol.pseudo').textContent), P + 'el seudocódigo tiene huecos sin rellenar');
       }
-    } else {
-      ok(subs.length === 0 && !partes, P + 'el proyecto final no lleva apartados ni línea de partes');
     }
 
     // entrega y navegación

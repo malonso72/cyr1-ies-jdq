@@ -9,7 +9,7 @@ T1 = os.path.join(REPO, 'trimestres', 't1-scratch') + os.sep
 DESTINO = os.path.join(T1, 'sesiones') + os.sep
 
 # Página del cuadernillo que corresponde a cada sesión (verificado con pdftotext).
-# S12-S20 no tienen equivalente: usan las guías de juegos, depuración o proyecto final.
+# S12-S20 no tienen equivalente: usan las guías de juegos o son de depuración.
 CUADERNILLO = {1: 4, 2: 7, 3: 9, 4: 10, 5: 11, 6: 12,
                7: 13, 8: 14, 9: 15, 10: 16, 11: 17}
 
@@ -25,7 +25,7 @@ def escribir(num, html):
     print('  %s.html  %6d bytes' % (stem, len(html)))
 
 
-# Las tres bases del proyecto final viven en trimestres/t1-scratch/juegos/
+# Los juegos de ampliación viven en trimestres/t1-scratch/juegos/
 DESTINO_JUEGOS = os.path.join(T1, 'juegos') + os.sep
 
 

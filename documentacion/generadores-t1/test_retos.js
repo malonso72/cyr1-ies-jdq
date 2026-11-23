@@ -89,9 +89,9 @@ const PRUEBAS = {
     const st = vm.runtime.getTargetForStage(); Object.values(st.variables).find(v => v.name === 'Tiempo').value = 0;
     await dormir(1300); ok(!p.visible, 's13: el escarabajo no se esconde al acabar el tiempo');
   },
-  16: async ({ obj, dice, tecla }) => {
+  20: async ({ obj, dice, tecla }) => {
     const p = obj('Ballerina'); tecla('b'); await dormir(2600);
-    ok(dice(p) === '¡Fin!', 's17 (arreglado): ' + dice(p));
+    ok(dice(p) === '¡Fin!', 's20 (arreglado): ' + dice(p));
   },
 };
 

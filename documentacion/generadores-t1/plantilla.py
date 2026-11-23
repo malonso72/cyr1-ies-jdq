@@ -462,7 +462,7 @@ def pagina(num, titulo, desc, consigue, secciones, entrega=None,
 
 
 # ------------------------------------------------------------------ página de juego
-# Las tres bases del proyecto final viven en trimestres/t1-scratch/juegos/ y usan el
+# Los juegos de ampliación viven en trimestres/t1-scratch/juegos/ y usan el
 # mismo esqueleto que una sesión: misma profundidad de rutas, mismo CSS y mismo JS de
 # la pregunta. Sólo cambian el hero, la barra de navegación y la entrega.
 RAIZ_J = '../../../'        # desde trimestres/t1-scratch/juegos/
@@ -485,14 +485,14 @@ _NAV_JUE = (
 
 _PAG_JUEGO = (_PAG
     .replace('<title>S{NN} · {TIT} · Scratch · CyR 1º ESO</title>',
-             '<title>{TIT} · Proyecto final · Scratch · CyR 1º ESO</title>')
+             '<title>{TIT} · Juegos · Scratch · CyR 1º ESO</title>')
     .replace('https://cyr1-ies-jdq.malonso72.workers.dev/trimestres/t1-scratch/sesiones/s{NN}.html',
              'https://cyr1-ies-jdq.malonso72.workers.dev/trimestres/t1-scratch/juegos/{SLUG}.html')
     .replace('<meta property="og:title" content="S{NN} · {TIT} · CyR 1º ESO">',
-             '<meta property="og:title" content="{TIT} · Proyecto final · CyR 1º ESO">')
+             '<meta property="og:title" content="{TIT} · Juegos · CyR 1º ESO">')
     .replace(_NAV_SES, _NAV_JUE)
     .replace('<div class="num">Sesión {NN}</div>',
-             '<div class="num">Proyecto final · opción {OPC}</div>'))
+             '<div class="num">Juego para seguir por tu cuenta</div>'))
 
 _ENTREGA_JUEGO = (
     '<p style="margin:0 0 10px;"><strong>Antes de nada:</strong> como no usamos cuenta de '
@@ -500,13 +500,13 @@ _ENTREGA_JUEGO = (
     '<strong>se pierde</strong>.</p>\n<ol>\n'
     '  <li><strong>Archivo → Guardar en tu ordenador.</strong> Se descarga un archivo '
     '<code>.sb3</code> que aparece en tu carpeta <strong>Descargas</strong>.</li>\n'
-    '  <li>Cámbiale el nombre a <strong>ProyectoFinal_TuNombre.sb3</strong>.</li>\n'
-    '  <li>Súbelo a la tarea de <strong>Moodle</strong> que toque: la primera versión jugable '
-    'en la sesión 18, la mejorada en la 19 y la definitiva en la 20.</li>\n</ol>')
+    '  <li>Guárdalo con un nombre que reconozcas, por ejemplo <strong>MiJuego_TuNombre.sb3</strong>.</li>\n'
+    '  <li>No es una tarea: no se sube a <strong>Moodle</strong>. La próxima vez, lo cargas con '
+    '<strong>Archivo → Cargar desde tu ordenador</strong> y sigues.</li>\n</ol>')
 
 
 def pagina_juego(slug, titulo, opcion, desc, consigue, secciones, guia=None, guia_nota=None):
-    """Renderiza una de las bases del proyecto final (carpeta juegos/)."""
+    """Renderiza uno de los juegos de ampliación (carpeta juegos/)."""
     cuerpo = []
     n = 0
     for tit, cont in secciones:
@@ -516,11 +516,7 @@ def pagina_juego(slug, titulo, opcion, desc, consigue, secciones, guia=None, gui
             n += 1
             cuerpo.append('<h2><span class="h2n">%d</span>%s</h2>\n%s' % (n, tit, cont))
 
-    nav = [_boton('index.html', '\U0001F3AE', 'Las tres opciones', 'Volver a elegir'),
-           _boton('../sesiones/s17.html', '\U0001F4DD', 'S17 · Tu versión',
-                  'La ficha de diseño'),
-           _boton('../sesiones/s18.html', '\U0001F9F0', 'S18 · Kit de piezas',
-                  'Las ocho piezas para montarlo')]
+    nav = [_boton('index.html', '\U0001F3AE', 'Todos los juegos', 'Volver a la lista')]
     if guia:
         nav.append(_boton('../materiales/guias-juegos/' + guia, '\U0001F4D5',
                           'Guía antigua en PDF',

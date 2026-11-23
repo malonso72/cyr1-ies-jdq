@@ -258,17 +258,17 @@ SLIDES = [
 
     slide('PROGRESIÓN',
           '<div class="num">20</div>'
-          '<p>sesiones: <strong>quince</strong> para aprender, <strong>una</strong> para '
-          'aprender a cazar fallos y las <strong>cuatro últimas</strong> para el proyecto '
-          'final.</p>'),
+          '<p>sesiones: <strong>quince</strong> para aprender, <strong>cuatro</strong> para el '
+          'proyecto final y la <strong>última</strong> para aprender a cazar fallos.</p>'),
 
     slide('EL PROYECTO FINAL',
-          '<h2>Eliges uno y lo haces tuyo</h2>'
-          + tarjetas(['<span class="tit">🧱 Arkanoid</span>Rompe los ladrillos',
-                      '<span class="tit">👾 Space Invaders</span>Nave y marcianos',
-                      '<span class="tit">☄️ Esquivar</span>Aguanta con tres vidas'], ' tres')
-          + '<p class="mini">El juego viene montado. Lo que se evalúa es '
-            '<strong>tu versión</strong>: qué le cambias y qué le añades.</p>'),
+          '<h2>🧱 Un Arkanoid, en cuatro sesiones</h2>'
+          + tarjetas(['<span class="tit">S16 · El muro</span>Pala, pelota y ladrillos con clones',
+                      '<span class="tit">S17 · Romper</span>Ladrillos que se rompen, puntos y ganar',
+                      '<span class="tit">S18 · Juego completo</span>Vidas, pala que apunta y saque',
+                      '<span class="tit">S19 · Versión pro</span>Récord, nivel 2 y premio'])
+          + '<p class="mini">El mismo juego para todos y el mismo archivo, que crece cada sesión. '
+            '<strong>Cada sesión se entrega y tiene su nota.</strong></p>'),
 
     slide('SISTEMA LISTO',
           '<h2 class="hero">¿Preparados?</h2><p>La sesión 1 empieza ahora.</p>'),

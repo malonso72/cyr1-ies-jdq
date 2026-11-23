@@ -12,9 +12,9 @@ TITULOS = {
     9: 'Variables II, azar y puntuación', 10: 'Juego de carreras',
     11: 'Mensajes entre objetos', 12: 'Carretera · Parte 1', '12b': 'Carretera · Parte 2', 13: 'Caza la mariquita',
     14: 'Pong I', 15: 'Pong II',
-    16: 'Depuración: encuentra el fallo',
-    17: 'Proyecto final: idea y diseño', 18: 'Proyecto final: construcción',
-    19: 'Proyecto final: mejoras', 20: 'Presentación de proyectos',
+    16: 'Arkanoid I · El muro', 17: 'Arkanoid II · Rompe los ladrillos',
+    18: 'Arkanoid III · Juego completo', 19: 'Arkanoid IV · Versión pro',
+    20: 'Depuración: encuentra el fallo',
 }
 
 QUE_HACES = {
@@ -34,11 +34,11 @@ QUE_HACES = {
     13: 'Un juego de puntería con el ratón: caza la mariquita antes de que se acabe el tiempo.',
     14: 'Un Pong que se juega: pelota que rebota en la pala, final y marcador.',
     15: 'El Pong más difícil: la pelota acelera, tres vidas y récord.',
-    16: 'Arreglas cinco programas rotos y sales sabiendo buscar un fallo.',
-    17: 'Eliges tu proyecto y escribes la ficha de diseño. Hoy no se programa.',
-    18: 'Kit de piezas reutilizables y primera versión jugable.',
-    19: 'Depuras tu propio juego y lo pules.',
-    20: 'Rúbrica, guion de un minuto y entrega definitiva.',
+    16: 'La pala, la pelota y un muro de tres filas hecho con clones.',
+    17: 'Los ladrillos se rompen, suman puntos y al romperlos todos ganas.',
+    18: 'Tres vidas, la pala que apunta y el saque con la tecla espacio.',
+    19: 'Récord, un segundo nivel y un premio que agranda la pala.',
+    20: 'Arreglas un Arkanoid con cinco fallos y sales sabiendo buscar un fallo.',
 }
 
 BLOQUES = [
@@ -51,11 +51,12 @@ BLOQUES = [
     ('🎮 Juegos completos', 'S12–S15',
      'Tres juegos de principio a fin: carretera, caza la mariquita y Pong. Aquí se junta '
      'todo lo anterior.', [12, '12b', 13, 14, 15]),
-    ('🔍 Depuración', 'S16',
-     'Antes de construir lo tuyo: aprender a encontrar un fallo en un programa que casi '
-     'funciona, con el método y sin tocar bloques al azar.', range(16, 17)),
-    ('🚀 Proyecto final', 'S17–S20',
-     'Tu propio proyecto: diseñarlo, construirlo, depurarlo y presentarlo.', range(17, 21)),
+    ('🚀 Proyecto final: Arkanoid', 'S16–S19',
+     'El mismo juego para todos, en cuatro sesiones: cada una añade algo al mismo archivo y '
+     'tiene su nota.', range(16, 20)),
+    ('🔍 Depuración', 'S20',
+     'Para cerrar: encontrar los fallos de un Arkanoid que casi funciona, con el método y sin '
+     'tocar bloques al azar.', range(20, 21)),
 ]
 
 
@@ -181,7 +182,7 @@ print('escrito sesiones/index.html (%d bytes)' % os.path.getsize(ruta))
 # La portada se dejó en TRES tarjetas —presentación, abrir Scratch y sesiones—
 # porque el alumnado no entra por aquí: entra desde Moodle directo a la sesión.
 # Todo lo demás tiene ya su puerta: el cuadernillo se enlaza página a página
-# desde cada sesión, y a los juegos se llega desde la S17 y la S18.
+# desde cada sesión, y los juegos de ampliación tienen su botón en la barra de arriba.
 HUB = '''<!DOCTYPE html>
 <html lang="es">
 <head>
@@ -267,7 +268,7 @@ HUB = '''<!DOCTYPE html>
   <summary>📋 Enfoque de trabajo</summary>
   <div class="criterios-body">
     <p>Cada sesión tiene su propia página: un programa que hay que <strong>leer y entender antes de escribir el tuyo</strong>, una pregunta de comprensión, la actividad y la entrega. Se trabaja con Scratch abierto al lado, en el navegador, sin instalar nada y sin cuenta. El cuadernillo antiguo queda como consulta: cada sesión enlaza su página exacta.</p>
-    <p>Las <strong>cuatro últimas sesiones</strong> son el proyecto final, y no se parte de cero: se elige una de <a href="juegos/index.html">tres bases</a> —Arkanoid, Space Invaders o Esquivar lo que cae— y se hace una versión propia. La evaluación combina las entregas de cada sesión en Moodle y ese proyecto, con una rúbrica que se publica en la <a href="sesiones/s17.html#rubrica">sesión 17</a>, el día del diseño.</p>
+    <p>El <strong>proyecto final</strong> es un Arkanoid, el mismo para todos, en cuatro sesiones (S16–S19). Cada sesión añade algo al mismo archivo, con todos los bloques dibujados, y se entrega y se califica por separado en Moodle. La <strong>última sesión</strong> (S20) es de depuración: arreglar un Arkanoid con cinco fallos.</p>
   </div>
 </details>
 

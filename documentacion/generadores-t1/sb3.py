@@ -44,6 +44,11 @@ TABLA = {
     ('stack', 'enviar [] y esperar'): ('event_broadcastandwait', [], {'input_broadcast': 'BROADCAST_INPUT'}),
     # control
     ('c', 'por siempre'): ('control_forever', [], {}),
+    # clones (Arkanoid, S16-S19)
+    ('hat', 'al comenzar como clon'): ('control_start_as_clone', [], {}),
+    ('stack', 'crear clon de []'): ('control_create_clone_of', [], {'menu': ('CLONE_OPTION', 'control_create_clone_of_menu', 'CLONE_OPTION', {
+        'mí mismo': '_myself_'})}),
+    ('cap', 'eliminar este clon'): ('control_delete_this_clone', [], {}),
     ('c', 'repetir _'): ('control_repeat', [('TIMES', W)], {}),
     ('c', 'repetir hasta que _'): ('control_repeat_until', [('CONDITION', 'bool')], {}),
     ('c', 'si _ entonces'): ('control_if', [('CONDITION', 'bool')], {}),
@@ -61,6 +66,8 @@ TABLA = {
     ('stack', 'esconder'): ('looks_hide', [], {}),
     ('stack', 'mostrar'): ('looks_show', [], {}),
     ('stack', 'fijar tamaño al _ %'): ('looks_setsizeto', [('SIZE', N)], {}),
+    ('stack', 'sumar al efecto [] _'): ('looks_changeeffectby', [('CHANGE', N)], {'campo': ('EFFECT', {'color': 'COLOR'})}),
+    ('stack', 'dar al efecto [] el valor _'): ('looks_seteffectto', [('VALUE', N)], {'campo': ('EFFECT', {'color': 'COLOR'})}),
     # movimiento
     ('stack', 'mover _ pasos'): ('motion_movesteps', [('STEPS', N)], {}),
     ('stack', 'girar <giro-d> _ grados'): ('motion_turnright', [('DEGREES', N)], {}),
@@ -73,6 +80,8 @@ TABLA = {
     ('stack', 'sumar a y _'): ('motion_changeyby', [('DY', N)], {}),
     ('stack', 'fijar x a _'): ('motion_setx', [('X', N)], {}),
     ('stack', 'fijar y a _'): ('motion_sety', [('Y', N)], {}),
+    ('stack', 'dar a x el valor _'): ('motion_setx', [('X', N)], {}),
+    ('stack', 'dar a y el valor _'): ('motion_sety', [('Y', N)], {}),
     ('stack', 'si toca un borde, rebotar'): ('motion_ifonedgebounce', [], {}),
     # lápiz (extensión): el proyecto la declara sola si algún programa la usa
     ('stack', 'borrar todo'): ('pen_clear', [], {}),
@@ -90,6 +99,9 @@ TABLA = {
     ('rep', 'cronómetro'): ('sensing_timer', [], {}),
     ('rep', 'posición x del ratón'): ('sensing_mousex', [], {}),
     ('rep', 'posición y del ratón'): ('sensing_mousey', [], {}),
+    # «[posición en x] de [Pala]»: el campo es el primer desplegable y el menú, el segundo
+    ('rep', '[] de []'): ('sensing_of', [], {'campo': ('PROPERTY', {'posición en x': 'x position', 'posición en y': 'y position'}),
+                                            'menu2': ('OBJECT', 'sensing_of_object_menu', 'OBJECT')}),
     ('bool', '¿tecla [] presionada?'): ('sensing_keypressed', [], {'menu': ('KEY_OPTION', 'sensing_keyoptions', 'KEY_OPTION', TECLAS)}),
     ('bool', '¿tocando [] ?'): ('sensing_touchingobject', [], {'menu': ('TOUCHINGOBJECTMENU', 'sensing_touchingobjectmenu', 'TOUCHINGOBJECTMENU', {
         'borde': '_edge_', 'puntero del ratón': '_mouse_'})}),
@@ -231,6 +243,9 @@ class Compilador:
             blk['inputs'][extra['input_broadcast']] = [1, [11, drops[0], self._bc(drops[0])]]
         if 'menu' in extra:
             nombre, valor = self._menu(bid, extra['menu'], drops[0])
+            blk['inputs'][nombre] = valor
+        if 'menu2' in extra:
+            nombre, valor = self._menu(bid, extra['menu2'], drops[1])
             blk['inputs'][nombre] = valor
         if 'mutation' in extra:
             blk['mutation'] = extra['mutation']

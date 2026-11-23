@@ -635,16 +635,16 @@ RETOS = {
                   'cuando la cazas; el escarabajo, todo el rato. Cuando el Tiempo llega a 0 '
                   'desaparece, y en la pantalla de fin ya no se le puede hacer clic.'),
 
-    16: dict(
+    20: dict(
         objeto='la bailarina que no para',
         planteamiento='Una bailarina que tiene que dar cuatro pasos de baile y decir «¡Fin!». '
                       '<strong>El programa, tal y como está escrito, tiene un fallo</strong>: '
                       'móntalo igual, comprueba qué hace, encuentra la línea culpable y arréglalo.',
         preparar=[elige('Ballerina', 'Ballerina', 'la bailarina'),
-                  selecciona('la bailarina', 'los cinco sospechosos'),
+                  selecciona('la bailarina', 'la pelota, la pala ni el ladrillo'),
                   'Crea la variable <strong>Pasos</strong>.',
                   'Monta el programa de abajo tal cual, con el fallo.',
-                  prueba('B', 'los cinco sospechosos'),
+                  prueba('B', 'el Arkanoid'),
                   'Arréglalo y apunta en tu entrega qué línea estaba mal y por qué.'],
         programas=[(None, [K('b'), hasta(hexa('operators', var('Pasos'), '=', num('4')), [
                                dar('Pasos', num('0')),
@@ -664,7 +664,7 @@ RETOS = {
 # Qué objeto de la biblioteca es cada programa, para el .sb3 de soluciones y las pruebas.
 SPRITES = {1: ['Ball'], 2: ['Butterfly 1'], 3: ['Pencil'], 4: ['Bat'], 5: ['Convertible 2'],
            6: ['Parrot'], 7: ['Retro Robot'], 8: ['Dog2'], 9: ['Owl'], 10: ['Frog'],
-           11: ['Referee', 'Drum'], 12: ['Truck'], 13: ['Beetle', 'Beetle'], 16: ['Ballerina']}
+           11: ['Referee', 'Drum'], 12: ['Truck'], 13: ['Beetle', 'Beetle'], 20: ['Ballerina']}
 
 
 def caja_reto(num, seccion=4):

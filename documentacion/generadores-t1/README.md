@@ -15,10 +15,10 @@ Desde esta misma carpeta:
 ```
 python3 gen_s01_s05.py     # sesiones 01 a 05
 python3 gen_s06_s11.py     # sesiones 06 a 11
-python3 gen_s12_s16.py     # sesiones 12 a 16
-python3 gen_s17_depuracion.py  # sesión 17 (depuración) + depuracion.sb3
-python3 gen_s18_s21.py     # sesiones 18 a 21 (proyecto final)
-python3 gen_proyectos.py   # las tres bases del proyecto final + el índice de juegos
+python3 gen_s12_s16.py     # sesiones 12, 12b, 13, 14 y 15
+python3 gen_s16_s19_arkanoid.py  # sesiones 16 a 19 (el Arkanoid) + sus .sb3 resueltos
+python3 gen_s20_depuracion.py    # sesión 20 (depuración) + depuracion.sb3
+python3 gen_proyectos.py   # los juegos de ampliación + el índice de juegos
 python3 gen_presentacion.py # la presentación inicial, para proyectar
 python3 gen_indices.py     # índice de sesiones + hub del trimestre
 ```
@@ -88,8 +88,9 @@ scratch.mit.edu.
 | `plantilla.py` | La estructura común de toda página de sesión, el CSS y el JS de la pregunta. Aquí se cambia el diseño de las 20 a la vez. `pagina_juego()` reaprovecha ese mismo esqueleto para las páginas de `juegos/`: misma profundidad de rutas, mismo CSS, otro hero y otra navegación. |
 | `comun.py` | Rutas y la tabla sesión → página del cuadernillo. |
 | `gen_s*.py` | El **contenido** de las sesiones: textos, programas de bloques, preguntas y explicaciones. |
-| `gen_s17_depuracion.py` | La **S17**, que es distinta: cinco programas con un fallo plantado. Escribe la página y, con `sb3.py`, los dos `.sb3` —el del alumnado y el arreglado— desde los mismos programas. |
-| `gen_proyectos.py` | Las **tres bases del proyecto final** (`juegos/arkanoid.html`, `space-invaders.html`, `esquivar.html`) y el índice de `juegos/`. |
+| `gen_s16_s19_arkanoid.py` | El **proyecto final**: el Arkanoid en cuatro sesiones, todo dibujado. Escribe las páginas y, con `sb3.py`, el programa resuelto de cada sesión en `_soluciones/sb3/`. |
+| `gen_s20_depuracion.py` | La **S20**, que es distinta: un Arkanoid con cinco fallos plantados. Escribe la página y, con `sb3.py`, los dos `.sb3` —el del alumnado y el arreglado— desde los mismos programas. |
+| `gen_proyectos.py` | Los **juegos para seguir por cuenta propia** (`space-invaders.html`, `esquivar.html`) y el índice de `juegos/`. |
 | `gen_presentacion.py` | La **presentación inicial** (`presentacion.html`): 17 diapositivas de visita guiada al editor. Reutiliza el mapa del editor de la S01 y el motor de bloques, y dibuja el escenario con coordenadas. Ni una captura de otra versión de Scratch. |
 | `gen_indices.py` | El índice de sesiones y el **hub del trimestre**, que se escribe entero. Antes se parcheaba a base de reemplazos y cada cambio dejaba una entrada más que mantener viva; se abandonó. |
 | `ampliaciones.py` | Los títulos de los apartados de «Tu actividad» (`ORDEN_1`, `ORDEN_2`), los textos del apartado N.2 (`AMPLIACIONES`) y los objetos fijados por sesión (`OBJETOS`). `plantilla.pagina()` monta N.1/N.2/N.3, la línea de objetos y la de partes en la entrega. |

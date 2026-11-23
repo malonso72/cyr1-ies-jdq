@@ -1,10 +1,10 @@
 # -*- coding: utf-8 -*-
-"""Las tres bases del proyecto final de T1 · Scratch.
+"""Los juegos de ampliación de T1 · Scratch (carpeta juegos/).
 
-No son juegos sueltos: son los tres puntos de partida entre los que elige el
-alumnado en la S17. Todo lo que hay aquí se monta con bloques que ya se han
-enseñado en S01-S15 y con las ocho piezas del kit de la S18. No entra ni un
-bloque nuevo, y ninguno de extensión.
+Space Invaders y Esquivar lo que cae fueron dos de las tres bases del proyecto final
+hasta DECISIONES_T1 §43; desde entonces el proyecto final es el Arkanoid de S16-S19 para
+todos y estos dos quedan como juegos guiados para seguir por cuenta propia. Se montan
+con bloques que ya se han enseñado en S01-S15. Ninguno de extensión.
 """
 import sys, os
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -34,7 +34,7 @@ def azar(a, b):
 AVISO_GUIA = ('Consulta. Está hecha con Scratch 2: varios bloques no se llaman así')
 
 REUTILIZA = ('<p>Nada de esto es nuevo. Cada pieza sale de una sesión que ya has hecho, '
-             'y por eso este juego se puede montar en tres sesiones:</p>')
+             'y por eso lo puedes montar por tu cuenta:</p>')
 
 OJO_DUPLICAR = (
     '<p>Cuando duplicas un objeto, <strong>se copia también su código</strong>. Eso es lo '
@@ -44,160 +44,8 @@ OJO_DUPLICAR = (
     'su <em>ir a x: y:</em>. Es el trabajo más aburrido del juego y el que más se olvida.</p>')
 
 
-# ============================================================ A · ARKANOID
-A_PELOTA = [
-    BANDERA,
-    ('stack', 'looks', ['fijar tamaño al', ('num', '50'), '%']),
-    ('stack', 'variables', ['dar a', ('drop', 'Puntos'), 'el valor', ('num', '0')]),
-    ('stack', 'motion', ['ir a x:', ('num', '0'), 'y:', ('num', '-100')]),
-    ('stack', 'motion', ['apuntar en dirección', ('num', '45')]),
-    ('c', 'control', ['por siempre'], [
-        ('stack', 'motion', ['mover', ('num', '8'), 'pasos']),
-        ('stack', 'motion', ['si toca un borde, rebotar']),
-        si(tocando('Pala'), [
-            ('stack', 'sound', ['iniciar sonido', ('drop', 'Pop')]),
-            ('stack', 'motion', ['apuntar en dirección', azar('-45', '45')]),
-            ('stack', 'motion', ['mover', ('num', '20'), 'pasos'])]),
-        si(hexa('operators', POSY, '<', ('num', '-155')), [
-            ('stack', 'looks', ['decir', op('unir', ('txt', 'Fin. Puntos: '), var('Puntos')),
-                                'durante', ('num', '3'), 'segundos']),
-            ('cap', 'control', ['detener', ('drop', 'todos')])]),
-    ]),
-]
-A_REBOTE = [
-    ('hat', 'events', ['al recibir', ('drop', 'ladrillo roto')]),
-    ('stack', 'motion', ['girar', ('icon', 'giro-d'), azar('150', '210'), 'grados']),
-    ('stack', 'motion', ['mover', ('num', '20'), 'pasos']),
-]
-A_GANAR = [
-    BANDERA,
-    ('stack', 'control', ['esperar hasta que',
-                          hexa('operators', var('Puntos'), '=', ('num', '10'))]),
-    ('stack', 'looks', ['decir', ('txt', '¡Has ganado!'), 'durante', ('num', '3'), 'segundos']),
-    ('cap', 'control', ['detener', ('drop', 'todos')]),
-]
-A_PALA = [
-    BANDERA,
-    ('stack', 'motion', ['fijar estilo de rotación a', ('drop', 'no rotar')]),
-    ('c', 'control', ['por siempre'], [
-        ('stack', 'motion', ['ir a x:', RATONX, 'y:', ('num', '-140')]),
-    ]),
-]
-A_LADRILLO = [
-    BANDERA,
-    ('stack', 'motion', ['ir a x:', ('num', '-160'), 'y:', ('num', '120')]),
-    ('stack', 'looks', ['mostrar']),
-    ('c', 'control', ['por siempre'], [
-        si(tocando('Pelota'), [
-            ('stack', 'sound', ['iniciar sonido', ('drop', 'Pop')]),
-            ('stack', 'variables', ['sumar a', ('drop', 'Puntos'), ('num', '1')]),
-            ('stack', 'looks', ['esconder']),
-            ('stack', 'events', ['enviar', ('drop', 'ladrillo roto')])]),
-    ]),
-]
+# El Arkanoid ya no está aquí: desde DECISIONES_T1 §43 es el proyecto final de todos (S16-S19).
 
-arkanoid = pagina_juego(
-    'arkanoid', 'Arkanoid', 'A',
-    'Arkanoid en Scratch 3: la base del proyecto final. Rompe los ladrillos con la pelota del '
-    'Pong. CyR 1º ESO.',
-    'romper todos los ladrillos con una pelota que no puedes dejar caer. Es tu Pong, pero con '
-    'algo a lo que apuntar.',
-    [
-        ('Ya tienes medio juego hecho',
-         '<p>Si hiciste el Pong de las sesiones 14 y 15, <strong>abre aquel <code>.sb3</code> y '
-         'sigue desde ahí</strong>. La pelota y la pala son las mismas; lo único que añades hoy '
-         'son los ladrillos.</p>' + REUTILIZA +
-         tabla(['Pieza', 'De dónde sale'], [
-             ['La pelota que rebota por la pantalla', 'S14'],
-             ['La pala que sigue al ratón', 'S14'],
-             ['Sumar un punto al tocar, y despegarse', 'S14'],
-             ['Perder cuando se te escapa por abajo', 'S14'],
-             ['El ladrillo que se esconde al tocarlo', 'Pieza 8 de la S18'],
-             ['El aviso <em>ladrillo roto</em> entre objetos', 'S11'],
-             ['Poner el marcador a 0 al arrancar', 'Pieza 2 de la S18'],
-         ])),
-
-        ('Los tres objetos',
-         '<p>Necesitas <strong>Pelota</strong>, <strong>Pala</strong> y <strong>Ladrillo</strong>. '
-         'La pala la dibujas tú: un rectángulo alargado.</p>'
-         '<h3 style="margin:18px 0 2px;font-size:1.02rem;color:#1B4F8A">Pelota</h3>'
-         + caja(A_PELOTA, 'Programa de la pelota: colocarse arriba de la pala apuntando en '
-                          'dirección 45 y, por siempre, mover 8 pasos, rebotar en los bordes, '
-                          'rebotar hacia arriba al tocar la pala, y terminar la partida si baja '
-                          'de menos 155',
-                pie='Es el programa del Pong, tal cual. Lo único distinto es que la pelota sale '
-                    'apuntando hacia arriba, hacia los ladrillos.') +
-         '<h3 style="margin:18px 0 2px;font-size:1.02rem;color:#1B4F8A">Pelota · dos programas más</h3>'
-         + dos_cajas(('Al romper un ladrillo', A_REBOTE,
-                      'Al recibir el mensaje ladrillo roto, girar un número aleatorio de grados '
-                      'entre 150 y 210 y mover 20 pasos'),
-                     ('Al romperlos todos', A_GANAR,
-                      'Al hacer clic en la bandera, esperar hasta que Puntos sea 10, decir ¡Has '
-                      'ganado! durante 3 segundos y detener todos')) +
-         '<p><strong>Girar unos 180 grados es darse la vuelta.</strong> Al ponerle un número al '
-         'azar entre 150 y 210, la pelota rebota hacia atrás pero nunca exactamente igual, y el '
-         'juego deja de ser predecible.</p>'
-         '<h3 style="margin:18px 0 2px;font-size:1.02rem;color:#1B4F8A">Pala</h3>'
-         + caja(A_PALA, 'Programa de la pala: fijar estilo de rotación a no rotar y, por siempre, '
-                        'ir a la posición x del ratón manteniendo la y en menos 140',
-                ancho=470) +
-         '<h3 style="margin:18px 0 2px;font-size:1.02rem;color:#1B4F8A">Ladrillo</h3>'
-         + caja(A_LADRILLO, 'Programa del ladrillo: colocarse, mostrarse y, por siempre, si está '
-                            'tocando la pelota iniciar sonido Pop, sumar 1 a Puntos, esconderse y '
-                            'enviar el mensaje ladrillo roto',
-                pie='Fíjate en que el ladrillo <strong>no</strong> mueve la pelota: sólo avisa. '
-                    'Quien cambia de dirección es ella, con su <em>al recibir</em>.') +
-         '<p>Cuando el primero funcione, <strong>duplícalo</strong> con el botón derecho hasta '
-         'tener diez, y cámbiale a cada uno las coordenadas. Dos filas de cinco quedan bien: '
-         '<code>x</code> en −160, −80, 0, 80 y 160; <code>y</code> en 120 y 80.</p>'),
-
-        ('Comprueba que lo has entendido',
-         pregunta('1', 'Duplicas el ladrillo hasta tener diez. Al probarlo, <strong>los diez '
-                       'desaparecen a la vez</strong> en cuanto la pelota toca uno. ¿Por qué?',
-                  [('suma', 'Porque sumar a (Puntos) (1) suma diez de golpe',
-                    'No. Cada ladrillo suma el suyo. El problema es que los diez se tocan a la '
-                    'vez, y por eso los diez suman a la vez.'),
-                   ('coord', 'Porque las diez copias tienen las mismas coordenadas y están una '
-                    'encima de otra',
-                    'Correcto. Duplicar copia también el código, <em>incluido el ir a x: y:</em>. '
-                    'Hasta que no entres en cada copia y le cambies las coordenadas, los diez '
-                    'ladrillos son el mismo sitio de la pantalla.'),
-                   ('mensaje', 'Porque el mensaje ladrillo roto lo reciben todos los ladrillos',
-                    'El mensaje sí lo recibe todo el mundo, pero al ladrillo no lo esconde el '
-                    'mensaje: lo esconde su propio bloque <em>esconder</em>.')],
-                  'coord') +
-         ojo('El fallo de duplicar', OJO_DUPLICAR)),
-
-        ('Tu versión',
-         '<p>Hasta aquí es el juego de todos. <strong>A partir de aquí es el tuyo.</strong> '
-         'Elige de esta lista o inventa, pero apúntalo en la ficha de la '
-         '<a href="../sesiones/s17.html">sesión 17</a> antes de empezar:</p>' +
-         tabla(['Idea', 'Qué tienes que tocar'], [
-             ['Más ladrillos, o más filas',
-              'Duplicar y cambiar coordenadas. <strong>Y el 10</strong> del <em>esperar hasta que</em>'],
-             ['Ladrillos de colores que valen distinto',
-              'Un disfraz por color y otro número en el <em>sumar a (Puntos)</em>'],
-             ['Tres vidas en vez de perder a la primera',
-              'Variable <code>Vidas</code>, <em>sumar a (Vidas) (−1)</em> y volver al centro'],
-             ['Un ladrillo especial que agranda la pala',
-              'Que envíe otro mensaje, y la pala con <em>fijar tamaño al (…) %</em>'],
-             ['Segundo nivel al romperlos todos',
-              '<em>cambiar fondo a</em> y un <em>al recibir</em> que vuelva a mostrar los ladrillos'],
-             ['Que no sean ladrillos: globos, ventanas, marcianos…',
-              'Sólo los disfraces. El código es el mismo'],
-         ])),
-
-        ('Lo has conseguido si…',
-         logros(['La pelota rebota en la pala y no la atraviesa.',
-                 'Los ladrillos desaparecen <strong>de uno en uno</strong>, no todos a la vez.',
-                 'El marcador sube exactamente uno por ladrillo.',
-                 'Al escapársete la pelota, la partida termina y dice la puntuación.',
-                 'Al romper el último ladrillo, dice que has ganado.',
-                 'Tres partidas seguidas empiezan exactamente igual.',
-                 'Tiene algo tuyo que no está en esta página.'])),
-    ],
-    guia='ejercicio-de-arkanoid.pdf', guia_nota=AVISO_GUIA)
-escribir_juego('arkanoid', arkanoid)
 
 
 # ============================================================ B · SPACE INVADERS
@@ -273,25 +121,25 @@ B_VAIVEN = [
 
 space = pagina_juego(
     'space-invaders', 'Space Invaders', 'B',
-    'Space Invaders en Scratch 3: la opción más ambiciosa del proyecto final. Nave, bala y una '
+    'Space Invaders en Scratch 3, juego guiado para seguir por tu cuenta. Nave, bala y una '
     'fila de marcianos, sin clones. CyR 1º ESO.',
     'una nave que dispara y una fila de marcianos que se te escapa de un lado a otro. Tienes un '
     'minuto para echarlos a todos.',
     [
         ('La idea, y la pieza nueva',
-         '<p>Es el más ambicioso de los tres, pero no por los bloques: son los mismos de siempre. '
+         '<p>Es un juego largo, pero no por los bloques: son los mismos de siempre. '
          'Lo que tiene de más son <strong>objetos</strong>: nave, bala y marciano.</p>'
          '<p>Y trae una idea que no has usado todavía, aunque sepas hacerla: <strong>una variable '
          'como recado entre dos objetos</strong>. La bala tiene que salir de donde esté la nave, '
          'pero un objeto no puede mirar dónde está otro. Así que la nave va apuntando su posición '
          'en una variable, <code>NaveX</code>, y la bala la lee cuando sale.</p>' + REUTILIZA +
          tabla(['Pieza', 'De dónde sale'], [
-             ['Moverse con las flechas', 'S05 · Pieza 1 de la S18'],
+             ['Moverse con las flechas', 'S05'],
              ['Avisar con un mensaje de que has disparado', 'S11'],
              ['Guardar un dato en una variable para usarlo luego', 'S08'],
              ['Subir la bala hasta arriba', 'S12 · <em>sumar a y</em>'],
-             ['El marciano que se esconde al tocarlo', 'Pieza 8 de la S18'],
-             ['La cuenta atrás', 'Pieza 5 de la S18'],
+             ['El marciano que se esconde al tocarlo', 'S13 · <em>esconder</em>'],
+             ['La cuenta atrás', 'S13'],
              ['El vaivén de la fila', 'S03 · <em>repetir</em>'],
          ])),
 
@@ -348,10 +196,8 @@ space = pagina_juego(
                     'algo. Justo por eso hace falta la variable.')],
                   'variable')),
 
-        ('Tu versión',
-         '<p>Hasta aquí es el juego de todos. <strong>A partir de aquí es el tuyo.</strong> '
-         'Elige de esta lista o inventa, pero apúntalo en la ficha de la '
-         '<a href="../sesiones/s17.html">sesión 17</a> antes de empezar:</p>' +
+        ('Para mejorarlo',
+         '<p>Cuando lo tengas funcionando, hazlo tuyo. Elige de esta lista o inventa:</p>' +
          tabla(['Idea', 'Qué tienes que tocar'], [
              ['Dos filas de marcianos',
               'Duplicar y cambiar la <code>y</code>. <strong>Y el 8</strong> del <em>esperar hasta que</em>'],
@@ -364,7 +210,7 @@ space = pagina_juego(
              ['Un escudo que aguante tres impactos',
               'Variable <code>Escudo</code> y <em>sumar a (Escudo) (−1)</em>'],
              ['Pantalla de inicio con el título',
-              'Pieza 6 de la S18'],
+              'Un fondo más y <em>cambiar fondo a</em>'],
          ])),
 
         ('Lo has conseguido si…',
@@ -430,24 +276,21 @@ C_MAL = [
 
 esquivar = pagina_juego(
     'esquivar', 'Esquivar lo que cae', 'C',
-    'Esquivar lo que cae, en Scratch 3: la opción más directa del proyecto final. Tres vidas, '
+    'Esquivar lo que cae, en Scratch 3, juego guiado para seguir por tu cuenta. Tres vidas, '
     'un marcador que sube solo y cosas que caen. CyR 1º ESO.',
     'aguantar lo máximo posible debajo de una lluvia de cosas que caen. Tres vidas, y un punto '
     'por cada segundo que sobrevives.',
     [
-        ('El más corto de los tres',
-         '<p>Dos objetos y cuatro programas. Si vas justo de tiempo o el Pong se te atragantó, '
-         'este es el tuyo: <strong>se monta entero con piezas del kit</strong>, sin nada que no '
-         'hayas hecho ya.</p>'
-         '<p>Y tiene una ventaja para el proyecto: como es corto, te sobra sesión para hacerlo '
-         '<em>tuyo</em>, que es lo que de verdad puntúa.</p>' + REUTILIZA +
+        ('Un juego corto',
+         '<p>Dos objetos y cuatro programas, y <strong>se monta entero con cosas que ya has '
+         'hecho</strong>.</p>' + REUTILIZA +
          tabla(['Pieza', 'De dónde sale'], [
-             ['Moverse con las flechas', 'S05 · Pieza 1 de la S18'],
-             ['Aparecer arriba en un sitio al azar', 'Pieza 3 de la S18'],
+             ['Moverse con las flechas', 'S05'],
+             ['Aparecer arriba en un sitio al azar', 'S13 · <em>ir a posición aleatoria</em>'],
              ['Caer hasta abajo', 'S12 · <em>sumar a y</em>'],
-             ['Chocar y perder una vida', 'Pieza 4 de la S18'],
-             ['Esconderse y volver a salir', 'Pieza 8 de la S18'],
-             ['Marcador y fin de partida', 'Piezas 2 y 7 de la S18'],
+             ['Chocar y perder una vida', 'S15 · <em>Vidas</em>'],
+             ['Esconderse y volver a salir', 'S13 · <em>esconder</em> y <em>mostrar</em>'],
+             ['Marcador y fin de partida', 'S14 y S15'],
          ])),
 
         ('Los dos objetos',
@@ -493,10 +336,9 @@ esquivar = pagina_juego(
                     'están <em>dar a … el valor</em> y <em>sumar a …</em>')],
                   'sumar')),
 
-        ('Tu versión',
-         '<p>Este es el que más margen te deja, porque el juego base se monta en una sesión. '
-         'Elige de la lista o inventa, pero apúntalo en la ficha de la '
-         '<a href="../sesiones/s17.html">sesión 17</a> antes de empezar:</p>' +
+        ('Para mejorarlo',
+         '<p>El juego base se monta en una sesión. Después, hazlo tuyo: elige de la lista o '
+         'inventa:</p>' +
          tabla(['Idea', 'Qué tienes que tocar'], [
              ['Monedas que en vez de quitar, suman',
               'Duplicar la piedra, cambiarle el disfraz y poner <em>sumar a (Puntos) (5)</em>'],
@@ -527,22 +369,20 @@ escribir_juego('esquivar', esquivar)
 # ============================================================ índice de juegos
 # Se regenera entero: cambia de ser una lista de juegos sueltos a ser la página
 # donde se elige el proyecto final.
-TRES = [
-    ('arkanoid', '\U0001F9F1', 'A · Arkanoid',
-     'Rompe todos los ladrillos con la pelota del Pong. Si hiciste las sesiones 14 y 15, '
-     'ya tienes medio juego montado.'),
-    ('space-invaders', '\U0001F47E', 'B · Space Invaders',
-     'Una nave que dispara y una fila de marcianos. La más larga de las tres, y la que más '
-     'objetos tiene.'),
-    ('esquivar', '☄️', 'C · Esquivar lo que cae',
-     'Aguanta debajo de una lluvia de cosas, con tres vidas. La más corta: te deja más '
-     'sesión para hacerla tuya.'),
+SEGUIR = [
+    ('space-invaders', '\U0001F47E', 'Space Invaders',
+     'Una nave que dispara y una fila de marcianos. Largo, y con muchos objetos.'),
+    ('esquivar', '☄️', 'Esquivar lo que cae',
+     'Aguanta debajo de una lluvia de cosas, con tres vidas. Corto: lo montas en una sesión.'),
 ]
 
 YA_HECHOS = [
     ('carreras', '\U0001F3CE️', 'Juego de carreras', 'S10'),
     ('pong', '\U0001F3D3', 'Pong', 'S14 y S15'),
 ]
+# El Arkanoid se hace en S16-S19: su tarjeta lleva a la S16, no a una página de juegos.
+ARKANOID = ('../sesiones/s16.html', '\U0001F9F1', 'Arkanoid',
+            'Es el proyecto final, de la <strong>S16</strong> a la <strong>S19</strong>')
 
 AMPLIACION = [
     ('tres-en-raya', '❌', 'Tres en raya', 'Turnos y lógica. La guía monta el tablero pero '
@@ -568,11 +408,11 @@ INDICE = '''<!DOCTYPE html>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#FF8C1A">
 <link rel="icon" type="image/svg+xml" href="../../../favicon.svg">
-<title>Juegos · Proyecto final · Scratch · CyR 1º ESO</title>
-<meta name="description" content="Las tres bases entre las que se elige el proyecto final de Scratch, y los juegos de ampliación. CyR 1º ESO.">
+<title>Juegos · Scratch · CyR 1º ESO</title>
+<meta name="description" content="Los juegos de Scratch de CyR 1º ESO: los que ya se han hecho en clase, con su guía, y los de ampliación para seguir por tu cuenta.">
 <link rel="canonical" href="https://cyr1-ies-jdq.malonso72.workers.dev/trimestres/t1-scratch/juegos/index.html">
-<meta property="og:title" content="Juegos · Proyecto final · CyR 1º ESO">
-<meta property="og:description" content="Las tres bases entre las que se elige el proyecto final de Scratch, y los juegos de ampliación.">
+<meta property="og:title" content="Juegos · Scratch · CyR 1º ESO">
+<meta property="og:description" content="Los juegos de Scratch hechos en clase y los de ampliación para seguir por tu cuenta.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_ES">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -609,31 +449,27 @@ INDICE = '''<!DOCTYPE html>
 <div id="main-content">
 <section class="unidad-titulo-hero">
   <div class="num">T1 · Scratch</div>
-  <h1>\U0001F3AE Elige tu proyecto final</h1>
-  <div class="duracion">Tres bases para las sesiones 16 a 19</div>
+  <h1>\U0001F3AE Juegos de Scratch</h1>
+  <div class="duracion">Los de clase y los de ampliación</div>
 </section>
 
 <div class="nota-juegos">
-<p>El proyecto final es <strong>un juego completo</strong>, y no se parte de cero: eliges una de
-estas tres bases y la montas. Cada página trae los programas dibujados bloque a bloque y dice qué
-pieza sale de qué sesión.</p>
-<p><strong>Pero el proyecto no es copiar el juego.</strong> Copiarlo es el primer día. El proyecto
-es <em>tu versión</em>: qué le cambias y qué le añades. Eso lo escribes en la ficha de la
-<a href="../sesiones/s17.html">sesión 17</a> antes de tocar un bloque.</p>
+<p>Aquí están los juegos que ya has hecho en clase, por si quieres repetirlos en casa, y
+otros para seguir por tu cuenta. Ninguno es una tarea: no se entrega en Moodle.</p>
 </div>
 
 <div class="hub-main">
-  <div class="section-title">Las tres opciones</div>
-  <div class="bg bg-large">{TRES}</div>
-
   <div class="section-title">Estos ya los has hecho en clase</div>
-  <div class="nota-juegos"><p>No son opciones de proyecto: son sesiones que ya tienes hechas.
-  Las páginas siguen aquí por la guía en PDF, por si quieres repetirlos en casa.</p></div>
   <div class="bg bg-large">{YA}</div>
 
-  <div class="section-title">De ampliación, si te sobra tiempo</div>
-  <div class="nota-juegos"><p>Ninguno de estos vale como proyecto final: o piden bloques que no
-  hemos visto, o se quedan a medias. Están aquí para el que quiera seguir por su cuenta.</p>
+  <div class="section-title">Para seguir por tu cuenta</div>
+  <div class="nota-juegos"><p>Vienen con todos los programas dibujados, como las sesiones, y
+  sólo usan bloques que ya conoces.</p></div>
+  <div class="bg bg-large">{SEGUIR}</div>
+
+  <div class="section-title">Más difíciles, con guía en PDF</div>
+  <div class="nota-juegos"><p>O piden bloques que no hemos visto, o la guía se queda a medias.
+  Están aquí para el que quiera ir más allá.</p>
   <div class="nota-pdf"><p>⚠️ <strong>Todas las guías en PDF están hechas con
   Scratch 2</strong>, igual que el cuadernillo. Verás <em>al presionar</em> donde hoy pone
   <em>al hacer clic en</em>, o <em>fijar … a</em> donde pone <em>dar a … el valor</em>. La tabla
@@ -656,12 +492,12 @@ es <em>tu versión</em>: qué le cambias y qué le añades. Eso lo escribes en l
 '''
 
 indice = (INDICE
-          .replace('{TRES}', ''.join(_tarjeta(sl + '.html', ic, nb, no)
-                                     for sl, ic, nb, no in TRES))
+          .replace('{SEGUIR}', ''.join(_tarjeta(sl + '.html', ic, nb, no)
+                                       for sl, ic, nb, no in SEGUIR))
           .replace('{YA}', ''.join(_tarjeta(sl + '.html', ic, nb,
                                             'Ya lo hiciste en la <strong>%s</strong>. Aquí tienes '
                                             'la guía en PDF' % ses)
-                                   for sl, ic, nb, ses in YA_HECHOS))
+                                   for sl, ic, nb, ses in YA_HECHOS) + _tarjeta(*ARKANOID))
           .replace('{AMP}', ''.join(_tarjeta(sl + '.html', ic, nb, no)
                                     for sl, ic, nb, no in AMPLIACION)))
 escribir_juego('index', indice)

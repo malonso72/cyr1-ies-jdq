@@ -15,40 +15,36 @@ distinto:
 
 > **Las 20 sesiones no llenan el trimestre, y es a propósito.** A 2 sesiones
 > por semana son unas 10 semanas, y el primero da para unas 13. Esas clases de
-> más **se cubren con los juegos guiados** de `t1-scratch/juegos/`, que por eso
-> no son un extra sino parte de la programación. Y de paso son el colchón de
-> las sesiones que se comen dos clases —la S09 del quiz, la S12 del laberinto y
-> la S18 de construcción son las candidatas—: no hay que llegar a la S16
+> más son el colchón de las sesiones que se comen dos clases —la S09 del quiz y
+> la S12 de la carretera son las candidatas—: no hay que llegar a la S20
 > «porque tocaba».
 
-### La sesión de depuración
+### El proyecto final: el Arkanoid (S16-S19)
 
-Antes del proyecto hay una sesión aparte, la **S17 · Depuración**: cinco programas con un
-fallo plantado cada uno, en un `.sb3` que el alumnado se descarga. No enseña bloques nuevos;
-enseña a encontrar un fallo sin tocar cosas al azar, que es justo lo que van a necesitar en
-las cuatro siguientes. La **S20** retoma el método, ya sobre el juego de cada uno.
+El mismo juego para todos, en cuatro sesiones incrementales sobre el mismo archivo y
+con el método del Pong (todo dibujado, tres apartados, escala 5/8/10):
 
-### El proyecto final y los juegos
+| Sesión | Qué se añade |
+|---|---|
+| S16 · El muro | Pala, pelota y un muro de tres filas con clones |
+| S17 · Rompe los ladrillos | Romper, puntos y ganar al vaciar el muro |
+| S18 · Juego completo | Tres vidas, la pala que apunta y el saque con espacio |
+| S19 · Versión pro | Récord, segundo nivel y premio que agranda la pala |
 
-Las clases de más se van en el **proyecto final**, que no es un juego inventado
-sino **uno completo elegido entre tres bases**, en `t1-scratch/juegos/`:
+Cada sesión es una tarea de Moodle y se califica sólo por lo de ese día. No hay
+archivo de partida: quien falta un día lo recupera en casa con la página de la sesión.
 
-| Opción | Cuánto cuesta | Se apoya en |
-|---|---|---|
-| A · Arkanoid | Media | El Pong entero (S15 y S16) |
-| B · Space Invaders | La más larga | S05, S08 y S11 |
-| C · Esquivar lo que cae | La más corta | Cuatro piezas del kit de la S18 |
+### La sesión de depuración (S20, la última)
 
-Las tres están escritas en Scratch 3 y con el formato de las sesiones. **Lo que
-se evalúa no es el juego, es la versión de cada uno**: la ficha de la S18 pide
-tres cambios concretos sobre la base. Así se puede mandar el mismo juego a toda
-la clase sin que las presentaciones de la S21 sean todas iguales.
+Un Arkanoid con cinco fallos, en un `.sb3` que el alumnado se descarga. No enseña
+bloques nuevos; enseña a encontrar un fallo sin tocar cosas al azar.
 
-En la misma carpeta quedan otros ocho juegos, con sus guías en PDF en
-`t1-scratch/materiales/guias-juegos/`:
+### Los juegos
 
-- **Cuatro ya son sesiones** —carreras es la S10, laberinto la S12 y la S13,
-  piedra-papel-tijera la S14 y pong la S15 y la S16— y el índice lo dice.
+En `t1-scratch/juegos/`, con sus guías en PDF en `t1-scratch/materiales/guias-juegos/`:
+
+- **Ya hechos en clase**: carreras (S10), pong (S14 y S15) y el Arkanoid (S16-S19).
+- **Para seguir por cuenta propia, dibujados**: Space Invaders y Esquivar lo que cae.
 - **Cinco son ampliación** para quien quiera seguir por su cuenta: tres en
   raya, naves, bomb-jack, carrera de autos y cumpleaños feliz.
 

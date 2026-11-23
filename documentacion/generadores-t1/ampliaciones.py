@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Los apartados de «Tu actividad» de cada sesión de T1 (S01–S16): títulos, objetos y el N.2.
+"""Los apartados de «Tu actividad» de cada sesión de T1 (S01–S20): títulos, objetos y el N.2.
 
 «Tu actividad» tiene tres apartados numerados, con títulos que son órdenes (Manuel, 30-09:
 «nada de último paso ni reto… algo más taxativo»):
@@ -42,7 +42,7 @@ ORDEN_1 = {
     4: 'Monta las tres versiones', 5: 'Completa el programa', 6: 'Haz que el gato camine',
     7: 'Construye el diálogo', 8: 'Construye la calculadora', 9: 'Construye el quiz',
     10: 'Monta la carrera', 11: 'Haz que el gato avise al balón', 12: 'Monta el coche',
-    13: 'Caza la mariquita', 16: 'Arregla los cinco programas',
+    13: 'Caza la mariquita', 20: 'Arregla los cinco fallos',
 }
 ORDEN_2 = {
     1: 'Haz que el perro conteste al gato', 2: 'Haz que el gato recorra un rectángulo con la tecla R',
@@ -51,7 +51,7 @@ ORDEN_2 = {
     7: 'Haz que el gato calcule tu edad dentro de diez años', 8: 'Añade la resta, la multiplicación y la división',
     9: 'Añade las vidas', 10: 'Haz que el ganador diga su tiempo', 11: 'Encadena un segundo mensaje',
     12: 'Añade una estrella que dé puntos', 13: 'Ponle tiempo y pantalla de fin',
-    16: 'Rompe un programa para otra pareja',
+    20: 'Rompe un programa para otra pareja',
 }
 
 # num -> [(objeto, apartados)]; un apartado entero k es «N.k»; un texto va tal cual.
@@ -70,7 +70,7 @@ OBJETOS = {
          ('el tambor', [3])],
     12: [('el coche', [1, 2, 3]), ('la estrella', [2]), ('el camión', [3])],
     13: [('la mariquita', [1, 2]), ('el escarabajo', [3])],
-    16: [('los cinco sospechosos', [1]), ('la bailarina', [3])],
+    20: [('el Arkanoid roto', [1]), ('la bailarina', [3])],
 }
 
 LOGRO = 'El apartado {n}.2 también está hecho y va en el mismo archivo.'
@@ -271,14 +271,14 @@ AMPLIACIONES = {
         'tus Puntos en pantalla. Pulsa otra vez la bandera: vuelven el jardín y la mariquita. Sin '
         'el <em>cambiar fondo a Flowers</em> y el <em>mostrar</em> del paso 3, la segunda partida '
         'empezaría en la pantalla de fin y sin mariquita.') +
-        '<p>Guárdalo bien: esta cuenta atrás es una de las piezas del kit del proyecto final.</p>')],
+        '')],
 
-    16: [('', '<p>Para romper algo a propósito hay que entenderlo mejor que para arreglarlo.</p>' + P(
-        'Abre en otra pestaña un programa tuyo de otra sesión (el Pong vale).',
+    20: [('', '<p>Para romper algo a propósito hay que entenderlo mejor que para arreglarlo.</p>' + P(
+        'Abre en otra pestaña un programa tuyo de otra sesión (el Pong o tu Arkanoid valen).',
         'Métele <strong>un solo fallo</strong> de los cinco tipos de hoy, uno que se note al '
-        'ejecutar: quita un <em>ir a</em>, un estilo de rotación, un <em>dar a … el valor 0</em>, '
-        'cambia un número de un <em>repetir</em> o saca un <em>si</em> de su <em>por '
-        'siempre</em>.',
+        'ejecutar: cambia un <em>ir a</em> por un <em>mover</em>, quita un <em>dar a x el '
+        'valor</em>, un <em>detener todos</em> o un <em>dar a … el valor 0</em>, o cambia un '
+        '<em>esperar hasta que</em> por un <em>si</em> suelto.',
         'Descárgalo como <strong>Roto_TuNombre.sb3</strong>.',
         'Pásaselo a otra pareja que haya terminado (si no hay ninguna, al profesor): tienen que '
         'encontrarlo con el método de hoy y decirte cuál era.',

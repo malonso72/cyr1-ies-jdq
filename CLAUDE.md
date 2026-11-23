@@ -63,11 +63,10 @@ cotejo (`REVISION_T1_SESIONES.md`). Salieron cuatro programas que no funcionaban
 decidí por mi cuenta al arreglarlo está en `DECISIONES_T1.md`, puntos 12 a 20.
 
 **Dotación real: 2 sesiones semanales.** Las 20 sesiones son unas 10 semanas y el
-trimestre da para unas 13. Esas clases de más se van en el **proyecto final**, que no es un juego inventado:
-es **uno completo elegido entre tres bases** —Arkanoid, Space Invaders y Esquivar lo que cae—, en
-`t1-scratch/juegos/`. Lo que se evalúa no es el juego, es **la versión de cada uno**: la ficha de
-la S18 pide tres cambios concretos sobre la base. Así se puede mandar el mismo juego a toda la
-clase sin que las presentaciones de la S21 salgan iguales.
+trimestre da para unas 13. El **proyecto final** (S16-S19, DECISIONES_T1 §43) es un **Arkanoid igual
+para todos**, en cuatro sesiones incrementales sobre el mismo archivo, todo dibujado como el Pong.
+Cada sesión es una tarea de Moodle con su escala 5/8/10 y se califica sólo por lo de ese día. Sin
+archivo de partida: quien falta lo recupera en casa. La **S20**, última, es la depuración.
 
 ### Contexto real de clase — importa para todo lo que escribas
 
@@ -86,15 +85,14 @@ clase sin que las presentaciones de la S21 salgan iguales.
   que sea porque hace falta desde la portada, no porque exista.
 - Las páginas: `trimestres/t1-scratch/sesiones/s01..s20.html` (más `s12b.html`). Desde el
   23-11-2026 no hay piedra, papel o tijera: el Pong es S14-S15 y lo demás se corrió un número
-  (DECISIONES_T1 §42). La **S16 es de depuración**:
-  cinco programas con un fallo plantado cada uno, en `materiales/depuracion.sb3`, y la
-  versión arreglada en `_soluciones/sb3/`. Los escribe `gen_s17_depuracion.py`, que dibuja la
-  página y genera los dos `.sb3` desde los mismos programas. El proyecto final es S17–S20.
-- Las tres bases del proyecto: `trimestres/t1-scratch/juegos/` (`arkanoid`, `space-invaders`,
-  `esquivar`, más su índice). El resto de páginas de esa carpeta son las viejas, con su PDF.
-  Las mismas tres bases existen como **`.sb3` en `_soluciones/sb3/`** (privada): las escribe
-  `gen_sb3.py` a partir de los mismos programas dibujados, y `test_sb3.js` comprueba que cargan
-  en scratch-vm. Si se toca un programa de `gen_proyectos.py`, regenerar también los `.sb3`.
+  (DECISIONES_T1 §42). **S16-S19 son el Arkanoid** (`gen_s16_s19_arkanoid.py`, que escribe
+  también los resueltos `_soluciones/sb3/S16..S19-programa-completo.sb3`). La **S20 es de
+  depuración**: un Arkanoid con cinco fallos en `materiales/depuracion.sb3` y el arreglado en
+  `_soluciones/sb3/`; los escribe `gen_s20_depuracion.py` desde los mismos programas.
+- `trimestres/t1-scratch/juegos/`: juegos para seguir por cuenta propia (`space-invaders` y
+  `esquivar`, dibujados, que fueron bases del proyecto hasta §43) y las páginas viejas con su
+  PDF. Space Invaders y Esquivar existen como **`.sb3` en `_soluciones/sb3/`**: las escribe
+  `gen_sb3.py`, y `test_sb3.js` comprueba que cargan en scratch-vm (también los del Arkanoid).
 - **Se generan, no se editan a mano:** `documentacion/generadores-t1/` (tiene su propio README
   con cómo regenerar, cómo probar y cómo se escribe un programa de bloques).
 - **Las guías en PDF de `materiales/guias-juegos/` están hechas con Scratch 2** y sus bloques son

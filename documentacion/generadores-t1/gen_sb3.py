@@ -1,8 +1,8 @@
 # -*- coding: utf-8 -*-
-"""Las tres bases del proyecto final como proyectos de Scratch de verdad (.sb3), y una
+"""Los juegos de ampliación (Arkanoid, Space Invaders, Esquivar) como proyectos de Scratch de verdad (.sb3), y una
 comprobación de que todos los programas dibujados en las 20 sesiones cargan en Scratch.
 
-    python3 gen_sb3.py            # escribe _soluciones/sb3/{arkanoid,space-invaders,esquivar}.sb3
+    python3 gen_sb3.py            # escribe _soluciones/sb3/{space-invaders,esquivar}.sb3
     python3 gen_sb3.py --todos    # además, /tmp/_todos_los_programas.sb3 para test_sb3.js
 
 Los .sb3 van a `_soluciones/` (privada, no se despliega): son los juegos montados, y es
@@ -62,20 +62,6 @@ def en_posicion(script, x, y):
     return s
 
 
-def arkanoid():
-    ladrillos = []
-    n = 0
-    for y in (120, 90):
-        for x in (-160, -80, 0, 80, 160):
-            n += 1
-            ladrillos.append(Objeto('Ladrillo%d' % n, [DISFRACES['ladrillo']],
-                                    [en_posicion(gp.A_LADRILLO, x, y)], x=x, y=y, sonidos=[POP]))
-    objetos = [Objeto('Pelota', [DISFRACES['pelota']], [gp.A_PELOTA, gp.A_REBOTE, gp.A_GANAR],
-                      x=0, y=-100, tamano=50, sonidos=[POP]),
-               Objeto('Pala', [DISFRACES['pala']], [gp.A_PALA], x=0, y=-140)] + ladrillos
-    return proyecto(objetos)
-
-
 def space_invaders():
     marcianos = []
     for i in range(8):
@@ -101,7 +87,7 @@ def esquivar():
 def todos_los_programas():
     """Un proyecto con un objeto por cada programa dibujado en las sesiones y las bases:
     sólo para comprobar que todos cargan en Scratch."""
-    for mod in ('gen_s01_s05', 'gen_s06_s11', 'gen_s12_s16', 'gen_s17_depuracion', 'gen_s18_s21'):
+    for mod in ('gen_s01_s05', 'gen_s06_s11', 'gen_s12_s16', 'gen_s16_s19_arkanoid', 'gen_s20_depuracion'):
         importlib.import_module(mod)
     objetos = []
     for i, (titulo, bloques) in enumerate(_recogidos):
@@ -153,7 +139,7 @@ def reto(num):
 if __name__ == '__main__':
     destino = os.path.join(comun.REPO, '_soluciones', 'sb3')
     os.makedirs(destino, exist_ok=True)
-    for slug, fn in (('arkanoid', arkanoid), ('space-invaders', space_invaders), ('esquivar', esquivar)):
+    for slug, fn in (('space-invaders', space_invaders), ('esquivar', esquivar)):
         pj, assets = fn()
         n = escribir_sb3(os.path.join(destino, slug + '.sb3'), pj, assets)
         print('  %-20s %6d bytes · %d objetos' % (slug + '.sb3', n, len(pj['targets']) - 1))

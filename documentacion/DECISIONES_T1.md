@@ -699,3 +699,33 @@ en marcha. Regla para los N.3: ni el disparador ni los controles comparten tecla
   4.3 récord, que no se pone a 0 al empezar → 10.
 - Fuera de S14-S15: la segunda pelota, las teclas A/D, el cambio de color con *módulo*, el globo y
   el saltamontes.
+
+## 43. El proyecto final es un Arkanoid para todos; la depuración pasa al final (23-11-2026)
+
+- **Por qué** (Manuel): un solo proyecto, el mismo para todos, aprovechando el Pong; lo más
+  completo y lo más guiado posible, en cuatro sesiones incrementales. La depuración va al final
+  para que el Arkanoid vaya justo detrás del Pong, y la S20 es la última del trimestre.
+- **Orden nuevo**: S16-S19 Arkanoid, S20 depuración. Fuera las sesiones de idea y diseño,
+  construcción con kit, mejoras y presentación, y la elección entre tres bases.
+- **Nota**: cada sesión es una tarea de Moodle con la escala 5/8/10 de siempre y se califica
+  sólo por lo de ese día (el que hace S16 y S17 y nada más saca 10, 10, 1, 1). Sin archivo de
+  partida: quien falta lo recupera en casa. Velocidad de la pelota fija (7), sin aceleración.
+- **S16 · El muro**: 4.1 pelota (Ball → Pelota) y pala (Paddle → Pala) del Pong, saliendo desde
+  abajo; 4.2 una fila de nueve clones del Ladrillo (otro Paddle al 55 %); 4.3 tres filas con
+  *repetir 3* y el efecto color. Los clones son el único concepto nuevo del proyecto.
+- **S17 · Rompe los ladrillos**: 4.1 el clon espera a la pelota, envía *rebota* y se elimina; la
+  pelota apunta a 180 − dirección; 4.2 Puntos (10 por ladrillo); 4.3 la variable Ladrillos
+  cuenta los clones y al llegar a 0 se envía *ganar*.
+- **S18 · Juego completo**: 4.1 tres vidas; 4.2 la pala apunta (dirección = posición en x −
+  posición en x de Pala); 4.3 saque con espacio, la pelota pegada a la pala.
+- **S19 · Versión pro**: 4.1 récord, que se actualiza en el clon; 4.2 segundo nivel con *repetir
+  2* y *Nivel + 2* filas; 4.3 Premio (Star) que cae de uno de cada cinco ladrillos y agranda la
+  pala 8 segundos.
+- **S20 · Depuración**: los cinco fallos ahora están en un Arkanoid (pala con *mover*, falta
+  *dar a x el valor −200*, *si* suelto en el clon, falta *detener todos*, falta *dar a Puntos el
+  valor 0*). El 20.2 y el 20.3 (bailarina) son los de la antigua S16.
+- **Juegos**: Space Invaders y Esquivar quedan como juegos para seguir por cuenta propia; la
+  página de juegos del Arkanoid y su `.sb3` se quitan. `gen_s17_depuracion.py` y
+  `gen_s18_s21.py` se sustituyen por `gen_s20_depuracion.py` y `gen_s16_s19_arkanoid.py`.
+- `sb3.py` aprende los bloques de clones, los de efecto, *dar a x el valor* y *[posición en x]
+  de [objeto]*.
