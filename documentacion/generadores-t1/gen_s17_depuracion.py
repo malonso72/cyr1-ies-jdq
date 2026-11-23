@@ -3,7 +3,7 @@
 
 Es la única sesión del trimestre en la que el alumnado no monta un programa desde cero:
 abre cinco que **casi** funcionan y averigua qué les pasa. Los cinco fallos son los que
-de verdad cometen en las dieciséis sesiones anteriores, y los cinco reaparecen en el
+de verdad cometen en las quince sesiones anteriores, y los cinco reaparecen en el
 proyecto final.
 
 Los mismos programas que se dibujan en la página se exportan al `.sb3` que se descarga
@@ -163,7 +163,7 @@ s17 = pagina(
     'falle sea el tuyo.',
     [
         ('Hoy no montas: arreglas',
-         '<p>En las dieciséis sesiones anteriores has montado programas desde cero. Hoy te doy '
+         '<p>En las quince sesiones anteriores has montado programas desde cero. Hoy te doy '
          'cinco <strong>hechos</strong>, y a los cinco les pasa algo. Ninguno da error ni se '
          'pone rojo: arrancan, hacen cosas… y no hacen lo que deberían. Ésos son los fallos '
          'de verdad, y los que te vas a encontrar la semana que viene en tu proyecto.</p>'

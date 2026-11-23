@@ -9,12 +9,12 @@ distinto:
 
 | Evaluación | Trimestre | Sesiones escritas |
 |---|---|---|
-| 1.ª evaluación | T1 Scratch | 21 |
+| 1.ª evaluación | T1 Scratch | 20 |
 | 2.ª evaluación | T2 micro:bit | 15 troncales + 12 ampliaciones |
 | 3.ª evaluación | T3 Ciberseguridad | 18 |
 
-> **Las 21 sesiones no llenan el trimestre, y es a propósito.** A 2 sesiones
-> por semana son unas 10 semanas y media, y el primero da para unas 13. Esas clases de
+> **Las 20 sesiones no llenan el trimestre, y es a propósito.** A 2 sesiones
+> por semana son unas 10 semanas, y el primero da para unas 13. Esas clases de
 > más **se cubren con los juegos guiados** de `t1-scratch/juegos/`, que por eso
 > no son un extra sino parte de la programación. Y de paso son el colchón de
 > las sesiones que se comen dos clases —la S09 del quiz, la S12 del laberinto y
@@ -60,7 +60,7 @@ En la misma carpeta quedan otros ocho juegos, con sus guías en PDF en
 
 | # | Slug | Título | Sesiones | Estado del material |
 |---|---|---|---|---|
-| T1 | `t1-scratch` | Scratch | 21 | **Completo**: hub, índice, presentación y las 21 sesiones. Se generan desde `generadores-t1/` |
+| T1 | `t1-scratch` | Scratch | 20 | **Completo**: hub, índice, presentación y las 20 sesiones. Se generan desde `generadores-t1/` |
 | T2 | `t2-microbit` | micro:bit | 15 (+12) | **Completo**: hub, índice y 30 páginas de reto con bloques dibujados. Se generan desde `generadores-t2/`, presentación incluida |
 | T3 | `t3-ciberseguridad` | Ciberseguridad | 18 | **Completo**: hub «Academia Cyber-IES», 18 sesiones de seis bloques y 10 retos. Escrito a mano; se comprueba con `pruebas-t3/` |
 

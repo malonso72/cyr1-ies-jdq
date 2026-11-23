@@ -86,10 +86,10 @@ INDICE = '''<!DOCTYPE html>
 <meta name="theme-color" content="#FF8C1A">
 <link rel="icon" type="image/svg+xml" href="../../../favicon.svg">
 <title>Sesiones · T1 Scratch · CyR 1º ESO</title>
-<meta name="description" content="Las 21 sesiones del trimestre de Scratch de CyR 1º ESO: fundamentos, datos e interacción, juegos completos, depuración y proyecto final. IES Jiménez de Quesada.">
+<meta name="description" content="Las 20 sesiones del trimestre de Scratch de CyR 1º ESO: fundamentos, datos e interacción, juegos completos, depuración y proyecto final. IES Jiménez de Quesada.">
 <link rel="canonical" href="https://cyr1-ies-jdq.malonso72.workers.dev/trimestres/t1-scratch/sesiones/index.html">
 <meta property="og:title" content="Sesiones · T1 Scratch · CyR 1º ESO">
-<meta property="og:description" content="Las 21 sesiones del trimestre de Scratch, con Scratch abierto al lado y entrega en Moodle.">
+<meta property="og:description" content="Las 20 sesiones del trimestre de Scratch, con Scratch abierto al lado y entrega en Moodle.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_ES">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -128,7 +128,7 @@ INDICE = '''<!DOCTYPE html>
 <div id="main-content">
 <section class="unidad-titulo-hero">
   <div class="num">Trimestre 1</div>
-  <h1>🗓️ Las 21 sesiones de Scratch</h1>
+  <h1>🗓️ Las 20 sesiones de Scratch</h1>
   <div class="duracion">De los primeros bloques al proyecto final</div>
 </section>
 
@@ -239,7 +239,7 @@ HUB = '''<!DOCTYPE html>
 <section class="unidad-titulo-hero">
   <div class="num">Trimestre 1</div>
   <h1>🎮 Scratch</h1>
-  <div class="duracion">⏱️ 21 sesiones · Programación, juegos y proyecto final</div>
+  <div class="duracion">⏱️ 20 sesiones · Programación, juegos y proyecto final</div>
 </section>
 
 <div class="hub-main">
@@ -258,7 +258,7 @@ HUB = '''<!DOCTYPE html>
   </a>
   <a href="sesiones/index.html" class="bc">
     <span class="bi">🗓️</span>
-    <span class="bk">Las 21 sesiones</span>
+    <span class="bk">Las 20 sesiones</span>
     <span class="bn">Cada una con su programa, su pregunta, su actividad y su entrega</span>
   </a>
 </div>

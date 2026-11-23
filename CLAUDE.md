@@ -53,7 +53,7 @@ Valen para este repo y para el hermano `teci2-ies-jdq`. No son negociables salvo
 
 ## T1 · SCRATCH — ESTADO (sept-2026)
 
-**Reescrito entero y revisado.** Las 21 sesiones dejaron de ser un índice que abría el cuadernillo
+**Reescrito entero y revisado.** Las 20 sesiones dejaron de ser un índice que abría el cuadernillo
 completo por la página 1 y son ahora páginas de trabajo autónomas, pensadas para tener Scratch
 abierto al lado en media pantalla.
 
@@ -62,7 +62,7 @@ cotejo (`REVISION_T1_SESIONES.md`). Salieron cuatro programas que no funcionaban
 —no al leerlos— y varias promesas que el material no cumplía. Está todo arreglado. Lo que
 decidí por mi cuenta al arreglarlo está en `DECISIONES_T1.md`, puntos 12 a 20.
 
-**Dotación real: 2 sesiones semanales.** Las 21 sesiones son unas 10 semanas y media y el
+**Dotación real: 2 sesiones semanales.** Las 20 sesiones son unas 10 semanas y el
 trimestre da para unas 13. Esas clases de más se van en el **proyecto final**, que no es un juego inventado:
 es **uno completo elegido entre tres bases** —Arkanoid, Space Invaders y Esquivar lo que cae—, en
 `t1-scratch/juegos/`. Lo que se evalúa no es el juego, es **la versión de cada uno**: la ficha de

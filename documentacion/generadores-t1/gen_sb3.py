@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """Las tres bases del proyecto final como proyectos de Scratch de verdad (.sb3), y una
-comprobación de que todos los programas dibujados en las 21 sesiones cargan en Scratch.
+comprobación de que todos los programas dibujados en las 20 sesiones cargan en Scratch.
 
     python3 gen_sb3.py            # escribe _soluciones/sb3/{arkanoid,space-invaders,esquivar}.sb3
     python3 gen_sb3.py --todos    # además, /tmp/_todos_los_programas.sb3 para test_sb3.js
