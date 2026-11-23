@@ -375,7 +375,7 @@ def _objetos(num, n, donde):
         et = [('%d.%d' % (n, a)) if isinstance(a, int) else a for a in lista]
         return et[0] if len(et) == 1 else ', '.join(et[:-1]) + ' y ' + et[-1]
     trozos = ['<strong>%s</strong> (%s)' % (o, aps(a)) for o, a in obs]
-    lista = ', '.join(trozos[:-1]) + ' y ' + trozos[-1]
+    lista = trozos[0] if len(trozos) == 1 else ', '.join(trozos[:-1]) + ' y ' + trozos[-1]
     if donde == 'actividad':
         return ('<p class="objetos">Al terminar, en tu proyecto tiene que estar: %s. '
                 'Cada objeto, con su programa.</p>\n' % lista)

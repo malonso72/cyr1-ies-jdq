@@ -480,12 +480,19 @@ P14 = [
      [('stack', 'looks', ['decir', ('txt', 'Uno de los dos ha ganado…'),
                           'durante', ('num', '2'), 'segundos'])]),
 ]
-GANA14 = [
-    si(hexa('operators',
-            hexa('operators', RESP, '=', ('txt', 'piedra')), 'y',
-            hexa('operators', var('maquina'), '=', ('txt', 'tijera'))),
-       [('stack', 'looks', ['decir', ('txt', '¡Ganas tú!'), 'durante', ('num', '2'), 'segundos']),
-        ('stack', 'variables', ['sumar a', ('drop', 'MisPuntos'), ('num', '1')])]),
+def _gana14(tu, maq):
+    return hexa('operators', hexa('operators', RESP, '=', ('txt', tu)), 'y',
+                hexa('operators', var('maquina'), '=', ('txt', maq)))
+
+
+_GANAS14 = [('stack', 'looks', ['decir', ('txt', '¡Ganas tú!'), 'durante', ('num', '2'), 'segundos'])]
+# El «si no» del empate, completo: tres casos en que ganas, encadenados, y al final pierdes.
+CADENA14 = [
+    ('ce', 'control', ['si', _gana14('piedra', 'tijera'), 'entonces'], list(_GANAS14), ['si no'], [
+        ('ce', 'control', ['si', _gana14('papel', 'piedra'), 'entonces'], list(_GANAS14), ['si no'], [
+            ('ce', 'control', ['si', _gana14('tijera', 'papel'), 'entonces'], list(_GANAS14), ['si no'], [
+                ('stack', 'looks', ['decir', ('txt', '¡Gano yo!'), 'durante', ('num', '2'),
+                                    'segundos'])])])]),
 ]
 
 s14 = pagina(
@@ -515,7 +522,7 @@ s14 = pagina(
              'ordenador ya había decidido y no puede cambiar.',
              'Se anuncia la jugada de la máquina.',
              'El último condicional compara las dos jugadas. De momento sólo sabe detectar el '
-             'empate — lo demás lo vas a añadir tú.'])),
+             'empate: lo demás lo vas a añadir tú.'])),
 
         ('Comprueba que lo has entendido',
          pregunta('1', 'En una partida, ¿cuántas combinaciones distintas pueden salir?',
@@ -534,31 +541,31 @@ s14 = pagina(
 
         ('Tu actividad',
          pasos([
-             'Monta el programa tal cual y comprueba que detecta los empates.',
-             'Añade los <strong>tres casos en los que ganas tú</strong>: piedra vence a tijera, '
-             'papel vence a piedra, tijera vence a papel.',
-             'Si no es empate y no has ganado, entonces has perdido. No hace falta comprobarlo: '
-             'basta con un <em>si no</em>.',
-             'Crea las variables <code>MisPuntos</code> y <code>SusPuntos</code> y lleva el marcador.',
-             '<strong>Reto:</strong> mete todo dentro de un <em>repetir hasta que</em> que termine '
-             'cuando alguno llegue a 3 puntos.']) +
-         caja(GANA14, 'Condicional con el operador y: si la respuesta es piedra y la máquina sacó '
-                      'tijera, decir ¡Ganas tú! y sumar un punto',
+             'Crea las variables <strong>sorteo</strong> y <strong>maquina</strong>.',
+             'Monta el programa de arriba en el gato y juega hasta que te salga un empate.',
+             'Quita el <em>decir Uno de los dos ha ganado…</em> del <em>si no</em> y pon en su '
+             'sitio el trozo de abajo: los <strong>tres casos en los que ganas tú</strong>, uno '
+             'dentro del <em>si no</em> del anterior.',
+             'En el último <em>si no</em> va <strong>¡Gano yo!</strong>: si no es empate y no has '
+             'ganado, has perdido. No hace falta comprobarlo.',
+             'Juega hasta que te salgan los tres resultados: empate, ganas y pierdes.']) +
+         caja(CADENA14, 'Tres condicionales si… si no encadenados con el operador y: piedra gana a '
+                        'tijera, papel gana a piedra, tijera gana a papel; si no se cumple ninguno, '
+                        'decir ¡Gano yo!',
               pie='El operador verde <strong>&lt;&gt; y &lt;&gt;</strong> junta dos condiciones: '
                   'sólo vale «sí» cuando <em>las dos</em> se cumplen a la vez.') +
          ojo('Cuidado con lo que escribe el jugador',
-             '<p>El programa compara textos, así que «Piedra» con mayúscula, «piedra » con un '
-             'espacio detrás o «tijeras» en plural <strong>no coinciden</strong> y el juego dirá '
-             'que has perdido.</p>'
+             '<p>El programa compara textos letra a letra: «tijeras» en plural o «piedra » con un '
+             'espacio detrás <strong>no coinciden</strong> con «tijera» o «piedra», y el juego dirá '
+             'que has perdido. Las mayúsculas, en cambio, dan igual: para Scratch «Piedra» y '
+             '«piedra» son lo mismo.</p>'
              '<p style="margin-bottom:0">Por eso el bloque de preguntar dice exactamente qué hay '
-             'que escribir. Si quieres afinar, hay quien pide un número (1, 2 o 3) en vez de una '
-             'palabra: menos bonito, pero mucho más difícil de equivocar.</p>')),
+             'que escribir.</p>')),
 
         ('Lo has conseguido si…',
          logros(['La máquina saca una jugada distinta cada partida.',
                  'El juego distingue correctamente ganar, perder y empatar.',
-                 'Hay un marcador para los dos jugadores.',
-                 'Has usado el operador <em>y</em> al menos tres veces.'])),
+                 'Has usado el operador <em>y</em> en los tres casos en que ganas.'])),
     ],
     nav_extra=guia('ejercicio-piedra-papel-tijera.pdf', 'Piedra, papel o tijera en PDF'))
 

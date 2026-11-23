@@ -225,6 +225,10 @@ def lineas(programa, nivel=0):
     una sangría más, como lo que va dentro de un bucle."""
     out = []
     for b in programa:
+        if isinstance(b, str):
+            # Un hueco con explicación («aquí va la ronda del 4.1»): va en cursiva, no es un bloque.
+            out.append((nivel, '<em>%s</em>' % b))
+            continue
         out.append((nivel, frase(b)))
         if b[0] == 'hat':
             nivel += 1
@@ -632,24 +636,56 @@ RETOS = {
                   'desaparece, y en la pantalla de fin ya no se le puede hacer clic.'),
 
     14: dict(
-        objeto='el unicornio de la montaña rusa',
-        planteamiento='Un unicornio que vigila la cola de la montaña rusa: puedes subir si mides '
-                      'más de 140 cm o si vienes con una persona adulta.',
-        preparar=[elige('Unicorn', 'Unicorn', 'el unicornio'),
-                  selecciona('el unicornio', 'el gato'),
-                  'Crea la variable <strong>altura</strong>.',
-                  'Monta el programa de abajo, línea a línea. La condición del <em>si</em> lleva el '
-                  'operador <strong>o</strong> con dos condiciones dentro.',
-                  prueba('U', 'el piedra, papel o tijera')],
-        programas=[(None, [K('u'), ir('150', '0'), preguntar('¿Cuánto mides, en centímetros?'), dar('altura', RESP),
-                           preguntar('¿Vienes con una persona adulta? Escribe si o no'),
-                           sino(hexa('operators', hexa('operators', var('altura'), '>', num('140')), 'o',
-                                     hexa('operators', RESP, '=', txt('si'))),
-                                [decir('¡Puedes subir a la montaña rusa!', '3')],
-                                [decir('Lo siento, todavía no puedes subir', '3')])])],
-        comprueba='al pulsar U el unicornio pregunta tu altura y si vienes con un adulto. Con 150 y '
-                  '«no», puedes subir. Con 120 y «si», también. Con 120 y «no», no puedes. Prueba '
-                  'las tres.'),
+        objeto='la partida a 3 puntos',
+        planteamiento='El juego deja de ser una sola ronda: se juega hasta que uno de los dos llega '
+                      'a 3 puntos, y al final el gato dice quién ha ganado la partida. Todo va en el '
+                      'mismo programa del gato.',
+        preparar=['Crea las variables <strong>MisPuntos</strong> y <strong>SusPuntos</strong>.',
+                  'En la ronda del 4.1, debajo de cada <em>decir ¡Ganas tú!</em> pon '
+                  '<strong>sumar a MisPuntos 1</strong>, y debajo de <em>decir ¡Gano yo!</em>, '
+                  '<strong>sumar a SusPuntos 1</strong>.',
+                  'Monta el programa de abajo. La ronda entera, desde <em>dar a sorteo</em> hasta el '
+                  'último <em>si no</em>, se arrastra dentro del <em>repetir hasta que</em>: si coges '
+                  'el primer bloque, se viene todo lo que tiene debajo.',
+                  'La condición del <em>repetir</em> lleva el operador verde <strong>o</strong>: vale '
+                  '«sí» cuando se cumple al menos una de las dos.',
+                  'Juega una partida entera con la bandera.'],
+        programas=[('En el gato:', [('hat', 'events', ['al hacer clic en', ('icon', 'bandera')]),
+                                    dar('MisPuntos', num('0')), dar('SusPuntos', num('0')),
+                                    hasta(hexa('operators', hexa('operators', var('MisPuntos'), '=', num('3')), 'o',
+                                                hexa('operators', var('SusPuntos'), '=', num('3'))),
+                                          ['aquí dentro va toda la ronda del 4.1']),
+                                    sino(hexa('operators', var('MisPuntos'), '=', num('3')),
+                                         [decir('¡Has ganado la partida!', '3')],
+                                         [decir('¡Te he ganado la partida!', '3')])])],
+        solucion=[(None, [('hat', 'events', ['al hacer clic en', ('icon', 'bandera')]),
+                          dar('MisPuntos', num('0')), dar('SusPuntos', num('0')),
+                          hasta(hexa('operators', hexa('operators', var('MisPuntos'), '=', num('3')), 'o',
+                                      hexa('operators', var('SusPuntos'), '=', num('3'))), [
+                              dar('sorteo', op('número aleatorio entre', num('1'), 'y', num('3'))),
+                              si(hexa('operators', var('sorteo'), '=', num('1')), [dar('maquina', txt('piedra'))]),
+                              si(hexa('operators', var('sorteo'), '=', num('2')), [dar('maquina', txt('papel'))]),
+                              si(hexa('operators', var('sorteo'), '=', num('3')), [dar('maquina', txt('tijera'))]),
+                              preguntar('piedra, papel o tijera'),
+                              decir(unir(txt('Yo he sacado '), var('maquina'))),
+                              sino(hexa('operators', RESP, '=', var('maquina')), [decir('¡Empate!')], [
+                                  sino(hexa('operators', hexa('operators', RESP, '=', txt('piedra')), 'y',
+                                            hexa('operators', var('maquina'), '=', txt('tijera'))),
+                                       [decir('¡Ganas tú!'), sumar('MisPuntos', '1')], [
+                                      sino(hexa('operators', hexa('operators', RESP, '=', txt('papel')), 'y',
+                                                hexa('operators', var('maquina'), '=', txt('piedra'))),
+                                           [decir('¡Ganas tú!'), sumar('MisPuntos', '1')], [
+                                          sino(hexa('operators', hexa('operators', RESP, '=', txt('tijera')), 'y',
+                                                    hexa('operators', var('maquina'), '=', txt('papel'))),
+                                               [decir('¡Ganas tú!'), sumar('MisPuntos', '1')],
+                                               [decir('¡Gano yo!'), sumar('SusPuntos', '1')])])])])]),
+                          sino(hexa('operators', var('MisPuntos'), '=', num('3')),
+                               [decir('¡Has ganado la partida!', '3')],
+                               [decir('¡Te he ganado la partida!', '3')])])],
+        comprueba='al pulsar la bandera se juegan rondas seguidas, el marcador sube con cada ronda '
+                  'ganada o perdida (los empates no cuentan) y, cuando uno de los dos llega a 3, el '
+                  'gato dice quién ha ganado la partida y el juego se para. Si vuelves a pulsar la '
+                  'bandera, el marcador empieza en 0.'),
 
     15: dict(
         objeto='el globo que se escapa',
@@ -716,7 +752,7 @@ RETOS = {
 # Qué objeto de la biblioteca es cada programa, para el .sb3 de soluciones y las pruebas.
 SPRITES = {1: ['Ball'], 2: ['Butterfly 1'], 3: ['Pencil'], 4: ['Bat'], 5: ['Convertible 2'],
            6: ['Parrot'], 7: ['Retro Robot'], 8: ['Dog2'], 9: ['Owl'], 10: ['Frog'],
-           11: ['Referee', 'Drum'], 12: ['Truck'], 13: ['Beetle', 'Beetle'], 14: ['Unicorn'],
+           11: ['Referee', 'Drum'], 12: ['Truck'], 13: ['Beetle', 'Beetle'], 14: ['Cat'],
            15: ['Balloon1'], 16: ['Grasshopper'], 17: ['Ballerina']}
 
 

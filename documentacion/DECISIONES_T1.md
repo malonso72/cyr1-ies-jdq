@@ -658,3 +658,21 @@ en marcha. Regla para los N.3: ni el disparador ni los controles comparten tecla
   antes que la mariquita y ver todavía el Tiempo = 0 de la partida anterior.
 - Desaparecen de la S13 el cronómetro, la meta y los niveles. La meta ya está en la S12 bis; el
   cronómetro no lo usa ninguna sesión posterior ni el kit.
+
+## 41. La S14 se simplifica y el unicornio sale (23-11-2026)
+
+- **Por qué** (Manuel, al probar el programa): era complicado y el 4.2 rompía el juego, porque el
+  gato cambiaba al disfraz de su jugada *antes* de preguntar y se sabía qué sacar para ganar. Y el
+  unicornio del 4.3 «no pinta nada»: no tenía relación con el juego.
+- **4.1 · una ronda** → 5: el programa de la página más los tres casos en que ganas (*y*),
+  encadenados en *si … si no*, y *¡Gano yo!* en el último *si no*. Se dibuja la cadena completa.
+  Sin marcador ni partida a 3, que obligaban a usar el *o* antes de presentarlo.
+- **4.2 · el gato enseña la mano** → 8: *cambiar disfraz a (maquina)* va **después** de
+  preguntar, y *cambiar disfraz a disfraz1* debajo de la bandera.
+- **4.3 · la partida a 3 puntos, a partir del texto** → 10: marcador y *repetir hasta que
+  (MisPuntos = 3) o (SusPuntos = 3)* alrededor de la ronda. El *o* se presenta aquí, donde hace
+  falta. El seudocódigo admite una línea en cursiva que no es un bloque («aquí dentro va toda la
+  ronda del 4.1»); el .sb3 de soluciones usa `solucion`, con la ronda completa.
+- **El aviso de escritura estaba mal**: el = de Scratch no distingue mayúsculas. Se queda el aviso
+  del plural y del espacio de más.
+- `plantilla._objetos` con un solo objeto ya no escribe «tiene que estar: y el gato».

@@ -89,12 +89,16 @@ const PRUEBAS = {
     const st = vm.runtime.getTargetForStage(); Object.values(st.variables).find(v => v.name === 'Tiempo').value = 0;
     await dormir(1300); ok(!p.visible, 's13: el escarabajo no se esconde al acabar el tiempo');
   },
-  14: async ({ obj, dice, tecla, contestar }) => {
-    const p = obj('Unicorn');
-    for (const [alt, adulto, esperado] of [['150', 'no', '¡Puedes subir a la montaña rusa!'], ['120', 'si', '¡Puedes subir a la montaña rusa!'], ['120', 'no', 'Lo siento, todavía no puedes subir']]) {
-      tecla('u'); await dormir(300); contestar(alt); await dormir(200); contestar(adulto); await dormir(300);
-      ok(dice(p) === esperado, 's14: ' + alt + '/' + adulto + ' -> ' + dice(p)); await dormir(3200);
+  14: async ({ vm, obj, dice, contestar, variable }) => {
+    // Partida a 3: se contesta siempre la jugada que gana a la de la máquina.
+    const p = obj('Cat'); const gana = { piedra: 'papel', papel: 'tijera', tijera: 'piedra' };
+    vm.greenFlag();
+    for (let r = 0; r < 3; r++) {
+      await dormir(300); contestar(gana[variable('maquina')]); await dormir(2400);
+      ok(dice(p) === '¡Ganas tú!', 's14: ronda ' + (r + 1) + ': ' + dice(p)); await dormir(2200);
     }
+    ok(Number(variable('MisPuntos')) === 3, 's14: MisPuntos ' + variable('MisPuntos'));
+    await dormir(300); ok(dice(p) === '¡Has ganado la partida!', 's14: final: ' + dice(p));
   },
   16: async ({ obj, dice, tecla, variable }) => {
     const p = obj('Grasshopper'); tecla('s'); await dormir(4000);
