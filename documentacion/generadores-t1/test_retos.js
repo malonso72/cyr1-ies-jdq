@@ -1,6 +1,6 @@
 // Ejecuta en scratch-vm (sin pantalla) los programas del apartado N.3 de T1 que no dependen
 // de «¿tocando?» ni del lápiz, y comprueba que hacen lo que dice su «Sabes que está bien si…».
-// Los de S03 (lápiz), S04 (puntero), S05 (borde), S12 (color) y S15 (borde) necesitan el
+// Los de S03 (lápiz), S04 (puntero), S05 (borde), S12 (color) necesitan el
 // editor de verdad: se prueban a mano en scratch.mit.edu, o con el navegador.
 //   cd /tmp && npm i scratch-vm
 //   python3 gen_sb3.py --retos && node test_retos.js
@@ -89,22 +89,7 @@ const PRUEBAS = {
     const st = vm.runtime.getTargetForStage(); Object.values(st.variables).find(v => v.name === 'Tiempo').value = 0;
     await dormir(1300); ok(!p.visible, 's13: el escarabajo no se esconde al acabar el tiempo');
   },
-  14: async ({ vm, obj, dice, contestar, variable }) => {
-    // Partida a 3: se contesta siempre la jugada que gana a la de la máquina.
-    const p = obj('Cat'); const gana = { piedra: 'papel', papel: 'tijera', tijera: 'piedra' };
-    vm.greenFlag();
-    for (let r = 0; r < 3; r++) {
-      await dormir(300); contestar(gana[variable('maquina')]); await dormir(2400);
-      ok(dice(p) === '¡Ganas tú!', 's14: ronda ' + (r + 1) + ': ' + dice(p)); await dormir(2200);
-    }
-    ok(Number(variable('MisPuntos')) === 3, 's14: MisPuntos ' + variable('MisPuntos'));
-    await dormir(300); ok(dice(p) === '¡Has ganado la partida!', 's14: final: ' + dice(p));
-  },
-  16: async ({ obj, dice, tecla, variable }) => {
-    const p = obj('Grasshopper'); tecla('s'); await dormir(4000);
-    ok(dice(p) === 'He dado 14 saltos', 's16: ' + dice(p)); ok(Number(variable('Saltos')) === 14, 's16: Saltos');
-  },
-  17: async ({ obj, dice, tecla }) => {
+  16: async ({ obj, dice, tecla }) => {
     const p = obj('Ballerina'); tecla('b'); await dormir(2600);
     ok(dice(p) === '¡Fin!', 's17 (arreglado): ' + dice(p));
   },

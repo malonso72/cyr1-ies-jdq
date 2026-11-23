@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Sesión 17 de T1 · Scratch: depuración.
+"""Sesión 16 de T1 · Scratch: depuración.
 
 Es la única sesión del trimestre en la que el alumnado no monta un programa desde cero:
 abre cinco que **casi** funcionan y averigua qué les pasa. Los cinco fallos son los que
@@ -156,8 +156,8 @@ def ficha(i, datos):
 
 
 s17 = pagina(
-    17, 'Depuración: encuentra el fallo',
-    'Sesión 17 de Scratch: cinco programas que casi funcionan, un fallo en cada uno y el '
+    16, 'Depuración: encuentra el fallo',
+    'Sesión 16 de Scratch: cinco programas que casi funcionan, un fallo en cada uno y el '
     'método para encontrarlo sin tocar bloques al azar. CyR 1º ESO.',
     'cinco programas arreglados y, sobre todo, <strong>un método</strong> para cuando el que '
     'falle sea el tuyo.',
@@ -252,11 +252,11 @@ s17 = pagina(
             '<li><strong>Archivo → Guardar en tu ordenador.</strong> Se descarga un '
             '<code>.sb3</code> a tu carpeta <strong>Descargas</strong>.</li>'
             '<li>Cámbiale el nombre a <strong>Sesion17_TuNombre.sb3</strong>.</li>'
-            '<li>Súbelo a la tarea de <strong>Moodle</strong> de la sesión 17, junto con las '
+            '<li>Súbelo a la tarea de <strong>Moodle</strong> de la sesión 16, junto con las '
             '<strong>cinco líneas</strong> de la tabla: qué le pasaba a cada uno y qué '
             'tocaste.</li></ol>')
 
-escribir(17, s17)
+escribir(16, s17)
 
 
 # ═══════════════════════════════════════════════════════════════════════════

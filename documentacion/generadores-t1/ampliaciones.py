@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Los apartados de «Tu actividad» de cada sesión de T1 (S01–S17): títulos, objetos y el N.2.
+"""Los apartados de «Tu actividad» de cada sesión de T1 (S01–S16): títulos, objetos y el N.2.
 
 «Tu actividad» tiene tres apartados numerados, con títulos que son órdenes (Manuel, 30-09:
 «nada de último paso ni reto… algo más taxativo»):
@@ -42,8 +42,7 @@ ORDEN_1 = {
     4: 'Monta las tres versiones', 5: 'Completa el programa', 6: 'Haz que el gato camine',
     7: 'Construye el diálogo', 8: 'Construye la calculadora', 9: 'Construye el quiz',
     10: 'Monta la carrera', 11: 'Haz que el gato avise al balón', 12: 'Monta el coche',
-    13: 'Caza la mariquita', 14: 'Completa el juego', 15: 'Monta la pelota y la pala',
-    16: 'Añade el marcador y el final', 17: 'Arregla los cinco programas',
+    13: 'Caza la mariquita', 16: 'Arregla los cinco programas',
 }
 ORDEN_2 = {
     1: 'Haz que el perro conteste al gato', 2: 'Haz que el gato recorra un rectángulo con la tecla R',
@@ -52,8 +51,7 @@ ORDEN_2 = {
     7: 'Haz que el gato calcule tu edad dentro de diez años', 8: 'Añade la resta, la multiplicación y la división',
     9: 'Añade las vidas', 10: 'Haz que el ganador diga su tiempo', 11: 'Encadena un segundo mensaje',
     12: 'Añade una estrella que dé puntos', 13: 'Ponle tiempo y pantalla de fin',
-    14: 'Haz que el gato enseñe la mano', 15: 'Maneja la pala con teclas y añade otra pelota',
-    16: 'Haz que la pelota cambie de color con los puntos', 17: 'Rompe un programa para otra pareja',
+    16: 'Rompe un programa para otra pareja',
 }
 
 # num -> [(objeto, apartados)]; un apartado entero k es «N.k»; un texto va tal cual.
@@ -72,10 +70,7 @@ OBJETOS = {
          ('el tambor', [3])],
     12: [('el coche', [1, 2, 3]), ('la estrella', [2]), ('el camión', [3])],
     13: [('la mariquita', [1, 2]), ('el escarabajo', [3])],
-    14: [('el gato', [1, 2, 3])],
-    15: [('la pelota', [1, 2]), ('la pala', [1, 2]), ('la segunda pelota', [2]), ('el globo', [3])],
-    16: [('las dos pelotas, la pala y el globo', ['de la sesión 15']), ('el saltamontes', [3])],
-    17: [('los cinco sospechosos', [1]), ('la bailarina', [3])],
+    16: [('los cinco sospechosos', [1]), ('la bailarina', [3])],
 }
 
 LOGRO = 'El apartado {n}.2 también está hecho y va en el mismo archivo.'
@@ -278,47 +273,7 @@ AMPLIACIONES = {
         'empezaría en la pantalla de fin y sin mariquita.') +
         '<p>Guárdalo bien: esta cuenta atrás es una de las piezas del kit del proyecto final.</p>')],
 
-    14: [('', '<p>Que el gato <strong>enseñe</strong> con un dibujo lo que ha sacado, '
-              '<strong>después</strong> de que tú contestes: como en el juego de verdad, los dos '
-              'enseñáis la mano a la vez.</p>' + P(
-        'Selecciona el gato y ve a la pestaña <strong>Disfraces</strong>.',
-        'Pinta tres disfraces nuevos (el pincel de abajo a la izquierda, <strong>Pinta</strong>): '
-        'una piedra, un papel y unas tijeras. No hace falta que sean bonitos.',
-        'Cámbiales el nombre, arriba, exactamente a <strong>piedra</strong>, '
-        '<strong>papel</strong> y <strong>tijera</strong>: igual que los textos de la variable '
-        '<em>maquina</em>.',
-        'Vuelve a Código. Justo debajo de <em>preguntar</em>, antes de <em>decir Yo he sacado…</em>, '
-        'pon <strong>cambiar disfraz a</strong> y mete la variable <strong>maquina</strong> en su '
-        'hueco: Scratch busca el disfraz que se llame igual. Si lo pones antes de preguntar, el gato '
-        'enseña su jugada antes de que contestes y ya sabes qué sacar para ganar.',
-        'Debajo de la bandera, pon <strong>cambiar disfraz a disfraz1</strong>, para que cada ronda '
-        'empiece con el gato normal.',
-        'Juega: el gato no cambia hasta que contestas.'))],
-
-    15: [('', '<p>La pala pasa a moverse con las teclas <strong>A</strong> y <strong>D</strong>, y '
-              'entra una segunda pelota.</p>' + P(
-        'Selecciona la <strong>pala</strong>. Quita el <em>ir a x: (posición x del ratón) y: '
-        '-140</em> de dentro del <em>por siempre</em>.',
-        'Antes del <em>por siempre</em>, pon <strong>ir a x: 0 y: -140</strong>.',
-        'Dentro del <em>por siempre</em>: <strong>si ¿tecla a presionada? entonces sumar a x '
-        '-10</strong> y <strong>si ¿tecla d presionada? entonces sumar a x 10</strong>. Es lo '
-        'de la sesión 5.',
-        'Haz clic derecho sobre el icono de la <strong>pelota</strong>, abajo a la derecha, y elige '
-        '<strong>duplicar</strong>. En el programa de la copia cambia la dirección de salida '
-        '<strong>160</strong> por <strong>200</strong>.',
-        'Pulsa la bandera: dos pelotas rebotando y una pala que manejas con A y D.'))],
-
-    16: [('', '<p>Cada vez que marcas, la pelota <strong>cambia de color</strong>. Y cuando lo '
-              'tengas, que sólo cambie cada 5 puntos.</p>' + P(
-        'Selecciona la pelota. En el condicional de la pala, junto a <em>sumar a Puntos 1</em>, '
-        'pon <strong>sumar al efecto color 25</strong>, de Apariencia.',
-        'Juega: cada punto, un color distinto.',
-        'Ahora mete ese bloque dentro de un <strong>si</strong> con el operador <strong>( ) = ( '
-        ')</strong>: en un hueco, <strong>( Puntos ) módulo ( 5 )</strong>; en el otro, '
-        '<strong>0</strong>.',
-        'Juega: el color sólo cambia a los 5, 10, 15… puntos.'))],
-
-    17: [('', '<p>Para romper algo a propósito hay que entenderlo mejor que para arreglarlo.</p>' + P(
+    16: [('', '<p>Para romper algo a propósito hay que entenderlo mejor que para arreglarlo.</p>' + P(
         'Abre en otra pestaña un programa tuyo de otra sesión (el Pong vale).',
         'Métele <strong>un solo fallo</strong> de los cinco tipos de hoy, uno que se note al '
         'ejecutar: quita un <em>ir a</em>, un estilo de rotación, un <em>dar a … el valor 0</em>, '

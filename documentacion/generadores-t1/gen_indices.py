@@ -11,10 +11,10 @@ TITULOS = {
     6: 'Animaciones con disfraces', 7: 'Preguntas y respuestas', 8: 'Variables I',
     9: 'Variables II, azar y puntuación', 10: 'Juego de carreras',
     11: 'Mensajes entre objetos', 12: 'Carretera · Parte 1', '12b': 'Carretera · Parte 2', 13: 'Caza la mariquita',
-    14: 'Piedra, papel o tijera', 15: 'Pong I', 16: 'Pong II',
-    17: 'Depuración: encuentra el fallo',
-    18: 'Proyecto final: idea y diseño', 19: 'Proyecto final: construcción',
-    20: 'Proyecto final: mejoras', 21: 'Presentación de proyectos',
+    14: 'Pong I', 15: 'Pong II',
+    16: 'Depuración: encuentra el fallo',
+    17: 'Proyecto final: idea y diseño', 18: 'Proyecto final: construcción',
+    19: 'Proyecto final: mejoras', 20: 'Presentación de proyectos',
 }
 
 QUE_HACES = {
@@ -32,14 +32,13 @@ QUE_HACES = {
     12: 'Dibujas en Scratch el fondo de un juego de carreras: césped y carretera.',
     '12b': 'Programas un coche que recorre la carretera hasta la meta sin salirse al césped.',
     13: 'Un juego de puntería con el ratón: caza la mariquita antes de que se acabe el tiempo.',
-    14: 'Juegas contra el ordenador, que elige sin hacer trampas.',
-    15: 'La mecánica del Pong: pelota que rebota y pala que sigue al ratón.',
-    16: 'Marcador, fin de partida y dificultad que sube sola.',
-    17: 'Arreglas cinco programas rotos y sales sabiendo buscar un fallo.',
-    18: 'Eliges tu proyecto y escribes la ficha de diseño. Hoy no se programa.',
-    19: 'Kit de piezas reutilizables y primera versión jugable.',
-    20: 'Depuras tu propio juego y lo pules.',
-    21: 'Rúbrica, guion de un minuto y entrega definitiva.',
+    14: 'Un Pong que se juega: pelota que rebota en la pala, final y marcador.',
+    15: 'El Pong más difícil: la pelota acelera, tres vidas y récord.',
+    16: 'Arreglas cinco programas rotos y sales sabiendo buscar un fallo.',
+    17: 'Eliges tu proyecto y escribes la ficha de diseño. Hoy no se programa.',
+    18: 'Kit de piezas reutilizables y primera versión jugable.',
+    19: 'Depuras tu propio juego y lo pules.',
+    20: 'Rúbrica, guion de un minuto y entrega definitiva.',
 }
 
 BLOQUES = [
@@ -49,14 +48,14 @@ BLOQUES = [
     ('🎛️ Datos e interacción', 'S06–S11',
      'Animar, preguntar, guardar datos en variables, usar el azar y coordinar dos objetos '
      'con mensajes.', range(6, 12)),
-    ('🎮 Juegos completos', 'S12–S16',
-     'Tres juegos de principio a fin: carretera, piedra-papel-tijera y Pong. Aquí se junta '
-     'todo lo anterior.', [12, '12b', 13, 14, 15, 16]),
-    ('🔍 Depuración', 'S17',
+    ('🎮 Juegos completos', 'S12–S15',
+     'Tres juegos de principio a fin: carretera, caza la mariquita y Pong. Aquí se junta '
+     'todo lo anterior.', [12, '12b', 13, 14, 15]),
+    ('🔍 Depuración', 'S16',
      'Antes de construir lo tuyo: aprender a encontrar un fallo en un programa que casi '
-     'funciona, con el método y sin tocar bloques al azar.', range(17, 18)),
-    ('🚀 Proyecto final', 'S18–S21',
-     'Tu propio proyecto: diseñarlo, construirlo, depurarlo y presentarlo.', range(18, 22)),
+     'funciona, con el método y sin tocar bloques al azar.', range(16, 17)),
+    ('🚀 Proyecto final', 'S17–S20',
+     'Tu propio proyecto: diseñarlo, construirlo, depurarlo y presentarlo.', range(17, 21)),
 ]
 
 
@@ -182,7 +181,7 @@ print('escrito sesiones/index.html (%d bytes)' % os.path.getsize(ruta))
 # La portada se dejó en TRES tarjetas —presentación, abrir Scratch y sesiones—
 # porque el alumnado no entra por aquí: entra desde Moodle directo a la sesión.
 # Todo lo demás tiene ya su puerta: el cuadernillo se enlaza página a página
-# desde cada sesión, y a los juegos se llega desde la S18 y la S19.
+# desde cada sesión, y a los juegos se llega desde la S17 y la S18.
 HUB = '''<!DOCTYPE html>
 <html lang="es">
 <head>
@@ -268,7 +267,7 @@ HUB = '''<!DOCTYPE html>
   <summary>📋 Enfoque de trabajo</summary>
   <div class="criterios-body">
     <p>Cada sesión tiene su propia página: un programa que hay que <strong>leer y entender antes de escribir el tuyo</strong>, una pregunta de comprensión, la actividad y la entrega. Se trabaja con Scratch abierto al lado, en el navegador, sin instalar nada y sin cuenta. El cuadernillo antiguo queda como consulta: cada sesión enlaza su página exacta.</p>
-    <p>Las <strong>cuatro últimas sesiones</strong> son el proyecto final, y no se parte de cero: se elige una de <a href="juegos/index.html">tres bases</a> —Arkanoid, Space Invaders o Esquivar lo que cae— y se hace una versión propia. La evaluación combina las entregas de cada sesión en Moodle y ese proyecto, con una rúbrica que se publica en la <a href="sesiones/s18.html#rubrica">sesión 18</a>, el día del diseño.</p>
+    <p>Las <strong>cuatro últimas sesiones</strong> son el proyecto final, y no se parte de cero: se elige una de <a href="juegos/index.html">tres bases</a> —Arkanoid, Space Invaders o Esquivar lo que cae— y se hace una versión propia. La evaluación combina las entregas de cada sesión en Moodle y ese proyecto, con una rúbrica que se publica en la <a href="sesiones/s17.html#rubrica">sesión 17</a>, el día del diseño.</p>
   </div>
 </details>
 

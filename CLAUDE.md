@@ -84,10 +84,12 @@ clase sin que las presentaciones de la S21 salgan iguales.
 - La portada del trimestre está en **tres tarjetas** —presentación, abrir Scratch y sesiones—
   porque el alumnado no entra por ahí: entra desde Moodle directo a la sesión. Si se añade algo,
   que sea porque hace falta desde la portada, no porque exista.
-- Las páginas: `trimestres/t1-scratch/sesiones/s01..s21.html`. La **S17 es de depuración**:
+- Las páginas: `trimestres/t1-scratch/sesiones/s01..s20.html` (más `s12b.html`). Desde el
+  23-11-2026 no hay piedra, papel o tijera: el Pong es S14-S15 y lo demás se corrió un número
+  (DECISIONES_T1 §42). La **S16 es de depuración**:
   cinco programas con un fallo plantado cada uno, en `materiales/depuracion.sb3`, y la
   versión arreglada en `_soluciones/sb3/`. Los escribe `gen_s17_depuracion.py`, que dibuja la
-  página y genera los dos `.sb3` desde los mismos programas. El proyecto final es S18–S21.
+  página y genera los dos `.sb3` desde los mismos programas. El proyecto final es S17–S20.
 - Las tres bases del proyecto: `trimestres/t1-scratch/juegos/` (`arkanoid`, `space-invaders`,
   `esquivar`, más su índice). El resto de páginas de esa carpeta son las viejas, con su PDF.
   Las mismas tres bases existen como **`.sb3` en `_soluciones/sb3/`** (privada): las escribe

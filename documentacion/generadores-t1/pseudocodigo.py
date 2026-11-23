@@ -345,7 +345,7 @@ def num(n):
 # ------------------------------------------------------------------ los N.3
 # num -> dict(objeto, planteamiento, preparar, programas=[(etiqueta, programa)], comprueba,
 #             solucion=opcional, objetos_sb3=[nombres]) ; `objeto` completa «Monta … a partir del
-# texto». `solucion` sólo si lo que se enseña NO es lo que hay que conseguir (S17).
+# texto». `solucion` sólo si lo que se enseña NO es lo que hay que conseguir (S16).
 RETOS = {
     1: dict(
         objeto='la pelota que se presenta',
@@ -635,95 +635,7 @@ RETOS = {
                   'cuando la cazas; el escarabajo, todo el rato. Cuando el Tiempo llega a 0 '
                   'desaparece, y en la pantalla de fin ya no se le puede hacer clic.'),
 
-    14: dict(
-        objeto='la partida a 3 puntos',
-        planteamiento='El juego deja de ser una sola ronda: se juega hasta que uno de los dos llega '
-                      'a 3 puntos, y al final el gato dice quién ha ganado la partida. Todo va en el '
-                      'mismo programa del gato.',
-        preparar=['Crea las variables <strong>MisPuntos</strong> y <strong>SusPuntos</strong>.',
-                  'En la ronda del 4.1, debajo de cada <em>decir ¡Ganas tú!</em> pon '
-                  '<strong>sumar a MisPuntos 1</strong>, y debajo de <em>decir ¡Gano yo!</em>, '
-                  '<strong>sumar a SusPuntos 1</strong>.',
-                  'Monta el programa de abajo. La ronda entera, desde <em>dar a sorteo</em> hasta el '
-                  'último <em>si no</em>, se arrastra dentro del <em>repetir hasta que</em>: si coges '
-                  'el primer bloque, se viene todo lo que tiene debajo.',
-                  'La condición del <em>repetir</em> lleva el operador verde <strong>o</strong>: vale '
-                  '«sí» cuando se cumple al menos una de las dos.',
-                  'Juega una partida entera con la bandera.'],
-        programas=[('En el gato:', [('hat', 'events', ['al hacer clic en', ('icon', 'bandera')]),
-                                    dar('MisPuntos', num('0')), dar('SusPuntos', num('0')),
-                                    hasta(hexa('operators', hexa('operators', var('MisPuntos'), '=', num('3')), 'o',
-                                                hexa('operators', var('SusPuntos'), '=', num('3'))),
-                                          ['aquí dentro va toda la ronda del 4.1']),
-                                    sino(hexa('operators', var('MisPuntos'), '=', num('3')),
-                                         [decir('¡Has ganado la partida!', '3')],
-                                         [decir('¡Te he ganado la partida!', '3')])])],
-        solucion=[(None, [('hat', 'events', ['al hacer clic en', ('icon', 'bandera')]),
-                          dar('MisPuntos', num('0')), dar('SusPuntos', num('0')),
-                          hasta(hexa('operators', hexa('operators', var('MisPuntos'), '=', num('3')), 'o',
-                                      hexa('operators', var('SusPuntos'), '=', num('3'))), [
-                              dar('sorteo', op('número aleatorio entre', num('1'), 'y', num('3'))),
-                              si(hexa('operators', var('sorteo'), '=', num('1')), [dar('maquina', txt('piedra'))]),
-                              si(hexa('operators', var('sorteo'), '=', num('2')), [dar('maquina', txt('papel'))]),
-                              si(hexa('operators', var('sorteo'), '=', num('3')), [dar('maquina', txt('tijera'))]),
-                              preguntar('piedra, papel o tijera'),
-                              decir(unir(txt('Yo he sacado '), var('maquina'))),
-                              sino(hexa('operators', RESP, '=', var('maquina')), [decir('¡Empate!')], [
-                                  sino(hexa('operators', hexa('operators', RESP, '=', txt('piedra')), 'y',
-                                            hexa('operators', var('maquina'), '=', txt('tijera'))),
-                                       [decir('¡Ganas tú!'), sumar('MisPuntos', '1')], [
-                                      sino(hexa('operators', hexa('operators', RESP, '=', txt('papel')), 'y',
-                                                hexa('operators', var('maquina'), '=', txt('piedra'))),
-                                           [decir('¡Ganas tú!'), sumar('MisPuntos', '1')], [
-                                          sino(hexa('operators', hexa('operators', RESP, '=', txt('tijera')), 'y',
-                                                    hexa('operators', var('maquina'), '=', txt('papel'))),
-                                               [decir('¡Ganas tú!'), sumar('MisPuntos', '1')],
-                                               [decir('¡Gano yo!'), sumar('SusPuntos', '1')])])])])]),
-                          sino(hexa('operators', var('MisPuntos'), '=', num('3')),
-                               [decir('¡Has ganado la partida!', '3')],
-                               [decir('¡Te he ganado la partida!', '3')])])],
-        comprueba='al pulsar la bandera se juegan rondas seguidas, el marcador sube con cada ronda '
-                  'ganada o perdida (los empates no cuentan) y, cuando uno de los dos llega a 3, el '
-                  'gato dice quién ha ganado la partida y el juego se para. Si vuelves a pulsar la '
-                  'bandera, el marcador empieza en 0.'),
-
-    15: dict(
-        objeto='el globo que se escapa',
-        planteamiento='Un globo que sube solo, temblando a los lados, hasta que toca el techo y '
-                      'explota.',
-        preparar=[elige('Balloon1', 'Balloon', 'el globo'),
-                  selecciona('el globo', 'las pelotas ni en la pala'),
-                  'Monta el programa de abajo, línea a línea.',
-                  prueba('G', 'el Pong')],
-        programas=[(None, [K('g'), ('stack', 'looks', ['mostrar']), ir('0', '-100'),
-                           hasta(BORDE, [('stack', 'motion', ['sumar a y', ('num', '3')]),
-                                         ('stack', 'motion', ['sumar a x', op('número aleatorio entre', num('-3'), 'y', num('3'))])]),
-                           decir('¡Pum!', '1'), ('stack', 'looks', ['esconder'])])],
-        comprueba='al pulsar G el globo aparece abajo, en el centro, y sube despacio moviéndose un '
-                  'poco a izquierda y derecha. Cuando toca el borde de arriba dice «¡Pum!» y '
-                  'desaparece. Si vuelves a pulsar G, reaparece abajo.'),
-
     16: dict(
-        objeto='el saltamontes que cuenta sus saltos',
-        planteamiento='Un saltamontes que cruza el escenario a saltos y al final dice cuántos ha '
-                      'dado.',
-        preparar=[elige('Grasshopper', 'Grass', 'el saltamontes'),
-                  selecciona('el saltamontes', 'las pelotas, la pala ni el globo'),
-                  'Crea la variable <strong>Saltos</strong>.',
-                  'Monta el programa de abajo, línea a línea.',
-                  prueba('S', 'el Pong')],
-        programas=[(None, [K('s'), dar('Saltos', num('0')), ir('-200', '-100'),
-                           hasta(hexa('operators', POSX, '>', num('200')), [
-                               ('stack', 'motion', ['sumar a y', ('num', '40')]), esperar('0.2'),
-                               ('stack', 'motion', ['sumar a y', ('num', '-40')]),
-                               ('stack', 'motion', ['sumar a x', ('num', '30')]),
-                               sumar('Saltos', '1')]),
-                           decir(unir(txt('He dado '), unir(var('Saltos'), txt(' saltos'))), '3')])],
-        comprueba='al pulsar S el saltamontes va a la izquierda y cruza a saltos hasta la derecha. '
-                  'Al final dice «He dado 14 saltos». Siempre 14: piensa por qué con la cuenta '
-                  '(-200 + 30 × 14).'),
-
-    17: dict(
         objeto='la bailarina que no para',
         planteamiento='Una bailarina que tiene que dar cuatro pasos de baile y decir «¡Fin!». '
                       '<strong>El programa, tal y como está escrito, tiene un fallo</strong>: '
@@ -752,8 +664,7 @@ RETOS = {
 # Qué objeto de la biblioteca es cada programa, para el .sb3 de soluciones y las pruebas.
 SPRITES = {1: ['Ball'], 2: ['Butterfly 1'], 3: ['Pencil'], 4: ['Bat'], 5: ['Convertible 2'],
            6: ['Parrot'], 7: ['Retro Robot'], 8: ['Dog2'], 9: ['Owl'], 10: ['Frog'],
-           11: ['Referee', 'Drum'], 12: ['Truck'], 13: ['Beetle', 'Beetle'], 14: ['Cat'],
-           15: ['Balloon1'], 16: ['Grasshopper'], 17: ['Ballerina']}
+           11: ['Referee', 'Drum'], 12: ['Truck'], 13: ['Beetle', 'Beetle'], 16: ['Ballerina']}
 
 
 def caja_reto(num, seccion=4):

@@ -460,117 +460,16 @@ s13 = pagina(
                  'Al pulsar la bandera, Puntos vuelve a 0.'])),
     ])
 
-# ============================================================ S14
-P14 = [
-    BANDERA,
-    ('stack', 'variables', ['dar a', ('drop', 'sorteo'), 'el valor',
-                            op('número aleatorio entre', ('num', '1'), 'y', ('num', '3'))]),
-    si(hexa('operators', var('sorteo'), '=', ('num', '1')),
-       [('stack', 'variables', ['dar a', ('drop', 'maquina'), 'el valor', ('txt', 'piedra')])]),
-    si(hexa('operators', var('sorteo'), '=', ('num', '2')),
-       [('stack', 'variables', ['dar a', ('drop', 'maquina'), 'el valor', ('txt', 'papel')])]),
-    si(hexa('operators', var('sorteo'), '=', ('num', '3')),
-       [('stack', 'variables', ['dar a', ('drop', 'maquina'), 'el valor', ('txt', 'tijera')])]),
-    ('stack', 'sensing', ['preguntar', ('txt', 'piedra, papel o tijera'), 'y esperar']),
-    ('stack', 'looks', ['decir', op('unir', ('txt', 'Yo he sacado '), var('maquina')),
-                        'durante', ('num', '2'), 'segundos']),
-    ('ce', 'control', ['si', hexa('operators', RESP, '=', var('maquina')), 'entonces'],
-     [('stack', 'looks', ['decir', ('txt', '¡Empate!'), 'durante', ('num', '2'), 'segundos'])],
-     ['si no'],
-     [('stack', 'looks', ['decir', ('txt', 'Uno de los dos ha ganado…'),
-                          'durante', ('num', '2'), 'segundos'])]),
-]
-def _gana14(tu, maq):
-    return hexa('operators', hexa('operators', RESP, '=', ('txt', tu)), 'y',
-                hexa('operators', var('maquina'), '=', ('txt', maq)))
-
-
-_GANAS14 = [('stack', 'looks', ['decir', ('txt', '¡Ganas tú!'), 'durante', ('num', '2'), 'segundos'])]
-# El «si no» del empate, completo: tres casos en que ganas, encadenados, y al final pierdes.
-CADENA14 = [
-    ('ce', 'control', ['si', _gana14('piedra', 'tijera'), 'entonces'], list(_GANAS14), ['si no'], [
-        ('ce', 'control', ['si', _gana14('papel', 'piedra'), 'entonces'], list(_GANAS14), ['si no'], [
-            ('ce', 'control', ['si', _gana14('tijera', 'papel'), 'entonces'], list(_GANAS14), ['si no'], [
-                ('stack', 'looks', ['decir', ('txt', '¡Gano yo!'), 'durante', ('num', '2'),
-                                    'segundos'])])])]),
-]
-
-s14 = pagina(
-    14, 'Piedra, papel o tijera',
-    'Sesión 14 de Scratch: azar, comparación de textos y el operador y. Un juego contra el '
-    'ordenador. CyR 1º ESO.',
-    'un juego <strong>contra el ordenador</strong> en el que él elige a la vez que tú y sin hacer '
-    'trampas.',
-    [
-        ('Cómo elige el ordenador',
-         '<p>El ordenador no sabe sacar «piedra»: sabe sacar <strong>números</strong>. Así que se '
-         'hace en dos pasos: primero se sortea un número del 1 al 3, y después se traduce a '
-         'palabra.</p>'
-         '<p>Es un truco que vas a usar muchas veces: <em>los ordenadores manejan números; las '
-         'palabras se las ponemos nosotros encima</em>.</p>'),
-
-        ('Lee este programa',
-         caja(P14, 'Programa: sortear un número entre 1 y 3 en la variable sorteo, traducirlo a '
-                   'piedra, papel o tijera en la variable maquina, preguntar al jugador, anunciar '
-                   'la jugada de la máquina y, si coinciden, decir ¡Empate!, si no, decir que uno '
-                   'de los dos ha ganado') +
-         secuencia([
-             'Se sortea <code>sorteo</code>: 1, 2 o 3.',
-             'Los tres condicionales traducen ese número a una palabra en <code>maquina</code>. '
-             'Sólo uno de los tres se cumple.',
-             'Se pregunta al jugador <em>después</em> del sorteo, pero eso no es trampa: el '
-             'ordenador ya había decidido y no puede cambiar.',
-             'Se anuncia la jugada de la máquina.',
-             'El último condicional compara las dos jugadas. De momento sólo sabe detectar el '
-             'empate: lo demás lo vas a añadir tú.'])),
-
-        ('Comprueba que lo has entendido',
-         pregunta('1', 'En una partida, ¿cuántas combinaciones distintas pueden salir?',
-                  [('tres', '3, una por cada jugada posible',
-                    'No: 3 son las jugadas de <b>uno</b> de los dos. Hay que contar las de los dos '
-                    'a la vez.'),
-                   ('nueve', '9',
-                    'Correcto: 3 jugadas tuyas × 3 de la máquina. Pero fíjate en algo importante: '
-                    '<b>no hacen falta 9 condicionales</b>. Con uno resuelves los 3 empates, y de '
-                    'las 6 que quedan basta con comprobar las 3 en las que ganas tú; si no ganas y '
-                    'no empatas, has perdido.'),
-                   ('seis', '6, quitando los empates',
-                    'Los empates también son resultados posibles. Son 9 en total, de los cuales 3 '
-                    'son empate.')],
-                  'nueve')),
-
-        ('Tu actividad',
-         pasos([
-             'Crea las variables <strong>sorteo</strong> y <strong>maquina</strong>.',
-             'Monta el programa de arriba en el gato y juega hasta que te salga un empate.',
-             'Quita el <em>decir Uno de los dos ha ganado…</em> del <em>si no</em> y pon en su '
-             'sitio el trozo de abajo: los <strong>tres casos en los que ganas tú</strong>, uno '
-             'dentro del <em>si no</em> del anterior.',
-             'En el último <em>si no</em> va <strong>¡Gano yo!</strong>: si no es empate y no has '
-             'ganado, has perdido. No hace falta comprobarlo.',
-             'Juega hasta que te salgan los tres resultados: empate, ganas y pierdes.']) +
-         caja(CADENA14, 'Tres condicionales si… si no encadenados con el operador y: piedra gana a '
-                        'tijera, papel gana a piedra, tijera gana a papel; si no se cumple ninguno, '
-                        'decir ¡Gano yo!',
-              pie='El operador verde <strong>&lt;&gt; y &lt;&gt;</strong> junta dos condiciones: '
-                  'sólo vale «sí» cuando <em>las dos</em> se cumplen a la vez.') +
-         ojo('Cuidado con lo que escribe el jugador',
-             '<p>El programa compara textos letra a letra: «tijeras» en plural o «piedra » con un '
-             'espacio detrás <strong>no coinciden</strong> con «tijera» o «piedra», y el juego dirá '
-             'que has perdido. Las mayúsculas, en cambio, dan igual: para Scratch «Piedra» y '
-             '«piedra» son lo mismo.</p>'
-             '<p style="margin-bottom:0">Por eso el bloque de preguntar dice exactamente qué hay '
-             'que escribir.</p>')),
-
-        ('Lo has conseguido si…',
-         logros(['La máquina saca una jugada distinta cada partida.',
-                 'El juego distingue correctamente ganar, perder y empatar.',
-                 'Has usado el operador <em>y</em> en los tres casos en que ganas.'])),
-    ],
-    nav_extra=guia('ejercicio-piedra-papel-tijera.pdf', 'Piedra, papel o tijera en PDF'))
-
-# ============================================================ S15
-PELOTA15 = [
+# ============================================================ S14 · Pong I
+# DECISIONES_T1 §42: la S14 antigua (piedra, papel o tijera) se quitó y el Pong pasó a S14-S15,
+# más dirigido: los tres apartados con los bloques dibujados y pasos de uno o dos bloques.
+NOROT14 = ('stack', 'motion', ['fijar estilo de rotación a', ('drop', 'no rotar')])
+REBOTE14 = si(hexa('sensing', '¿tocando', ('drop', 'Pala'), '?'),
+              [('stack', 'sound', ['iniciar sonido', ('drop', 'Pop')]),
+               ('stack', 'motion', ['apuntar en dirección',
+                                    op('número aleatorio entre', ('num', '-45'), 'y', ('num', '45'))]),
+               ('stack', 'motion', ['mover', ('num', '20'), 'pasos'])])
+PELOTA14 = [
     BANDERA,
     ('stack', 'looks', ['fijar tamaño al', ('num', '50'), '%']),
     ('stack', 'motion', ['ir a x:', ('num', '0'), 'y:', ('num', '100')]),
@@ -578,52 +477,75 @@ PELOTA15 = [
     ('c', 'control', ['por siempre'], [
         ('stack', 'motion', ['mover', ('num', '8'), 'pasos']),
         ('stack', 'motion', ['si toca un borde, rebotar']),
+        REBOTE14,
     ]),
 ]
-PALA15 = [
-    BANDERA,
-    ('stack', 'motion', ['fijar estilo de rotación a', ('drop', 'no rotar')]),
+PALA14 = [
+    BANDERA, NOROT14,
     ('c', 'control', ['por siempre'], [
-        ('stack', 'motion', ['ir a x:', rep('sensing', 'posición x del ratón'),
-                             'y:', ('num', '-140')]),
+        ('stack', 'motion', ['ir a x:', rep('sensing', 'posición x del ratón'), 'y:', ('num', '-140')]),
     ]),
 ]
+_ABAJO = hexa('operators', rep('motion', 'posición en y'), '<', ('num', '-155'))
+FIN14 = [si(_ABAJO, [('stack', 'looks', ['decir', ('txt', '¡Fin!'), 'durante', ('num', '2'), 'segundos']),
+                     ('cap', 'control', ['detener', ('drop', 'todos')])])]
+_FINP = op('unir', ('txt', 'Fin. Puntos: '), var('Puntos'))
+PUNTOS0_14 = [BANDERA, ('stack', 'variables', ['dar a', ('drop', 'Puntos'), 'el valor', ('num', '0')])]
+REBOTEP14 = [si(hexa('sensing', '¿tocando', ('drop', 'Pala'), '?'),
+                [('stack', 'sound', ['iniciar sonido', ('drop', 'Pop')]),
+                 ('stack', 'variables', ['sumar a', ('drop', 'Puntos'), ('num', '1')]),
+                 ('stack', 'motion', ['apuntar en dirección',
+                                      op('número aleatorio entre', ('num', '-45'), 'y', ('num', '45'))]),
+                 ('stack', 'motion', ['mover', ('num', '20'), 'pasos'])])]
+FINP14 = [si(_ABAJO, [('stack', 'looks', ['decir', _FINP, 'durante', ('num', '2'), 'segundos']),
+                      ('cap', 'control', ['detener', ('drop', 'todos')])])]
 
-s15 = pagina(
-    15, 'Pong I',
-    'Sesión 15 de Scratch: la mecánica básica del Pong. Pelota que rebota y pala que sigue al '
-    'ratón. CyR 1º ESO.',
-    'la mecánica del <strong>Pong</strong>: una pelota que rebota por toda la pantalla y una pala '
-    'que sigue a tu ratón.',
+A14 = 4    # número de la sección «Tu actividad» en S14 y S15
+
+
+def _objs(lista):
+    return ('<p class="objetos">Al terminar, en tu proyecto tiene que estar: %s. Cada objeto, '
+            'con su programa.</p>\n' % lista)
+
+
+def _partes(a, lista):
+    return (_escala12(a, (('%d.1' % a, '5'), ('%d.1 y %d.2' % (a, a), '8'),
+                          ('%d.1, %d.2 y %d.3' % (a, a, a), '10')))
+            + '<p class="partes">En el proyecto tienen que estar: %s.</p>\n' % lista)
+
+
+s14 = pagina(
+    14, 'Pong I',
+    'Sesión 14 de Scratch: el Pong. Una pelota que rebota en las paredes y en una pala que sigue '
+    'al ratón, un final cuando la pelota se escapa y un marcador. CyR 1º ESO.',
+    'un <strong>Pong</strong> que se puede jugar: una pelota que rebota en las paredes y en tu '
+    'pala, que se acaba si la dejas caer y que cuenta tus puntos.',
     [
-        ('Dos objetos, dos programas, a la vez',
-         '<p>El Pong es el videojuego más antiguo que se sigue jugando, y por dentro es asombrosamente '
-         'simple: <strong>una pelota que no para nunca</strong> y <strong>una pala que obedece al '
-         'jugador</strong>. Hoy montas esas dos piezas. La puntuación y el final de la partida son '
-         'la sesión que viene.</p>'
-         '<p>Necesitas dos objetos: una pelota (la <em>Ball</em> de la biblioteca vale) y una pala. '
-         'La pala la puedes dibujar tú: un rectángulo alargado con la herramienta de dibujo.</p>'),
+        ('Lo que vas a montar',
+         '<p>El juego tiene dos objetos, cada uno con su programa: una <strong>pelota</strong> que '
+         'se mueve sola y rebota, y una <strong>pala</strong> que se mueve con el ratón. Los dos '
+         'programas arrancan con la bandera y funcionan a la vez.</p>'),
 
         ('Lee estos dos programas',
-         dos_cajas(('Objeto <strong>Pelota</strong>', PELOTA15,
+         dos_cajas(('Objeto <strong>Pelota</strong>', PELOTA14,
                     'Programa de la pelota: fijar tamaño al 50 por ciento, ir a x 0 y 100, apuntar '
-                    'en dirección 160 y, por siempre, mover 8 pasos y si toca un borde rebotar'),
-                   ('Objeto <strong>Pala</strong>', PALA15,
+                    'en dirección 160 y, por siempre, mover 8 pasos, si toca un borde rebotar, y si '
+                    'toca la Pala, iniciar el sonido Pop, apuntar en una dirección aleatoria entre '
+                    'menos 45 y 45 y mover 20 pasos'),
+                   ('Objeto <strong>Pala</strong>', PALA14,
                     'Programa de la pala: fijar estilo de rotación a no rotar y, por siempre, ir a '
-                    'la posición x del ratón manteniendo la y en menos 140')) +
-         '<p>Aquí no hay un orden que seguir: los dos programas arrancan con la bandera y '
-         '<strong>corren a la vez</strong>, cada uno a lo suyo.</p>' +
+                    'la posición x del ratón con la y en menos 140')) +
          claves([
              ('La pelota',
-              'Se coloca arriba y apunta hacia abajo y a la derecha (dirección 160). Su '
-              '<strong>por siempre</strong> hace sólo dos cosas: <em>mover (8) pasos</em> y '
-              '<em>si toca un borde, rebotar</em>. Ese par de bloques es todo el «motor» del '
-              'juego.'),
+              'Empieza arriba, mirando hacia abajo (dirección 160). En cada vuelta del <em>por '
+              'siempre</em> avanza 8 pasos y, si toca una pared, rebota.'),
+             ('El rebote en la pala',
+              'Si toca la pala, suena y sale hacia arriba en una dirección al azar entre −45 y 45: '
+              'así no rebota siempre igual. El <em>mover 20 pasos</em> la separa de la pala para '
+              'que no la siga tocando en la vuelta siguiente.'),
              ('La pala',
-              'Tiene su propio <strong>por siempre</strong>. <strong>posición x del ratón</strong> '
-              'es un informador de Sensores: vale la coordenada horizontal del cursor. Al '
-              'metérselo al <em>ir a x:</em>, la pala se pega al ratón en horizontal, pero se '
-              'queda siempre a la misma altura.')])),
+              '<strong>posición x del ratón</strong> (en Sensores) vale la posición horizontal del '
+              'ratón. La pala va siempre a esa x, pero se queda a la misma altura, en −140.')])),
 
         ('Comprueba que lo has entendido',
          pregunta('1', '¿Por qué la pala usa <em>ir a x: (…) y: (−140)</em> y no <em>mover (…) pasos</em>?',
@@ -631,134 +553,191 @@ s15 = pagina(
                     'No es cuestión de velocidad: los dos bloques van igual de rápido dentro del bucle.'),
                    ('coloca', 'Porque la pala tiene que estar exactamente donde está el ratón, y '
                     '<em>ir a</em> la coloca ahí; <em>mover</em> sólo la empuja un poco',
-                    'Correcto. <b>ir a</b> es un salto a una posición concreta; <b>mover</b> es un '
-                    'desplazamiento relativo. Para seguir al ratón hace falta lo primero.'),
+                    'Correcto. <b>ir a</b> lleva el objeto a una posición concreta; <b>mover</b> lo '
+                    'desplaza desde donde está. Para seguir al ratón hace falta lo primero.'),
                    ('pelota', 'Porque mover sólo funciona en la pelota',
                     'No: <em>mover</em> funciona en cualquier objeto. Lo que pasa es que no sirve '
                     'para lo que queremos aquí.')],
                   'coloca')),
 
         ('Tu actividad',
-         pasos([
-             'Borra el gato: clic derecho sobre su icono y <strong>borrar</strong>. Hoy no hace '
-             'falta.',
-             'Añade la pelota (busca <strong>Ball</strong>) y la pala (busca <strong>Paddle</strong>). '
-             'A la pala cámbiale el nombre a <strong>Pala</strong>: la sesión 16 la busca con ese '
-             'nombre. Monta los dos programas, cada uno en el suyo.',
-             'Comprueba que la pala se mueve con el ratón y no se sale por arriba ni por abajo.',
-             'Ajusta la <strong>velocidad de la pelota</strong> (los 8 pasos). Busca un valor que '
-             'se pueda seguir con la vista pero no aburra.',
-             'Cambia la <strong>anchura de la pala</strong> desde la pestaña Disfraces. Una pala '
-             'ancha hace el juego fácil; una estrecha, imposible.',
-             'Ponle un fondo oscuro para que la pelota se vea bien.']) +
-         ojo('De momento la pelota rebota también abajo',
-             '<p>Con <em>si toca un borde, rebotar</em>, la pelota rebota en los <strong>cuatro</strong> '
-             'bordes, incluido el de abajo. Eso significa que ahora mismo es imposible perder: la '
-             'pala no sirve para nada.</p>'
-             '<p style="margin-bottom:0">Está bien así. En la sesión siguiente le quitarás ese '
-             'rebote de abajo y ahí es donde el juego se convierte en un juego.</p>')),
+         _objs('<strong>la pelota</strong> (%d.1, %d.2 y %d.3) y <strong>la pala</strong> (%d.1)'
+               % (A14, A14, A14, A14))
+         + sub(A14, 1, 'Monta la pelota y la pala')
+         + pasos([
+             'Borra el gato: clic derecho sobre su icono, abajo a la derecha, y <strong>borrar</strong>.',
+             'Pon el fondo: abajo a la derecha, botón <strong>Elige un fondo</strong>, escribe '
+             '<strong>Stars</strong> y elígelo.',
+             'Añade la pelota: botón <strong>Elige un objeto</strong>, escribe <strong>Ball</strong> '
+             'y elige <strong>Ball</strong>.',
+             'Añade la pala: botón <strong>Elige un objeto</strong>, escribe <strong>Paddle</strong> '
+             'y elige <strong>Paddle</strong>. En la casilla <strong>Objeto</strong>, debajo del '
+             'escenario, cámbiale el nombre a <strong>Pala</strong>: el programa de la pelota la '
+             'busca con ese nombre.',
+             'Selecciona la <strong>pelota</strong> y monta su programa, el de arriba a la '
+             'izquierda. El bloque <em>¿tocando Pala?</em> está en Sensores.',
+             'Selecciona la <strong>pala</strong> y monta el suyo. <em>posición x del ratón</em> '
+             'está en Sensores: arrástralo al primer hueco del <em>ir a</em>.',
+             'Prueba: pulsa la bandera y mueve el ratón. La pelota rebota en las paredes y, cuando '
+             'la pala la toca, suena y sale hacia arriba.'])
+         + sub(A14, 2, 'Haz que se pueda perder')
+         + '<p>Ahora la pelota rebota también en el borde de abajo, así que no se puede perder. '
+           'Con este condicional, si se te escapa, se acaba la partida.</p>'
+         + pasos([
+             'Selecciona la <strong>pelota</strong>.',
+             'Monta el condicional de abajo. <em>posición en y</em> está al final de Movimiento, y '
+             'el bloque <em>&lt;</em>, en Operadores.',
+             'Mételo dentro del <em>por siempre</em> de la pelota, debajo del <em>si ¿tocando '
+             'Pala?</em>.',
+             'Prueba: deja caer la pelota. Dice «¡Fin!» y se para todo.'])
+         + caja(FIN14, 'Condicional: si la posición en y es menor que menos 155, decir ¡Fin! durante 2 '
+                       'segundos y detener todos',
+                pie='La pala está en −140. Por debajo de −155 la pelota ya la ha pasado. Este '
+                    'condicional actúa antes de que llegue al borde de abajo.')
+         + sub(A14, 3, 'Añade el marcador')
+         + pasos([
+             'Crea la variable <strong>Puntos</strong>: en Variables, <strong>Crear una '
+             'variable</strong>.',
+             'En la <strong>pelota</strong>, justo debajo de la bandera, pon <strong>dar a Puntos '
+             'el valor 0</strong>:' + caja(PUNTOS0_14, 'Al hacer clic en la bandera, dar a Puntos el '
+                                                      'valor 0', ancho=300),
+             'En el <em>si ¿tocando Pala?</em>, debajo de <em>iniciar sonido Pop</em>, pon '
+             '<strong>sumar a Puntos 1</strong>. Queda así:'
+             + caja(REBOTEP14, 'Condicional: si toca la Pala, iniciar sonido Pop, sumar 1 a Puntos, '
+                               'apuntar en dirección aleatoria entre menos 45 y 45 y mover 20 pasos'),
+             'En el condicional del final, cambia el texto <em>¡Fin!</em> por el bloque '
+             '<strong>unir</strong> de Operadores, con <em>Fin. Puntos: </em> y la variable '
+             '<em>Puntos</em>. Queda así:'
+             + caja(FINP14, 'Condicional: si la posición en y es menor que menos 155, decir Fin. '
+                            'Puntos: seguido de los puntos durante 2 segundos y detener todos'),
+             'Prueba: cada vez que la pala da a la pelota, Puntos sube 1. Al perder, dice cuántos '
+             'puntos has hecho. Si vuelves a pulsar la bandera, empieza en 0.'])),
 
         ('Lo has conseguido si…',
-         logros(['La pelota rebota por toda la pantalla sin pararse.',
-                 'La pala sigue al ratón en horizontal y se queda a su altura.',
-                 'La pala no gira ni se pone del revés.',
-                 'La pelota se ve bien contra el fondo.'])),
+         logros(['La pelota rebota en las paredes y en la pala.',
+                 'La pala sigue al ratón y no gira.',
+                 'Si la pelota se escapa por abajo, dice «¡Fin!» y se para todo (apartado %d.2).' % A14,
+                 'Puntos sube 1 con cada toque de la pala y empieza en 0 (apartado %d.3).' % A14])),
     ],
+    extras=False,
+    partes=_partes(A14, '<strong>la pelota</strong> y <strong>la pala</strong>'),
     nav_extra=guia('ejercicio-de-pong.pdf', 'Pong, material de apoyo'))
 
-# ============================================================ S16
-PUNTOS16 = [
-    si(hexa('sensing', '¿tocando', ('drop', 'Pala'), '?'),
-       [('stack', 'sound', ['iniciar sonido', ('drop', 'Pop')]),
-        ('stack', 'motion', ['apuntar en dirección',
-                             op('número aleatorio entre', ('num', '-45'), 'y', ('num', '45'))]),
-        ('stack', 'variables', ['sumar a', ('drop', 'Puntos'), ('num', '1')]),
-        ('stack', 'motion', ['mover', ('num', '20'), 'pasos'])]),
-]
-FIN16 = [
-    si(hexa('operators', rep('motion', 'posición en y'), '<', ('num', '-155')),
-       [('stack', 'looks', ['decir', op('unir', ('txt', 'Fin. Puntos: '), var('Puntos')),
-                            'durante', ('num', '3'), 'segundos']),
-        ('cap', 'control', ['detener', ('drop', 'todos')])]),
-]
-DIFI16 = [
-    ('stack', 'motion', ['mover', op(('num', '8'), '+', op(var('Puntos'), '/', ('num', '5'))),
-                         'pasos']),
-]
+# ============================================================ S15 · Pong II
+DARVEL15 = [BANDERA,
+            ('stack', 'variables', ['dar a', ('drop', 'Puntos'), 'el valor', ('num', '0')]),
+            ('stack', 'variables', ['dar a', ('drop', 'Velocidad'), 'el valor', ('num', '6')])]
+MOVER15 = [('stack', 'motion', ['mover', var('Velocidad'), 'pasos'])]
+REBOTE15 = [si(hexa('sensing', '¿tocando', ('drop', 'Pala'), '?'),
+               [('stack', 'sound', ['iniciar sonido', ('drop', 'Pop')]),
+                ('stack', 'variables', ['sumar a', ('drop', 'Puntos'), ('num', '1')]),
+                ('stack', 'variables', ['sumar a', ('drop', 'Velocidad'), ('num', '0.5')]),
+                ('stack', 'motion', ['apuntar en dirección',
+                                     op('número aleatorio entre', ('num', '-45'), 'y', ('num', '45'))]),
+                ('stack', 'motion', ['mover', ('num', '20'), 'pasos'])])]
+DARVIDAS15 = [('stack', 'variables', ['dar a', ('drop', 'Vidas'), 'el valor', ('num', '3')])]
+CAE15 = [si(_ABAJO, [('stack', 'variables', ['sumar a', ('drop', 'Vidas'), ('num', '-1')]),
+                     ('stack', 'motion', ['ir a x:', ('num', '0'), 'y:', ('num', '100')]),
+                     ('stack', 'motion', ['apuntar en dirección', ('num', '160')]),
+                     ('stack', 'control', ['esperar', ('num', '1'), 'segundos'])])]
+_FINV = [('stack', 'looks', ['decir', _FINP, 'durante', ('num', '2'), 'segundos']),
+         ('cap', 'control', ['detener', ('drop', 'todos')])]
+VIDAS0_15 = [si(hexa('operators', var('Vidas'), '=', ('num', '0')), list(_FINV))]
+RECORD15 = [si(hexa('operators', var('Vidas'), '=', ('num', '0')), [
+    si(hexa('operators', var('Puntos'), '>', var('Récord')),
+       [('stack', 'variables', ['dar a', ('drop', 'Récord'), 'el valor', var('Puntos')])])] + list(_FINV))]
 
-s16 = pagina(
-    16, 'Pong II',
-    'Sesión 16 de Scratch: marcador, fin de partida y dificultad creciente en el Pong. '
-    'CyR 1º ESO.',
-    'que tu Pong sea un juego de verdad: con <strong>marcador</strong>, con <strong>final</strong> '
-    'y cada vez más difícil.',
+s15 = pagina(
+    15, 'Pong II',
+    'Sesión 15 de Scratch: el Pong se pone más difícil. La pelota acelera, hay tres vidas y se '
+    'guarda el récord. CyR 1º ESO.',
+    'que tu Pong sea más difícil y más largo: la pelota <strong>acelera</strong>, tienes '
+    '<strong>tres vidas</strong> y el juego guarda tu <strong>récord</strong>.',
     [
-        ('Lo que le falta al Pong de la sesión anterior',
-         '<p>Tienes una pelota que rebota y una pala que se mueve, pero no se puede ni ganar ni '
-         'perder. Hoy añades las tres cosas que convierten eso en un juego: '
-         '<strong>puntuar</strong>, <strong>perder</strong> y <strong>subir la dificultad</strong>.</p>'
-         '<p>Todo lo de hoy va <strong>dentro del por siempre de la pelota</strong>, debajo de los '
-         'bloques que ya tienes.</p>'),
+        ('Antes de empezar: abre tu Pong',
+         '<p>Hoy sigues con el Pong de la sesión 14. Abre Scratch y carga tu archivo: '
+         '<strong>Archivo → Cargar desde tu ordenador</strong> y elige '
+         '<strong>Sesion14_TuNombre.sb3</strong>, que está en tu carpeta <strong>Descargas</strong>.</p>'
+         '<p>Si no lo tienes, monta primero el apartado 4.1 de la <a href="s14.html">sesión 14</a> '
+         'y la variable <strong>Puntos</strong> de su apartado 4.3.</p>'),
 
-        ('Los puntos',
-         caja(PUNTOS16, 'Condicional: si la pelota está tocando la Pala, iniciar el sonido Pop, '
-                        'apuntar en una dirección aleatoria entre menos 45 y 45, sumar 1 a Puntos '
-                        'y mover 20 pasos',
-              pie='El <strong>apuntar en dirección aleatoria</strong> hace que la pelota no salga '
-                  'siempre con el mismo ángulo, y el <strong>mover 20 pasos</strong> del final la '
-                  'despega de la pala. Ahora verás por qué hace falta.') +
-         '<p>Recuerda crear la variable <code>Puntos</code> y ponerla a <strong>0</strong> al '
-         'arrancar, en el mismo sitio donde colocas la pelota.</p>'),
+        ('Tres variables nuevas',
+         claves([
+             ('Velocidad', 'Los pasos que avanza la pelota en cada vuelta. Empieza en 6 y sube un '
+                           'poco cada vez que la pala la toca.'),
+             ('Vidas', 'Empiezan en 3. Cada vez que la pelota se escapa, se resta una y la pelota '
+                       'vuelve arriba. Con 0 vidas, se acaba la partida.'),
+             ('Récord', 'Los mejores puntos que has hecho. No se pone a 0 al empezar: así se '
+                        'acuerda de las partidas anteriores.')])),
 
         ('Comprueba que lo has entendido',
-         pregunta('1', 'Montas el marcador pero <strong>sin</strong> el <em>mover (20) pasos</em> del '
-                       'final. Al probarlo, cada vez que la pelota toca la pala el marcador sube de '
-                       'golpe 5 o 6 puntos. ¿Por qué?',
-                  [('varias', 'Porque la pelota rebota varias veces seguidas en la pala',
-                    'Estás cerca, pero no es que rebote varias veces: es que <b>no ha dejado de '
-                    'tocarla</b> en ningún momento.'),
-                   ('bucle', 'Porque el por siempre da muchas vueltas por segundo y, mientras la '
-                    'pelota siga encima de la pala, cuenta un punto en cada vuelta',
-                    'Exacto. La condición «¿tocando la Pala?» sigue siendo verdad durante varias '
-                    'vueltas seguidas del bucle. Por eso hay que <b>alejar la pelota</b> justo '
-                    'después de sumar el punto — o esperar un poco antes de seguir mirando.'),
-                   ('suma', 'Porque el bloque sumar a suma más de 1 cuando va muy rápido',
-                    'No. <em>sumar a (Puntos) (1)</em> suma exactamente 1 cada vez que se ejecuta. '
-                    'El problema es cuántas veces se ejecuta.')],
-                  'bucle')),
+         pregunta('1', '¿Por qué <em>Récord</em> no se pone a 0 al pulsar la bandera, como '
+                       '<em>Puntos</em> y <em>Vidas</em>?',
+                  [('olvido', 'Porque se olvidaría el récord de las partidas anteriores',
+                    'Correcto. <b>Puntos</b> y <b>Vidas</b> son de cada partida y empiezan de cero. '
+                    'El <b>récord</b> tiene que sobrevivir de una partida a otra.'),
+                   ('error', 'Porque Scratch no deja poner a 0 una variable con tilde',
+                    'No: el nombre de la variable no importa. Se podría poner a 0, pero entonces '
+                    'dejaría de servir.'),
+                   ('igual', 'Da igual: con 0 o sin 0 funciona igual',
+                    'No. Si lo pones a 0 al empezar, el récord vuelve a 0 en cada partida y sólo '
+                    'guarda la última.')],
+                  'olvido')),
 
         ('Tu actividad',
-         pasos([
-             'Crea <code>Puntos</code>, ponla a 0 al arrancar y añade el condicional de la pala.',
-             'Prueba primero <strong>sin</strong> el <em>mover 20 pasos</em> para ver el fallo del '
-             'marcador con tus propios ojos. Después añádelo y comprueba que se arregla.',
-             'Añade el <strong>final de partida</strong>: cuando la pelota se te escapa por '
-             'abajo, se acabó. Va en el mismo <em>por siempre</em>, debajo de todo.',
-             'Sube la dificultad: sustituye el <em>mover (8) pasos</em> por este otro, que hace que '
-             'la pelota vaya más rápido cuanto más puntos llevas.',
-             '<strong>Reto:</strong> guarda el récord en una variable <code>Récord</code> y '
-             'muéstralo. Pista: sólo hay que actualizarlo si <code>Puntos</code> es mayor.']) +
-         caja(FIN16, 'Condicional: si la posición en y de la pelota es menor que menos 155, decir Fin '
-                     'seguido de los puntos durante 3 segundos y detener todos',
-              pie='<strong>posición en y</strong> vale cuánto está de arriba o de abajo la pelota, de '
-                  '−180 a 180. La pala está en −140, así que por debajo de −155 la pelota ya ha '
-                  'pasado de largo. No hace falta quitar el <em>si toca un borde, rebotar</em>: '
-                  'esta comprobación salta antes de que la pelota llegue al borde de abajo.') +
-         caja(DIFI16, 'Bloque mover, con el operador 8 más Puntos dividido entre 5, pasos',
-              pie='Con 0 puntos avanza 8; con 20 puntos avanza 12. La dificultad sube sola.') +
-         ojo('Prueba tu propio juego a fondo',
-             '<p>Antes de entregar, juega tres partidas enteras. Los fallos del Pong casi nunca se '
-             'ven en los diez primeros segundos: aparecen cuando la pelota coge velocidad, cuando '
-             'llega justo a una esquina o cuando roza el lateral de la pala.</p>')),
+         _objs('<strong>la pelota</strong> (%d.1, %d.2 y %d.3) y <strong>la pala</strong> (de la '
+               'sesión 14)' % (A14, A14, A14))
+         + sub(A14, 1, 'Haz que la pelota acelere')
+         + pasos([
+             'Crea la variable <strong>Velocidad</strong>.',
+             'En la <strong>pelota</strong>, debajo de <em>dar a Puntos el valor 0</em>, pon '
+             '<strong>dar a Velocidad el valor 6</strong>:'
+             + caja(DARVEL15, 'Al hacer clic en la bandera, dar a Puntos el valor 0 y dar a '
+                              'Velocidad el valor 6', ancho=330),
+             'Dentro del <em>por siempre</em>, en el <em>mover 8 pasos</em>, arrastra la variable '
+             '<strong>Velocidad</strong> encima del 8:'
+             + caja(MOVER15, 'Bloque mover Velocidad pasos', ancho=260),
+             'En el <em>si ¿tocando Pala?</em>, debajo de <em>sumar a Puntos 1</em>, pon '
+             '<strong>sumar a Velocidad 0.5</strong>. Queda así:'
+             + caja(REBOTE15, 'Condicional: si toca la Pala, iniciar sonido Pop, sumar 1 a Puntos, '
+                              'sumar 0.5 a Velocidad, apuntar en dirección aleatoria y mover 20 pasos'),
+             'Prueba: cada vez que la pala da a la pelota, la pelota va un poco más rápido.'])
+         + sub(A14, 2, 'Añade tres vidas')
+         + pasos([
+             'Crea la variable <strong>Vidas</strong>.',
+             'Debajo de <em>dar a Velocidad el valor 6</em>, pon <strong>dar a Vidas el valor '
+             '3</strong>:' + caja(DARVIDAS15, 'Bloque dar a Vidas el valor 3', ancho=260),
+             'Quita el condicional del final (el de <em>posición en y &lt; −155</em>) y pon este '
+             'en su sitio. Ahora, al caer, la pelota pierde una vida y vuelve arriba:'
+             + caja(CAE15, 'Condicional: si la posición en y es menor que menos 155, sumar menos 1 '
+                           'a Vidas, ir a x 0 y 100, apuntar en dirección 160 y esperar 1 segundo'),
+             'Debajo de ese, dentro del mismo <em>por siempre</em>, pon este otro. Cuando no '
+             'quedan vidas, se acaba la partida:'
+             + caja(VIDAS0_15, 'Condicional: si Vidas es igual a 0, decir Fin. Puntos: seguido de '
+                               'los puntos durante 2 segundos y detener todos'),
+             'Prueba: deja caer la pelota tres veces. Las dos primeras vuelve arriba; la tercera '
+             'se acaba la partida.'])
+         + sub(A14, 3, 'Guarda el récord')
+         + pasos([
+             'Crea la variable <strong>Récord</strong>. No la pongas a 0 debajo de la bandera.',
+             'En el <em>si Vidas = 0</em>, antes del <em>decir</em>, mete este condicional. Queda '
+             'así:'
+             + caja(RECORD15, 'Condicional: si Vidas es igual a 0, si Puntos es mayor que Récord '
+                              'dar a Récord el valor de Puntos; después decir los puntos y detener '
+                              'todos'),
+             'Juega dos partidas. Si en la segunda haces más puntos, Récord cambia; si haces '
+             'menos, se queda como estaba.'])),
 
         ('Lo has conseguido si…',
-         logros(['El marcador sube <strong>exactamente uno</strong> por cada toque de pala.',
-                 'La partida termina cuando se te escapa la pelota, y dice la puntuación.',
-                 'La pelota va más rápido a medida que subes puntos.',
-                 'Al volver a jugar, el marcador empieza en 0.',
-                 'Has jugado tres partidas seguidas sin que aparezca ningún fallo raro.'])),
+         logros(['La pelota va más rápido cada vez que la pala la toca.',
+                 'Al perder una vida, la pelota vuelve arriba; con 0 vidas, la partida termina '
+                 '(apartado %d.2).' % A14,
+                 'Récord guarda los mejores puntos y no se borra al volver a jugar '
+                 '(apartado %d.3).' % A14])),
     ],
+    extras=False,
+    partes=_partes(A14, '<strong>la pelota</strong> y <strong>la pala</strong>'),
     nav_extra=guia('ejercicio-de-pong.pdf', 'Pong, material de apoyo'))
 
-for n, h in [(12, s12), ('12b', s12b), (13, s13), (14, s14), (15, s15), (16, s16)]:
+for n, h in [(12, s12), ('12b', s12b), (13, s13), (14, s14), (15, s15)]:
     escribir(n, h)

@@ -2,8 +2,8 @@
 """Las tres bases del proyecto final de T1 · Scratch.
 
 No son juegos sueltos: son los tres puntos de partida entre los que elige el
-alumnado en la S18. Todo lo que hay aquí se monta con bloques que ya se han
-enseñado en S01-S16 y con las ocho piezas del kit de la S19. No entra ni un
+alumnado en la S17. Todo lo que hay aquí se monta con bloques que ya se han
+enseñado en S01-S15 y con las ocho piezas del kit de la S18. No entra ni un
 bloque nuevo, y ninguno de extensión.
 """
 import sys, os
@@ -104,17 +104,17 @@ arkanoid = pagina_juego(
     'algo a lo que apuntar.',
     [
         ('Ya tienes medio juego hecho',
-         '<p>Si hiciste el Pong de las sesiones 15 y 16, <strong>abre aquel <code>.sb3</code> y '
+         '<p>Si hiciste el Pong de las sesiones 14 y 15, <strong>abre aquel <code>.sb3</code> y '
          'sigue desde ahí</strong>. La pelota y la pala son las mismas; lo único que añades hoy '
          'son los ladrillos.</p>' + REUTILIZA +
          tabla(['Pieza', 'De dónde sale'], [
-             ['La pelota que rebota por la pantalla', 'S15'],
-             ['La pala que sigue al ratón', 'S15'],
-             ['Sumar un punto al tocar, y despegarse', 'S16'],
-             ['Perder cuando se te escapa por abajo', 'S16'],
-             ['El ladrillo que se esconde al tocarlo', 'Pieza 8 de la S19'],
+             ['La pelota que rebota por la pantalla', 'S14'],
+             ['La pala que sigue al ratón', 'S14'],
+             ['Sumar un punto al tocar, y despegarse', 'S14'],
+             ['Perder cuando se te escapa por abajo', 'S14'],
+             ['El ladrillo que se esconde al tocarlo', 'Pieza 8 de la S18'],
              ['El aviso <em>ladrillo roto</em> entre objetos', 'S11'],
-             ['Poner el marcador a 0 al arrancar', 'Pieza 2 de la S19'],
+             ['Poner el marcador a 0 al arrancar', 'Pieza 2 de la S18'],
          ])),
 
         ('Los tres objetos',
@@ -171,7 +171,7 @@ arkanoid = pagina_juego(
         ('Tu versión',
          '<p>Hasta aquí es el juego de todos. <strong>A partir de aquí es el tuyo.</strong> '
          'Elige de esta lista o inventa, pero apúntalo en la ficha de la '
-         '<a href="../sesiones/s18.html">sesión 18</a> antes de empezar:</p>' +
+         '<a href="../sesiones/s17.html">sesión 17</a> antes de empezar:</p>' +
          tabla(['Idea', 'Qué tienes que tocar'], [
              ['Más ladrillos, o más filas',
               'Duplicar y cambiar coordenadas. <strong>Y el 10</strong> del <em>esperar hasta que</em>'],
@@ -286,12 +286,12 @@ space = pagina_juego(
          'pero un objeto no puede mirar dónde está otro. Así que la nave va apuntando su posición '
          'en una variable, <code>NaveX</code>, y la bala la lee cuando sale.</p>' + REUTILIZA +
          tabla(['Pieza', 'De dónde sale'], [
-             ['Moverse con las flechas', 'S05 · Pieza 1 de la S19'],
+             ['Moverse con las flechas', 'S05 · Pieza 1 de la S18'],
              ['Avisar con un mensaje de que has disparado', 'S11'],
              ['Guardar un dato en una variable para usarlo luego', 'S08'],
              ['Subir la bala hasta arriba', 'S12 · <em>sumar a y</em>'],
-             ['El marciano que se esconde al tocarlo', 'Pieza 8 de la S19'],
-             ['La cuenta atrás', 'Pieza 5 de la S19'],
+             ['El marciano que se esconde al tocarlo', 'Pieza 8 de la S18'],
+             ['La cuenta atrás', 'Pieza 5 de la S18'],
              ['El vaivén de la fila', 'S03 · <em>repetir</em>'],
          ])),
 
@@ -351,7 +351,7 @@ space = pagina_juego(
         ('Tu versión',
          '<p>Hasta aquí es el juego de todos. <strong>A partir de aquí es el tuyo.</strong> '
          'Elige de esta lista o inventa, pero apúntalo en la ficha de la '
-         '<a href="../sesiones/s18.html">sesión 18</a> antes de empezar:</p>' +
+         '<a href="../sesiones/s17.html">sesión 17</a> antes de empezar:</p>' +
          tabla(['Idea', 'Qué tienes que tocar'], [
              ['Dos filas de marcianos',
               'Duplicar y cambiar la <code>y</code>. <strong>Y el 8</strong> del <em>esperar hasta que</em>'],
@@ -364,7 +364,7 @@ space = pagina_juego(
              ['Un escudo que aguante tres impactos',
               'Variable <code>Escudo</code> y <em>sumar a (Escudo) (−1)</em>'],
              ['Pantalla de inicio con el título',
-              'Pieza 6 de la S19'],
+              'Pieza 6 de la S18'],
          ])),
 
         ('Lo has conseguido si…',
@@ -442,12 +442,12 @@ esquivar = pagina_juego(
          '<p>Y tiene una ventaja para el proyecto: como es corto, te sobra sesión para hacerlo '
          '<em>tuyo</em>, que es lo que de verdad puntúa.</p>' + REUTILIZA +
          tabla(['Pieza', 'De dónde sale'], [
-             ['Moverse con las flechas', 'S05 · Pieza 1 de la S19'],
-             ['Aparecer arriba en un sitio al azar', 'Pieza 3 de la S19'],
+             ['Moverse con las flechas', 'S05 · Pieza 1 de la S18'],
+             ['Aparecer arriba en un sitio al azar', 'Pieza 3 de la S18'],
              ['Caer hasta abajo', 'S12 · <em>sumar a y</em>'],
-             ['Chocar y perder una vida', 'Pieza 4 de la S19'],
-             ['Esconderse y volver a salir', 'Pieza 8 de la S19'],
-             ['Marcador y fin de partida', 'Piezas 2 y 7 de la S19'],
+             ['Chocar y perder una vida', 'Pieza 4 de la S18'],
+             ['Esconderse y volver a salir', 'Pieza 8 de la S18'],
+             ['Marcador y fin de partida', 'Piezas 2 y 7 de la S18'],
          ])),
 
         ('Los dos objetos',
@@ -496,12 +496,12 @@ esquivar = pagina_juego(
         ('Tu versión',
          '<p>Este es el que más margen te deja, porque el juego base se monta en una sesión. '
          'Elige de la lista o inventa, pero apúntalo en la ficha de la '
-         '<a href="../sesiones/s18.html">sesión 18</a> antes de empezar:</p>' +
+         '<a href="../sesiones/s17.html">sesión 17</a> antes de empezar:</p>' +
          tabla(['Idea', 'Qué tienes que tocar'], [
              ['Monedas que en vez de quitar, suman',
               'Duplicar la piedra, cambiarle el disfraz y poner <em>sumar a (Puntos) (5)</em>'],
              ['Que caigan más rápido cuanto más aguantas',
-              '<em>sumar a y (−8 − Puntos / 10)</em>, como la dificultad del Pong en la S16'],
+              '<em>sumar a y (−8 − Puntos / 10)</em>, como la velocidad del Pong en la S15'],
              ['Un escudo que aguante un golpe',
               'Variable <code>Escudo</code>: si vale 1, en vez de quitar vida se gasta el escudo'],
              ['Que el jugador también salte',
@@ -529,7 +529,7 @@ escribir_juego('esquivar', esquivar)
 # donde se elige el proyecto final.
 TRES = [
     ('arkanoid', '\U0001F9F1', 'A · Arkanoid',
-     'Rompe todos los ladrillos con la pelota del Pong. Si hiciste las sesiones 15 y 16, '
+     'Rompe todos los ladrillos con la pelota del Pong. Si hiciste las sesiones 14 y 15, '
      'ya tienes medio juego montado.'),
     ('space-invaders', '\U0001F47E', 'B · Space Invaders',
      'Una nave que dispara y una fila de marcianos. La más larga de las tres, y la que más '
@@ -541,9 +541,7 @@ TRES = [
 
 YA_HECHOS = [
     ('carreras', '\U0001F3CE️', 'Juego de carreras', 'S10'),
-    ('laberinto', '\U0001F9E9', 'Laberinto', 'S12 y S13'),
-    ('piedra-papel-tijera', '✊', 'Piedra, papel o tijera', 'S14'),
-    ('pong', '\U0001F3D3', 'Pong', 'S15 y S16'),
+    ('pong', '\U0001F3D3', 'Pong', 'S14 y S15'),
 ]
 
 AMPLIACION = [
@@ -612,7 +610,7 @@ INDICE = '''<!DOCTYPE html>
 <section class="unidad-titulo-hero">
   <div class="num">T1 · Scratch</div>
   <h1>\U0001F3AE Elige tu proyecto final</h1>
-  <div class="duracion">Tres bases para las sesiones 17 a 20</div>
+  <div class="duracion">Tres bases para las sesiones 16 a 19</div>
 </section>
 
 <div class="nota-juegos">
@@ -621,7 +619,7 @@ estas tres bases y la montas. Cada página trae los programas dibujados bloque a
 pieza sale de qué sesión.</p>
 <p><strong>Pero el proyecto no es copiar el juego.</strong> Copiarlo es el primer día. El proyecto
 es <em>tu versión</em>: qué le cambias y qué le añades. Eso lo escribes en la ficha de la
-<a href="../sesiones/s18.html">sesión 18</a> antes de tocar un bloque.</p>
+<a href="../sesiones/s17.html">sesión 17</a> antes de tocar un bloque.</p>
 </div>
 
 <div class="hub-main">

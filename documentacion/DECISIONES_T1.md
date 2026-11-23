@@ -676,3 +676,26 @@ en marcha. Regla para los N.3: ni el disparador ni los controles comparten tecla
 - **El aviso de escritura estaba mal**: el = de Scratch no distingue mayúsculas. Se queda el aviso
   del plural y del espacio de más.
 - `plantilla._objetos` con un solo objeto ya no escribe «tiene que estar: y el gato».
+
+## 42. Fuera piedra, papel o tijera; el Pong pasa a S14-S15, más dirigido (23-11-2026)
+
+- **Por qué** (Manuel): a 1º ESO le está costando terminar las sesiones y algunos empiezan a
+  desistir. A partir del Pong se da «más mascado», con instrucciones más directas. La S14 de
+  piedra, papel o tijera no le gustó y se quita entera (§41 queda sin efecto).
+- **Renumeración**: S15→S14, S16→S15, S17→S16 (depuración), S18-S21→S17-S20 (proyecto final).
+  Los archivos de los generadores conservan su nombre (`gen_s17_depuracion.py`,
+  `gen_s18_s21.py`) pero escriben los números nuevos. Fuera `s21.html` y los .sb3 de soluciones
+  de los N.3 que ya no existen (unicornio, globo, saltamontes). En «ya hechos» de los juegos
+  quedan Carreras (S10) y Pong (S14 y S15).
+- **Método nuevo, sólo en S14 y S15**: los tres apartados con los bloques dibujados (nada de
+  seudocódigo ni de N.2 en texto: `extras=False` y la escala la pone la página), pasos de uno o
+  dos bloques con dónde está cada bloque, y el resultado («Queda así») dibujado debajo del paso.
+- **S14 · Pong I**: 4.1 pelota (Ball) que rebota en las paredes y en la Pala (Paddle,
+  renombrada), con rebote al azar entre −45 y 45 y *mover 20* para despegarse; pala con el
+  ratón; fondo Stars → 5. 4.2 perder: *si posición en y < −155* → «¡Fin!» y detener todos → 8.
+  4.3 marcador Puntos y «Fin. Puntos: …» → 10.
+- **S15 · Pong II**, sobre el archivo de la S14: 4.1 la pelota acelera (*Velocidad* empieza en 6
+  y sube 0.5 por toque) → 5. 4.2 tres vidas: al caer resta una y vuelve arriba; con 0, fin → 8.
+  4.3 récord, que no se pone a 0 al empezar → 10.
+- Fuera de S14-S15: la segunda pelota, las teclas A/D, el cambio de color con *módulo*, el globo y
+  el saltamontes.
