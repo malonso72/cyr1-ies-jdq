@@ -263,10 +263,10 @@ SLIDES = [
 
     slide('EL PROYECTO FINAL',
           '<h2>🧱 Un Arkanoid, en cuatro sesiones</h2>'
-          + tarjetas(['<span class="tit">S16 · El muro</span>Pala, pelota y ladrillos con clones',
-                      '<span class="tit">S17 · Romper</span>Ladrillos que se rompen, puntos y ganar',
-                      '<span class="tit">S18 · Juego completo</span>Vidas, pala que apunta y saque',
-                      '<span class="tit">S19 · Versión pro</span>Récord, nivel 2 y premio'])
+          + tarjetas(['<span class="tit">S16 · El muro</span>Pala, pelota, música y ladrillos con clones',
+                      '<span class="tit">S17 · Romper</span>Explosiones, puntos y ladrillos duros',
+                      '<span class="tit">S18 · Vidas</span>Corazones y cuenta atrás',
+                      '<span class="tit">S19 · Niveles</span>Tres niveles, victoria y récord'])
           + '<p class="mini">El mismo juego para todos y el mismo archivo, que crece cada sesión. '
             '<strong>Cada sesión se entrega y tiene su nota.</strong></p>'),
 

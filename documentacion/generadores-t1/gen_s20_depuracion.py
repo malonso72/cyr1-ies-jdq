@@ -20,7 +20,6 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from scratchsvg import op, var, rep, hexa
 from plantilla import pagina, caja, claves, pregunta, pista, ojo, logros, tabla
 from comun import escribir, T1, REPO
-from sb3 import Objeto, proyecto, escribir_sb3, svg_costume, _svg, wav_pop
 
 BANDERA = ('hat', 'events', ['al hacer clic en', ('icon', 'bandera')])
 
@@ -63,11 +62,11 @@ def muro(con_vuelta):
     cuerpo = [('c', 'control', ['repetir', num(9)], [CLONAR, ('stack', 'motion', ['sumar a x', num(50)])])]
     if con_vuelta:
         cuerpo.append(('stack', 'motion', ['dar a x el valor', num(-200)]))
-    cuerpo += [('stack', 'motion', ['sumar a y', num(-20)]),
+    cuerpo += [('stack', 'motion', ['sumar a y', num(-30)]),
                ('stack', 'looks', ['sumar al efecto', ('drop', 'color'), num(40)])]
-    return [BANDERA, ('stack', 'looks', ['esconder']), TAM(55),
+    return [BANDERA, ('stack', 'looks', ['esconder']), TAM(50),
             ('stack', 'looks', ['dar al efecto', ('drop', 'color'), 'el valor', num(0)]),
-            ('stack', 'motion', ['ir a x:', num(-200), 'y:', num(150)]),
+            ('stack', 'motion', ['ir a x:', num(-200), 'y:', num(120)]),
             ('c', 'control', ['repetir', num(3)], cuerpo)]
 
 
@@ -261,32 +260,50 @@ escribir(20, s20)
 # Los dos .sb3: el del alumnado (roto) y el del profesor (arreglado)
 # ═══════════════════════════════════════════════════════════════════════════
 def construir(arreglado):
+    """El Arkanoid de la S17 con los cinco fallos (o arreglado). Disfraces, fondo y sonidos son
+    los de la biblioteca de Scratch: el .sb3 lleva sólo el project.json y el editor en línea los
+    descarga al abrirlo, como los programas resueltos de S16-S19."""
+    import gen_s16_s19_arkanoid as ark
+    from sb3 import Compilador
     r = [d[5 if arreglado else 4] for d in SOSPECHOSOS]
     # La pelota tiene dos fallos (4 y 5) en el mismo programa: en la versión rota van los dos.
     pel = pelota(True, True) if arreglado else pelota(False, False)
-    barra = lambda nombre, color, borde: svg_costume(
-        _svg(88, 14, '<rect x="1" y="1" width="86" height="12" rx="6" fill="%s" stroke="%s" '
-                     'stroke-width="2"/>' % (color, borde)), nombre, 44, 7)
-    bola = svg_costume(_svg(44, 44, '<circle cx="22" cy="22" r="21" fill="#FFB000" stroke="#7A5200" '
-                                    'stroke-width="2"/>'), 'ball', 22, 22)
-    fondo = svg_costume(_svg(480, 360, '<rect width="480" height="360" fill="#0B1030"/>'), 'Stars', 240, 180)
-    objetos = [Objeto('Pelota', [bola], [copy.deepcopy(pel), copy.deepcopy(REBOTA)], x=0, y=-100,
-                      tamano=50, sonidos=[wav_pop('Pop')]),
-               Objeto('Pala', [barra('paddle', '#4C97FF', '#2C5FA8')], [copy.deepcopy(r[0])], x=0, y=-140),
-               Objeto('Ladrillo', [barra('brick', '#E25B4A', '#8C2E22')],
-                      [copy.deepcopy(r[1]), copy.deepcopy(r[2])], x=-200, y=150, tamano=55, visible=False)]
-    return proyecto(objetos, fondos=[fondo], variables_iniciales={'Puntos': 0})
+    obs = [('Pelota', [ark.LIB['ball']], [ark._son('Pop')], [pel, REBOTA], 0, -100, 50, True),
+           ('Pala', [ark.LIB['paddle']], [], [r[0]], 0, -140, 100, True),
+           ('Ladrillo', [ark.LIB[ark.AZUL]], [], [r[1], r[2]], -200, 120, 50, False)]
+    variables, broadcasts, targets = {}, {}, []
+
+    def target(nombre, stage, scripts, costumes, sounds, **kw):
+        comp = Compilador(variables, broadcasts)
+        for i, sc in enumerate(scripts):
+            comp.script(copy.deepcopy(sc), x=40 + 460 * (i % 2), y=40 + 420 * (i // 2))
+        t = {'isStage': stage, 'name': nombre, 'variables': {}, 'lists': {}, 'broadcasts': {},
+             'blocks': comp.blocks, 'comments': {}, 'currentCostume': 0, 'costumes': costumes,
+             'sounds': sounds, 'volume': 100, 'layerOrder': len(targets)}
+        t.update(kw)
+        return t
+
+    stage = target('Stage', True, [], [dict(ark.LIB['Galaxy'])], [], tempo=60,
+                   videoTransparency=50, videoState='on', textToSpeechLanguage=None)
+    targets.append(stage)
+    for nombre, cs, ss, progs, x, y, size, vis in obs:
+        targets.append(target(nombre, False, progs, [dict(c) for c in cs], ss, visible=vis, x=x,
+                              y=y, size=size, direction=90, draggable=False,
+                              rotationStyle='all around'))
+    stage['variables'] = {vid: [n, 0] for n, vid in variables.items()}
+    stage['broadcasts'] = {bid: n for n, bid in broadcasts.items()}
+    return {'targets': targets, 'monitors': [], 'extensions': [],
+            'meta': {'semver': '3.0.0', 'vm': '1.0.0', 'agent': 'generadores-t1/gen_s20_depuracion.py'}}
 
 
 if __name__ == '__main__':
     os.makedirs(os.path.dirname(RUTA_MATERIAL), exist_ok=True)
-    pj, assets = construir(False)
-    n = escribir_sb3(RUTA_MATERIAL, pj, assets)
+    import gen_s16_s19_arkanoid as ark
+    n = ark.escribir_zip(RUTA_MATERIAL, construir(False), {})
     print('  %-26s %6d bytes · el que se descarga el alumnado' % (ARCHIVO, n))
 
     destino = os.path.join(REPO, '_soluciones', 'sb3')
     os.makedirs(destino, exist_ok=True)
-    pj, assets = construir(True)
-    n = escribir_sb3(os.path.join(destino, 'depuracion-resuelto.sb3'), pj, assets)
+    n = ark.escribir_zip(os.path.join(destino, 'depuracion-resuelto.sb3'), construir(True), {})
     print('  %-26s %6d bytes · privado, con los cinco arreglados'
           % ('depuracion-resuelto.sb3', n))

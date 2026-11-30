@@ -729,3 +729,30 @@ en marcha. Regla para los N.3: ni el disparador ni los controles comparten tecla
   `gen_s18_s21.py` se sustituyen por `gen_s20_depuracion.py` y `gen_s16_s19_arkanoid.py`.
 - `sb3.py` aprende los bloques de clones, los de efecto, *dar a x el valor* y *[posición en x]
   de [objeto]*.
+
+## 44. Arkanoid más vistoso y con algo que pensar (30-11-2026)
+
+- **Por qué** (Manuel): el Arkanoid de §43 era insulso y los buenos lo hacían en una sesión.
+  Pero es lo último del trimestre: que lo disfruten y no sea un dolor de cabeza. Se pidieron
+  ideas a ChatGPT y se quedaron las de mucho efecto con pocos bloques.
+- **Método**: N.1 dibujado entero (5); N.2 dibujado con huecos «?» de número que eligen y
+  prueban (8); N.3 con las piezas dibujadas sueltas y desordenadas, el sombrero ya puesto, sin
+  piezas de sobra, los bloques C vacíos con cuántas piezas llevan dentro y una pista de orden
+  (10). En cada sesión, algún «Tú decides» sin respuesta mala.
+- **Biblioteca**: ladrillo = Button3 al 50 % (gris = duro, azul = normal; 46 × 28, filas en
+  y = 120, 90, 60); corazones = Heart al 20 %; fondos Galaxy, Nebula y Neon Tunnel, uno por
+  nivel con *siguiente fondo*; sonidos Boing, Pop, Clang, Lose, Win; música Video Game 1 al 30 %.
+- **S16**: pala, pelota (ya con la pala que apunta) y música / fila (hueco: altura) / muro de
+  tres filas (piezas). **S17**: romper con explosión (crece y se desvanece) / puntos y pelota
+  camaleónica (hueco: color) / ladrillos duros con el disfraz gris (piezas). **S18**: tres
+  vidas con sonido / corazones duplicados (hueco: el número de Vidas &lt; …) / cuenta atrás
+  «3, 2, 1… ¡YA!» antes de cada saque (piezas). **S19**: pasar de nivel con la variable
+  Ladrillos y el mensaje *muro* / nivel 2 más rápido y nivel 3 con la pala más pequeña
+  (huecos: 9 y 70) y modo discoteca / victoria con sonido y «¡Nuevo récord!» (piezas).
+  Retos libres: superpoderes y diseña tu muro. Fuera: el saque con espacio y el premio.
+- **Ojo, clones y mensajes**: los clones también oyen los mensajes. El clon resta 1 a Ladrillos
+  justo antes de eliminarse (después de la explosión); si restara antes, el último clon oiría
+  *muro* y levantaría otro muro (salían ladrillos de más).
+- **Resueltos y depuración**: los `.sb3` llevan sólo el project.json con disfraces y sonidos de
+  la biblioteca; el editor en línea los descarga al abrir (comprobado). La S20 usa el mismo
+  ladrillo, las mismas filas y el fondo Galaxy.

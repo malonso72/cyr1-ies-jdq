@@ -13,7 +13,7 @@ TITULOS = {
     11: 'Mensajes entre objetos', 12: 'Carretera · Parte 1', '12b': 'Carretera · Parte 2', 13: 'Caza la mariquita',
     14: 'Pong I', 15: 'Pong II',
     16: 'Arkanoid I · El muro', 17: 'Arkanoid II · Rompe los ladrillos',
-    18: 'Arkanoid III · Juego completo', 19: 'Arkanoid IV · Versión pro',
+    18: 'Arkanoid III · Vidas y cuenta atrás', 19: 'Arkanoid IV · Tres niveles',
     20: 'Depuración: encuentra el fallo',
 }
 
@@ -34,10 +34,10 @@ QUE_HACES = {
     13: 'Un juego de puntería con el ratón: caza la mariquita antes de que se acabe el tiempo.',
     14: 'Un Pong que se juega: pelota que rebota en la pala, final y marcador.',
     15: 'El Pong más difícil: la pelota acelera, tres vidas y récord.',
-    16: 'La pala, la pelota y un muro de tres filas hecho con clones.',
-    17: 'Los ladrillos se rompen, suman puntos y al romperlos todos ganas.',
-    18: 'Tres vidas, la pala que apunta y el saque con la tecla espacio.',
-    19: 'Récord, un segundo nivel y un premio que agranda la pala.',
+    16: 'La pala, la pelota, la música y un muro de tres filas hecho con clones.',
+    17: 'Los ladrillos explotan y dan puntos, y los grises aguantan dos golpes.',
+    18: 'Tres vidas con corazones y la cuenta atrás «3, 2, 1… ¡YA!».',
+    19: 'Tres niveles, cada uno con su fondo y más difícil, y el récord.',
     20: 'Arreglas un Arkanoid con cinco fallos y sales sabiendo buscar un fallo.',
 }
 

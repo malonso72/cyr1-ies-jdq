@@ -21,15 +21,17 @@ distinto:
 
 ### El proyecto final: el Arkanoid (S16-S19)
 
-El mismo juego para todos, en cuatro sesiones incrementales sobre el mismo archivo y
-con el método del Pong (todo dibujado, tres apartados, escala 5/8/10):
+El mismo juego para todos, en cuatro sesiones incrementales sobre el mismo archivo.
+Tres apartados por sesión con la escala 5/8/10: el N.1 dibujado entero, el N.2 dibujado
+con huecos de número que deciden ellos y el N.3 con las piezas dibujadas pero sueltas y
+desordenadas. Y algún «Tú decides» (fondo, música, colores) en cada sesión.
 
 | Sesión | Qué se añade |
 |---|---|
-| S16 · El muro | Pala, pelota y un muro de tres filas con clones |
-| S17 · Rompe los ladrillos | Romper, puntos y ganar al vaciar el muro |
-| S18 · Juego completo | Tres vidas, la pala que apunta y el saque con espacio |
-| S19 · Versión pro | Récord, segundo nivel y premio que agranda la pala |
+| S16 · El muro | Pala, pelota, música y muro de tres filas con clones (Button3) |
+| S17 · Rompe los ladrillos | Explosión, puntos, pelota camaleónica y ladrillos duros |
+| S18 · Vidas y cuenta atrás | Tres vidas con sonido, corazones y «3, 2, 1… ¡YA!» |
+| S19 · Tres niveles | Niveles con su fondo (más rápida, pala más pequeña), victoria y récord |
 
 Cada sesión es una tarea de Moodle y se califica sólo por lo de ese día. No hay
 archivo de partida: quien falta un día lo recupera en casa con la página de la sesión.
