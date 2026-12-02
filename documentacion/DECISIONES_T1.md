@@ -756,3 +756,10 @@ en marcha. Regla para los N.3: ni el disparador ni los controles comparten tecla
 - **Resueltos y depuración**: los `.sb3` llevan sólo el project.json con disfraces y sonidos de
   la biblioteca; el editor en línea los descarga al abrir (comprobado). La S20 usa el mismo
   ladrillo, las mismas filas y el fondo Galaxy.
+
+## 45. La S18 da el Arkanoid de la S17 terminado (02-12-2026)
+
+- **Por qué** (Manuel): hay mucho alumno atrasado. La S18 lleva, en «Antes de empezar», un
+  recuadro «¿Vas atrasado?» con `materiales/arkanoid-s17.sb3` (el mismo resuelto de la S17, lo
+  escribe `gen_s16_s19_arkanoid.py`) y el aviso de que es para seguir, no para entregar en la
+  S17. Si alguien lo entrega en la S17, se reconoce: es idéntico bloque a bloque.

@@ -65,7 +65,24 @@ def _objs(lista):
             'con sus programas.</p>\n' % lista)
 
 
-def _antes(n):
+def _antes(n, partida=None):
+    if partida:
+        # DECISIONES_T1 §45: en la S18 sí hay archivo de partida (mucho alumno atrasado).
+        return ('<p>Hoy sigues con el Arkanoid de la sesión %d. Abre Scratch y carga tu archivo: '
+                '<strong>Archivo → Cargar desde tu ordenador</strong> y elige '
+                '<strong>Sesion%d_TuNombre.sb3</strong>, que está en tu carpeta '
+                '<strong>Descargas</strong>.</p>'
+                '<div style="border:2px solid #E8A317;background:#FFF6E0;border-radius:10px;'
+                'padding:12px 16px;margin:14px 0"><p style="margin:0 0 8px"><strong>¿Vas '
+                'atrasado?</strong> Si no terminaste la sesión %d, descarga este archivo: es el '
+                'Arkanoid con todo lo de las sesiones 16 y 17 ya hecho. Cárgalo con <strong>Archivo '
+                '→ Cargar desde tu ordenador</strong> y empieza la sesión de hoy desde ahí.</p>'
+                '<p style="text-align:center;margin:8px 0"><a class="bc" href="../materiales/%s" '
+                'download><span class="bi">📥</span><span class="bk">%s</span><span class="bn">'
+                'El Arkanoid de la sesión %d, terminado</span></a></p>'
+                '<p style="margin:0">Este archivo es para seguir con la sesión de hoy. No se '
+                'entrega en la tarea de la sesión %d.</p></div>'
+                % (n, n, n, partida, partida, n, n))
     return ('<p>Hoy sigues con el Arkanoid de la sesión %d. Abre Scratch y carga tu archivo: '
             '<strong>Archivo → Cargar desde tu ordenador</strong> y elige '
             '<strong>Sesion%d_TuNombre.sb3</strong>, que está en tu carpeta '
@@ -591,7 +608,7 @@ s18 = pagina(
     'un Arkanoid que se juega como los de verdad: <strong>tres vidas</strong> que se ven como '
     '<strong>corazones</strong> y una <strong>cuenta atrás</strong> antes de cada saque.',
     [
-        ('Antes de empezar: abre tu Arkanoid', _antes(17)),
+        ('Antes de empezar: abre tu Arkanoid', _antes(17, 'arkanoid-s17.sb3')),
 
         ('Lo nuevo de hoy',
          claves([
@@ -951,6 +968,9 @@ if __name__ == '__main__':
         pj, assets = construir(ses)
         nombre = 'S%d-programa-completo.sb3' % ses
         n = escribir_zip(os.path.join(destino, nombre), pj, assets)
+        if ses == 17:
+            # El archivo de partida de la S18 (materiales/, público) es el mismo resuelto de la S17.
+            escribir_zip(os.path.join(REPO, 'trimestres', 't1-scratch', 'materiales', 'arkanoid-s17.sb3'), pj, assets)
         print('  %-28s %6d bytes (disfraces y sonidos de la biblioteca)' % (nombre, n))
     if '--prueba' in sys.argv:
         d = sys.argv[sys.argv.index('--prueba') + 1]
