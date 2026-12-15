@@ -63,7 +63,7 @@
       <p style="margin-top:10px;font-size:14px;color:#9fb3d8;">Marcos y el resto son <b>personajes ficticios</b>. La historia sirve para aprender a protegerte y a ayudar, nunca para señalar a nadie real.</p>
       <div class="campo"><label for="nombre1">Investigador/a 1</label><input type="text" id="nombre1" placeholder="Tu nombre"></div>
       <div class="campo"><label for="nombre2">Investigador/a 2 (opcional)</label><input type="text" id="nombre2" placeholder="Tu pareja"></div>
-      <p style="font-size:13px;color:#ffd166;margin-top:6px;">⚠️ Tienes 2 oportunidades por decisión (la 2ª baja la nota). Dos fallos seguidos y vuelves al principio. Todo a la primera = insignia.</p>
+      <p style="font-size:13px;color:#ffd166;margin-top:6px;">Si fallas una decisión, lees por qué y vuelves a elegir (baja un punto la nota). Todo a la primera = insignia.</p>
       <button class="btn" onclick="empezar()">▶ Empezar la historia</button>
     </div>
   </div>
@@ -279,14 +279,14 @@ function responder(elegida) {
     botones[elegida].disabled = true;
     fb.className = 'feedback activo mal';
     fb.innerHTML = '<b class="ko">✗ Esa no es la mejor forma.</b> ' + e.mal +
-      '<br><b>Te queda una segunda oportunidad en esta decisión (baja la nota). Si fallas otra vez, vuelves al principio.</b>';
+      '<br><b>Vuelve a elegir: piensa qué harías de verdad.</b>';
     fb.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     return;
   }
-  botones.forEach(b => b.disabled = true);
+  botones[elegida].classList.add('incorrecta');
+  botones[elegida].disabled = true;
   fb.className = 'feedback activo mal';
-  fb.innerHTML = '<b class="ko">✗ Dos fallos en esta decisión.</b> La historia vuelve a empezar.' +
-    '<br><button class="btn" onclick="reiniciarHistoria()">↺ Volver a empezar</button>';
+  fb.innerHTML = '<b class="ko">✗ Esa tampoco es la mejor forma.</b> ' + e.mal + '<br><b>Vuelve a elegir entre las que quedan.</b>';
   fb.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
 }
 
