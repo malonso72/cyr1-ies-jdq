@@ -5,10 +5,10 @@ const tInicio = Date.now();
 const CONCEPTOS = [
   {
     nombre: "Señal 1 — Mira el DOMINIO, no el contenido",
-    queEs: "Lo único que importa de una URL es el DOMINIO: la parte entre 'https://' y el primer '/'. Si el dominio no es el oficial de la marca (ej. paypal.com), TODO LO DEMÁS es decoración para engañarte.",
+    queEs: "Lo que más importa de una URL es el DOMINIO. Para encontrarlo, mira lo que hay entre 'https://' y el primer '/' y quédate con el FINAL: las dos últimas partes separadas por un punto (paypal.com, amazon.es). Lo que va delante son subdominios, y cualquiera puede inventárselos. Si el dominio no es el oficial de la marca, TODO LO DEMÁS es decoración para engañarte.",
     ejemplo: { tipo: 'peligroso', texto: "⚠️ https://paypal.com-seguridad-cliente.es-pagos.online/verificar → el DOMINIO real es 'es-pagos.online', NO paypal.com. Truco: meten 'paypal' como subdominio para confundir." },
     senales: [
-      "El dominio real es lo de ANTES del primer '/' (después de https://).",
+      "El dominio real es el FINAL de lo que hay antes del primer '/': léelo de derecha a izquierda.",
       "Confunden añadiendo la marca como subdominio.",
       "Extensiones raras (.tk, .online, .top, .xyz) son señal de alerta."
     ],
@@ -92,8 +92,8 @@ const CONCEPTOS = [
 const FRASES_VF = [
   { texto: "Si una URL tiene HTTPS y candado verde, es 100% segura para meter tu contraseña.",
     correcta: false, explica: "Falso. HTTPS solo cifra. NO garantiza quién es el dueño. Mira el dominio." },
-  { texto: "El dominio real de una URL es la parte entre 'https://' y el primer '/'.",
-    correcta: true, explica: "Verdadero. Esa parte (ej: 'amazon.com') es el dueño. Lo demás son rutas, parámetros, etc." },
+  { texto: "En 'https://paypal.com.seguridad-cliente.top/login' el dominio real es paypal.com.",
+    correcta: false, explica: "Falso. El dominio es el FINAL de lo que hay antes del primer '/': 'seguridad-cliente.top'. 'paypal.com' es solo un subdominio inventado para engañarte." },
   { texto: "Si el enlace en un email dice 'www.bbva.es', seguro que va a BBVA.",
     correcta: false, explica: "Falso. El texto del enlace puede MENTIR. Pasa el ratón por encima para ver la URL real." },
   { texto: "Un dominio con extensión .tk, .online, .top o .xyz es siempre sospechoso para una web bancaria o de marca conocida.",

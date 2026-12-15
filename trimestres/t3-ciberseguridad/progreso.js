@@ -13,7 +13,7 @@ const SESIONES = [
   { id:'s09', num:9,  titulo:'Escape PIENSA',            insignia:'Cortafuegos Humano',       icono:'🛡️', nivel:3 },
   { id:'s10', num:10, titulo:'WhatsApp bajo sospecha',   insignia:'Inspector de Mensajería',  icono:'💬', nivel:3 },
   { id:'s11', num:11, titulo:'Wifi café trampa',         insignia:'Guardián del Wifi',        icono:'📶', nivel:4 },
-  { id:'s12', num:12, titulo:'Tribunal Digital',         insignia:'Guardián de la Privacidad',icono:'⚖️', nivel:4 },
+  { id:'s12', num:12, titulo:'Ciberacoso',               insignia:'Escudo Digital',           icono:'🛡️', nivel:4 },
   { id:'s13', num:13, titulo:'Caso Lucía OSINT',         insignia:'Detective OSINT',          icono:'🔍', nivel:4 },
   { id:'s14', num:14, titulo:'Real / Fake (deepfakes)',  insignia:'Cazador de Deepfakes',     icono:'🎬', nivel:4 },
   { id:'s15', num:15, titulo:'Mesa del Detective',       insignia:'Detective Forense',        icono:'🕵️', nivel:5 },

@@ -6,22 +6,22 @@ const CONCEPTOS = [
   {
     nombre: "¿Qué es un deepfake?",
     queEs: "Vídeo, imagen o audio creado por IA que parece real pero NO lo es. Antes hacían falta semanas y equipos profesionales. Hoy una app gratuita lo hace en minutos.",
-    ejemplo: { tipo: 'peligroso', texto: "⚠️ Un vídeo viral muestra al alcalde de tu ciudad diciendo cosas que NUNCA dijo. La cara y la voz parecen suyas. Solo lo delatan los bordes raros de la cara y los ojos que casi no parpadean." },
+    ejemplo: { tipo: 'peligroso', texto: "⚠️ Un vídeo viral muestra al alcalde de tu ciudad diciendo cosas que NUNCA dijo. La cara y la voz parecen suyas. A simple vista no se nota nada raro: solo se descubre al buscar la noticia en otros medios, donde nadie la publica, y al ver que el alcalde la desmiente." },
     senales: [
       "Aparece una persona conocida diciendo algo extraño o controvertido.",
       "Promete dinero, urgencia o premios sospechosos.",
       "El vídeo se difunde MUY rápido por WhatsApp/TikTok sin fuente oficial."
     ],
     quiz: {
-      p: "Hoy en día, ¿cuánto cuesta crear un deepfake básico de un familiar tuyo?",
+      p: "Ves un vídeo sorprendente de un famoso. ¿Qué es lo más fiable para saber si es falso?",
       opciones: [
-        "Miles de euros y un equipo de profesionales",
-        "Menos de 5 euros al mes con una app online",
-        "Es imposible para una persona normal",
-        "Solo lo pueden hacer empresas grandes"
+        "Fijarte en si parpadea poco",
+        "Comprobar quién lo ha publicado y si otras fuentes fiables lo confirman",
+        "Mirar cuántos 'me gusta' tiene",
+        "Si parece real, es que es real"
       ],
       correcta: 1,
-      explica: "Apps de IA generativa cuestan 3-5€/mes y crean deepfakes pasables con solo unas fotos tuyas y 30-60 segundos de audio. Por eso esta sesión importa."
+      explica: "Las IA mejoran cada año y los fallos visuales son cada vez menos fiables. Lo que no falla es comprobar el origen y buscar otras fuentes. Si no puedes comprobarlo, no lo compartas."
     }
   },
   {
@@ -46,11 +46,11 @@ const CONCEPTOS = [
     }
   },
   {
-    nombre: "Las 6 señales que delatan un deepfake",
-    queEs: "Por muy bueno que sea, un deepfake casi siempre tiene pistas: ojos, bordes de la cara, sincronización labios-voz, iluminación incoherente, voz monótona, contexto sospechoso.",
-    ejemplo: { tipo: 'bueno', texto: "✅ En un vídeo viral del 'alcalde' anunciando algo raro, te fijas: parpadea solo 2 veces en 30 segundos (las personas reales parpadean cada 4-5 segundos). DEEPFAKE." },
+    nombre: "Las 6 pistas de un deepfake (y su límite)",
+    queEs: "Un deepfake puede dejar pistas: ojos, bordes de la cara, sincronización labios-voz, iluminación incoherente, voz monótona y contexto sospechoso. Pero las IA mejoran cada año y dejan cada vez menos fallos visibles: las pistas ayudan, no demuestran nada. La comprobación definitiva es el origen: quién lo publicó y si otras fuentes fiables lo confirman.",
+    ejemplo: { tipo: 'bueno', texto: "✅ En un vídeo viral del 'alcalde' anunciando algo raro, notas que los labios no encajan del todo con la voz. Lo buscas en la web del ayuntamiento y en los periódicos: nadie lo publica. DEEPFAKE." },
     senales: [
-      "Ojos: parpadean menos o de forma rara.",
+      "Ninguna pista visual basta: comprueba quién lo publicó y si otras fuentes lo confirman.",
       "Bordes de la cara: líneas raras donde se une al pelo o cuello.",
       "Sincronización labios-voz: los labios no encajan del todo con lo que dice."
     ],
@@ -93,8 +93,8 @@ const CONCEPTOS = [
 const FRASES_VF = [
   { texto: "Para clonar la voz de alguien por IA hacen falta varias HORAS de audio.", correcta: false,
     explica: "Falso. Bastan 30-60 segundos de audio público (un story de Instagram, un TikTok). Por eso publicar muchos vídeos hablando a cámara es un riesgo." },
-  { texto: "Los deepfakes perfectos ya existen y son imposibles de detectar a ojo.", correcta: false,
-    explica: "Falso. Aunque mejoran cada año, casi siempre dejan pistas: ojos, bordes, sincronización, iluminación, voz monótona. Y sobre todo el CONTEXTO sospechoso." },
+  { texto: "Si un vídeo no tiene ningún fallo visible, puedes estar seguro de que es real.", correcta: false,
+    explica: "Falso. Las IA mejoran cada año y muchos deepfakes ya no tienen fallos visibles. Comprueba quién lo publicó y busca otras fuentes antes de creértelo o compartirlo." },
   { texto: "Si un familiar te llama 'llorando' pidiendo dinero, ANTES de pagar deberías llamar tú al número de SIEMPRE de esa persona.", correcta: true,
     explica: "Verdadero. Es la regla de oro contra voces clonadas: verifica por el canal habitual, no por el que te llamó." },
   { texto: "Las apps para crear deepfakes son ilegales y muy caras.", correcta: false,

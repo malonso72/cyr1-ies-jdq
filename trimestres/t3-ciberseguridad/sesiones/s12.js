@@ -232,12 +232,11 @@ function responderMicroquiz(idx, idxOp) {
     }
     return;
   }
-  // Teoría estricta: cualquier fallo vuelve al primer concepto (sin segunda oportunidad)
-  botones.forEach(function(b){ b.disabled = true; });
+  // En esta sesión un fallo no penaliza: se marca la opción y se vuelve a intentar
+  botones[idxOp].disabled = true;
   botones[idxOp].classList.add('incorrecta');
-  fb.innerHTML = '❌ Fallaste. ' + c.explica + ' <b>En la teoría, un fallo y vuelves al PRIMER concepto.</b>';
+  fb.innerHTML = '❌ Esa no es. Vuelve a leer el concepto y prueba con otra opción.';
   fb.dataset.activo = 'true';
-  setTimeout(reiniciarTeoria, 1900);
 }
 
 // ── ENTRENAMIENTO V/F ───────────────────────────────────────────
@@ -286,13 +285,11 @@ function responderVF(idx, valor) {
     }
     return;
   }
-  // En V/F (solo 2 opciones) no hay segunda oportunidad: cualquier fallo vuelve a la primera frase
+  // En esta sesión un fallo no penaliza: se explica y se vuelve a intentar la misma frase
   vfFallos++;
   document.getElementById('vf-fallos').textContent = vfFallos;
-  botones.forEach(function(b){ b.disabled = true; });
-  exp.innerHTML = '❌ Fallaste. ' + f.explica + ' <b>En el entrenamiento, un fallo y vuelves a la PRIMERA frase.</b>';
+  exp.innerHTML = '❌ No es así. ' + f.explica + ' Prueba otra vez.';
   exp.dataset.activo = 'true';
-  setTimeout(reiniciarVF, 1900);
 }
 
 // ── RETO (iframe) ───────────────────────────────────────────────
