@@ -302,10 +302,82 @@ function responderVF(idx, valor) {
   }
 }
 
+// INVESTIGACIÓN · LA HUELLA DIGITAL DE SOFÍA (datos inventados)
+const P1 = {
+  a: { ops: ['Cambiar Coco2012 en todas las cuentas donde la usa, con una contraseña distinta en cada una, y activar la verificación en dos pasos',
+             'Cambiar la contraseña solo en JuegosGratis.net, que es la web filtrada',
+             'Nada: las filtraciones son antiguas y ya no sirven',
+             'Borrar su cuenta de correo'], ok: 0 },
+  b: { ops: ['La contraseña de FanClubKpop.es', 'La dirección postal de TiendaStickers.com', 'El nombre de usuario', 'El correo electrónico'], ok: 1 }
+};
+const P1_EXPLICA = 'a) Con la misma contraseña en varias webs, una filtración abre todas sus cuentas: hay que cambiarla en todas y activar la verificación en dos pasos. b) La dirección postal dice dónde vive: es un dato que pone en riesgo a Sofía fuera de internet.';
+const P2 = [
+  { t: 'Búsqueda: «horario autobús Granada centro 7:40»', r: true, e: 'Dice a qué hora sale de casa cada mañana.' },
+  { t: 'Vídeo visto: «Jungkook dance practice»', r: false, e: 'Solo dice qué música le gusta.' },
+  { t: 'Ubicación: Calle de los Almendros 14 · todas las noches de 21:00 a 8:00', r: true, e: 'Donde pasa todas las noches es su casa.' },
+  { t: 'Búsqueda: «cómo dibujar ojos anime»', r: false, e: 'Una afición, sin datos de lugar ni de horario.' },
+  { t: 'Ubicación: IES Federico García Lorca · de lunes a viernes de 8:15 a 14:45', r: true, e: 'Su instituto y su horario.' },
+  { t: 'Búsqueda: «receta tortitas fáciles»', r: false, e: 'No dice nada de dónde está ni de cuándo.' },
+  { t: 'Búsqueda: «mis padres trabajan hasta las 8 qué hago sola en casa»', r: true, e: 'Dice cuándo está sola en casa.' },
+  { t: 'Vídeo visto: «tutorial Roblox obby»', r: false, e: 'Un juego, sin datos personales.' }
+];
+const P3 = [
+  { t: 'Instagram', d: 'Perfil público: «Sofía 💜 · 14 · Granada · IES Lorca 3ºB»', r: true, e: 'Nombre, edad, ciudad, instituto y curso.' },
+  { t: 'TikTok', d: 'Vídeos bailando en el salón; por la ventana se ve el portal y el número de la calle', r: true, e: 'El fondo de un vídeo puede delatar dónde vives.' },
+  { t: 'Roblox', d: 'Avatar con ropa morada; sin descripción', r: false, e: 'No da ningún dato.' },
+  { t: 'Pinterest', d: 'Tableros de dibujos anime y fondos de pantalla', r: false, e: 'Solo aficiones.' },
+  { t: 'Wattpad', d: 'Perfil: «Sofía García López · nacida el 12/03/2012»', r: true, e: 'Nombre completo y fecha de nacimiento: justo lo que usaba en sus contraseñas.' },
+  { t: 'Spotify', d: 'Listas públicas de K-pop', r: false, e: 'Solo música.' },
+  { t: 'Twitch', d: 'Cuenta vacía, sin vídeos', r: false, e: 'No da ningún dato.' },
+  { t: 'YouTube', d: 'Comentario: «¡el 12 de marzo cumplo 15! 🎂 y Coco tendrá 3»', r: true, e: 'Su cumpleaños y el nombre de su perro: datos de sus contraseñas.' },
+  { t: 'Duolingo', d: 'Racha de 200 días aprendiendo coreano', r: false, e: 'Una afición, sin datos personales.' }
+];
+const retoPuntos = { 1: null, 2: null, 3: null };
+function totalReto() { return (retoPuntos[1] || 0) + (retoPuntos[2] || 0) + (retoPuntos[3] || 0); }
+function renderReto() {
+  ['a', 'b'].forEach(function (g) {
+    const cont = document.querySelector('.s04-ops[data-g="' + g + '"]');
+    cont.innerHTML = P1[g].ops.map(function (o, k) { return '<label><input type="radio" name="p1' + g + '" value="' + k + '"> ' + o + '</label>'; }).join('');
+  });
+  document.getElementById('checks-p2').innerHTML = P2.map(function (x, k) { return '<label><input type="checkbox" value="' + k + '"> ' + x.t + '</label>'; }).join('');
+  document.getElementById('checks-p3').innerHTML = P3.map(function (x, k) { return '<label><input type="checkbox" value="' + k + '"> <b>' + x.t + '</b><small>' + x.d + '</small></label>'; }).join('');
+}
+function comprobarPrueba(n) {
+  if (retoPuntos[n] !== null) return;
+  const fb = document.getElementById('fb-p' + n);
+  let pts = 0, total = 0, html = '';
+  if (n === 1) {
+    const ra = document.querySelector('input[name="p1a"]:checked'), rb = document.querySelector('input[name="p1b"]:checked');
+    if (!ra || !rb) { Academia.mostrarFeedback(fb, 'mal', 'Responde las dos preguntas antes de comprobar.'); return; }
+    ['a', 'b'].forEach(function (g) {
+      const marcada = +document.querySelector('input[name="p1' + g + '"]:checked').value;
+      if (marcada === P1[g].ok) pts++;
+      document.querySelectorAll('.s04-ops[data-g="' + g + '"] label').forEach(function (l, k) {
+        if (k === P1[g].ok) l.classList.add('ok'); else if (k === marcada) l.classList.add('ko');
+      });
+    });
+    total = 2; html = P1_EXPLICA;
+  } else {
+    const datos = n === 2 ? P2 : P3;
+    const labels = document.querySelectorAll('#checks-p' + n + ' label');
+    labels.forEach(function (l, k) {
+      const marcada = l.querySelector('input').checked;
+      if (marcada === datos[k].r) { pts++; l.classList.add('ok'); } else l.classList.add('ko');
+      const s = document.createElement('small'); s.textContent = (datos[k].r ? '🚩 Da datos: ' : '✅ Sin riesgo: ') + datos[k].e; l.appendChild(s);
+    });
+    total = datos.length; html = 'En verde, lo que has clasificado bien; en rojo, lo que no. Debajo de cada entrada tienes la explicación.';
+  }
+  retoPuntos[n] = pts;
+  document.querySelectorAll('#p' + n + ' input').forEach(function (i) { i.disabled = true; });
+  document.querySelector('#p' + n + ' button').disabled = true;
+  Academia.mostrarFeedback(fb, pts === total ? 'bien' : 'mal', '<span class="et">' + pts + ' / ' + total + ' puntos</span>' + html);
+  document.getElementById('s04-puntos').textContent = totalReto();
+  Academia.setSesion(SESION_ID, { retoPuntos: retoPuntos });
+  if (retoPuntos[1] !== null && retoPuntos[2] !== null && retoPuntos[3] !== null) marcarRetoHecho();
+}
+
 // Marcar reto como hecho (lanzado por el código específico del reto)
 function marcarRetoHecho() {
-  const btn = document.getElementById('btn-reto-hecho');
-  if (btn) { btn.disabled = true; btn.textContent = '✓ Reto completado'; }
   document.getElementById('barra-fin-juego').style.display = 'flex';
   otorgarInsignia('investigador');
   Academia.setSesion(SESION_ID, { retoHecho: true });
@@ -347,12 +419,13 @@ function finalizarInforme() {
     Academia.mostrarFeedback(document.getElementById('fb-informe'), 'mal', '<span class="et">❌ Informe incompleto</span>Necesitas responder de verdad, no con letras sueltas.' + detalle);
     return;
   }
-  Academia.marcarCompletada(SESION_ID, microquizAciertos.size + vfAciertos, CONCEPTOS.length + FRASES_VF.length);
+  Academia.marcarCompletada(SESION_ID, microquizAciertos.size + vfAciertos + totalReto(), CONCEPTOS.length + FRASES_VF.length + 19);
   Academia.setSesion(SESION_ID, { q1: q1, q2: q2, q3: q3, informeCompletado: true, tiempoMin: Math.round((Date.now() - tInicio) / 60000) });
   document.getElementById('res-teoria').textContent = microquizAciertos.size + ' / ' + CONCEPTOS.length + ' microquiz';
   document.getElementById('res-entrenamiento').textContent = vfAciertos + ' / ' + FRASES_VF.length + ' V/F';
+  document.getElementById('res-reto').textContent = totalReto() + ' / 19 puntos';
   document.getElementById('res-tiempo').textContent = (Math.round((Date.now() - tInicio) / 60000)) + ' min';
-  const cod = Academia.codigoFinalizacion(SESION_ID, microquizAciertos.size + vfAciertos);
+  const cod = Academia.codigoFinalizacion(SESION_ID, microquizAciertos.size + vfAciertos + totalReto());
   document.getElementById('cod-final').textContent = 'CÓDIGO: ' + cod;
   Academia.setSesion(SESION_ID, { codigo: cod, insignia: 'Auditor de Huella Digital' });
   Academia.rellenarIdentidad();
@@ -370,8 +443,8 @@ function descargarInsignia() {
     insignia: 'Auditor de Huella Digital',
     nombres: [n1, n2],
     sesionNum: 'SESION4',
-    score: microquizAciertos.size + vfAciertos,
-    total: CONCEPTOS.length + FRASES_VF.length,
+    score: microquizAciertos.size + vfAciertos + totalReto(),
+    total: CONCEPTOS.length + FRASES_VF.length + 19,
     codigo: datos.codigo,
     frase: 'Lo que pones en internet hoy, te encontrará dentro de 10 años'
   }, 'S04-huella-digital-' + n1.replace(/\s/g, '_') + '.png');
@@ -379,6 +452,7 @@ function descargarInsignia() {
 
 function initSesion() {
   renderTarjetas();
+  renderReto();
   renderVF();
   const datos = Academia.getSesion(SESION_ID);
   ['q1','q2','q3'].forEach(function(q) {
