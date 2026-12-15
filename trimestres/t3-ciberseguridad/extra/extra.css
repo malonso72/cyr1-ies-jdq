@@ -1,0 +1,34 @@
+/* Academia Cyber-IES · Misiones extra · lo genera gen_extra.py */
+.ex-bloque{background:#fff;border:1px solid var(--bd);border-radius:12px;padding:18px 22px;margin:18px 0}
+.ex-bloque>h2{font-family:var(--cond);color:var(--acad-azul-mar);margin-bottom:10px;font-size:1.35rem}
+.ex-bloque>h2 .n{display:inline-block;background:var(--acad-violeta);color:#fff;border-radius:6px;padding:0 9px;margin-right:8px}
+.ex-def{border-left:4px solid var(--acad-violeta);background:var(--acad-violeta-cl);padding:10px 14px;margin:10px 0;border-radius:0 8px 8px 0;line-height:1.6}
+.ex-def b{color:var(--acad-violeta)}
+.ex-nota{background:#FFF8E1;border-left:4px solid var(--acad-oro);padding:10px 14px;border-radius:0 8px 8px 0;margin:10px 0}
+.ex-item{border:1px solid var(--bd);border-radius:10px;padding:12px 14px;margin:12px 0;background:#FAFBFD}
+.ex-p{font-weight:600;margin-bottom:8px;line-height:1.5}
+.ex-p code,.ex-def code,.ex-sim code{font-family:var(--mono);background:#EEF1F6;padding:1px 5px;border-radius:4px;word-break:break-all}
+.ex-ops{display:flex;flex-wrap:wrap;gap:8px}
+.ex-op{flex:1 1 200px;text-align:left;padding:9px 12px;border:1px solid var(--bd);border-radius:8px;background:#fff;cursor:pointer;font:inherit;font-size:.95rem;line-height:1.4}
+.ex-op:hover:not(:disabled){border-color:var(--acad-violeta);background:var(--acad-violeta-cl)}
+.ex-op:disabled{cursor:default;opacity:.75}
+.ex-op.correcta{background:#E8F5E9;border-color:#2E7D32;opacity:1}
+.ex-op.incorrecta{background:#FFEBEE;border-color:#C62828;opacity:1}
+.ex-exp{margin-top:8px;padding:8px 12px;border-radius:6px;font-size:.92rem;line-height:1.5}
+.ex-exp.bien{background:#E8F5E9}
+.ex-exp.mal{background:#FFEBEE}
+.ex-marcador{font-family:var(--cond);font-size:1.15rem;text-align:center;margin:14px 0;color:var(--acad-azul-mar)}
+.ex-sim{border:2px solid var(--acad-violeta);border-radius:12px;padding:14px 18px;margin:14px 0;background:#FAF8FF}
+.ex-sim h3{font-family:var(--cond);color:var(--acad-violeta);margin-bottom:10px}
+.ex-sim label{cursor:pointer}
+.ex-sim input[type=text],.ex-sim textarea,.ex-sim select{font:inherit;padding:7px 10px;border:1px solid var(--bd);border-radius:6px;background:#fff}
+.ex-sim input[type=text],.ex-sim textarea{width:100%}
+.ex-sim input[type=range]{width:100%;max-width:420px;vertical-align:middle}
+.ex-res{margin-top:10px;padding:10px 14px;background:#fff;border:1px solid var(--bd);border-radius:8px;line-height:1.7}
+.ex-res b{color:var(--acad-violeta)}
+.ex-mono{font-family:var(--mono);font-size:1.05rem;letter-spacing:1px;word-break:break-word}
+.ex-tabla{border-collapse:collapse;width:100%;font-size:.93rem;margin:8px 0}
+.ex-tabla th,.ex-tabla td{border:1px solid #CBD5E1;padding:5px 8px;text-align:left;vertical-align:top}
+.ex-tabla th{background:#EEE9F8}
+.ex-insignia-zona{margin-top:18px}
+@media (max-width:600px){.acad-identidad .pareja{grid-template-columns:1fr}.ex-bloque{padding:14px}}

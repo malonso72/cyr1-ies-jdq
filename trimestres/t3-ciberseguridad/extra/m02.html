@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#5B3D9B">
+<link rel="icon" type="image/svg+xml" href="../../../favicon.svg">
+<title>Misión extra 2 · El cifrado César · Academia Cyber-IES</title>
+<link rel="canonical" href="https://cyr1-ies-jdq.malonso72.workers.dev/trimestres/t3-ciberseguridad/extra/m02.html">
+<meta name="description" content="Misión extra 2 de la Academia Cyber-IES: criptografía, cifrado César y cómo romperlo por fuerza bruta.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@300;400;500;600;700&family=Barlow+Condensed:wght@600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../assets/css/common.css">
+<link rel="stylesheet" href="../assets/css/academia.css">
+<link rel="stylesheet" href="extra.css">
+</head>
+<body>
+<a href="#main-content" class="skip-link">Saltar al contenido principal</a>
+
+<header class="curso-hd">
+  <span class="curso-sb">Academia Cyber-IES · Misión extra 2</span>
+</header>
+
+<nav class="curso-navcross" role="navigation">
+  <a href="../../../index.html"><span>🏠</span><span class="nc-lbl">Índice</span></a>
+  <span class="nc-sep">·</span>
+  <a href="../index.html#extra"><span>🎓</span><span class="nc-lbl">Academia</span></a>
+  <span class="nc-sep">·</span>
+  <span class="nc-current"><span>🔄</span><span class="nc-lbl">Extra 2 · Cifrado César</span></span>
+</nav>
+
+<main id="main-content">
+<section class="acad-hero">
+  <div class="acad-num">⭐ MISIÓN EXTRA 2 DE 8 · VOLUNTARIA · DESPUÉS DE LA S02</div>
+  <h1>El cifrado César</h1>
+  <p class="acad-sub">Hace más de dos mil años, Julio César mandaba sus órdenes cifradas. Aprende a cifrar y descifrar como él, y a romper su cifrado con la fuerza bruta de la Misión 1.</p>
+</section>
+
+<div class="acad-main">
+
+<div class="ex-nota"><strong>⭐ Misión voluntaria.</strong> Puedes hacerla en clase si terminas antes la sesión, o en casa. Se hace en este orden: lees, pruebas el simulador, resuelves el reto, escribes el informe y descargas tu insignia. La insignia se sube a la tarea «Misiones extra» de Moodle.</div>
+
+<div class="acad-identidad">
+  <div class="pareja">
+    <div><label for="nombre1">Tu nombre</label><input type="text" id="nombre1" data-acad="nombre1" placeholder="Nombre y apellido"></div>
+    <div><label for="nombre2">Compañero/a (si la hacéis en pareja)</label><input type="text" id="nombre2" data-acad="nombre2" placeholder="Opcional"></div>
+  </div>
+</div>
+
+<section class="ex-bloque" aria-labelledby="h-saber">
+  <h2 id="h-saber"><span class="n">1</span>Lo que necesitas saber</h2>
+  <div class="ex-def"><b>Criptografía.</b> Técnica de transformar un mensaje para que solo pueda leerlo quien conoce el secreto que lo devuelve a su forma original.</div>
+  <div class="ex-def"><b>Cifrar.</b> Transformar el mensaje original, llamado texto en claro, en un texto cifrado que no se entiende.</div>
+  <div class="ex-def"><b>Descifrar.</b> Hacer el camino inverso: recuperar el texto en claro a partir del texto cifrado.</div>
+  <div class="ex-def"><b>Clave.</b> Dato secreto que indica cómo se cifra y se descifra. Sin la clave, el texto cifrado no se puede leer de forma directa.</div>
+  <div class="ex-def"><b>Cifrado César.</b> Cifrado que sustituye cada letra por la que está un número fijo de posiciones más adelante en el alfabeto. Ese número es la clave. El alfabeto es circular: después de la Z vuelve la A. Para descifrar se retrocede el mismo número de posiciones. En esta misión usamos las 26 letras del alfabeto internacional, sin la Ñ.</div>
+  <div class="ex-def"><b>Romper un cifrado.</b> Leer un mensaje cifrado sin conocer la clave. Con el César basta la fuerza bruta: probar las 25 claves posibles hasta que una dé un mensaje con sentido.</div>
+</section>
+
+<section class="ex-bloque" aria-labelledby="h-sim">
+  <h2 id="h-sim"><span class="n">2</span>La máquina del César</h2>
+  <p>Escribe un mensaje, elige la clave y mira cómo se cifra. Con el botón de fuerza bruta se descifra con las 25 claves a la vez.</p>
+  <div class="ex-sim" id="sim">
+    <h3>🔄 Máquina del César</h3>
+    <p><label for="cs-txt"><b>Mensaje</b> (solo letras sin tilde y espacios):</label>
+      <input type="text" id="cs-txt" value="HOLA AGENTE" autocomplete="off"></p>
+    <p><label for="cs-k"><b>Clave:</b> <span id="cs-kv">3</span></label><br>
+      <input type="range" id="cs-k" min="1" max="25" value="3"></p>
+    <p><label><input type="radio" name="cs-modo" value="1" checked> Cifrar</label> &nbsp;
+       <label><input type="radio" name="cs-modo" value="-1"> Descifrar</label></p>
+    <div class="ex-res"><b>Resultado:</b> <span id="cs-out" class="ex-mono"></span></div>
+    <p style="margin-top:12px"><button type="button" class="btn-acad secundario" id="cs-todas">🔨 Fuerza bruta: probar las 25 claves</button></p>
+    <div id="cs-lista" class="ex-res ex-mono" hidden></div>
+  </div>
+</section>
+
+<section class="ex-bloque" aria-labelledby="h-reto">
+  <h2 id="h-reto"><span class="n">3</span>El reto</h2>
+  <p>Usa la máquina para cifrar, descifrar y romper mensajes. Cada pregunta se contesta una sola vez.</p>
+  <div data-grupo="preg"></div>
+  <div class="ex-marcador">Puntos del reto: <b id="ex-puntos">0</b></div>
+</section>
+
+<section class="ex-bloque" aria-labelledby="h-informe">
+  <h2 id="h-informe"><span class="n">4</span>Tu informe</h2>
+  <p class="intro-informe">Mínimo 12 palabras por respuesta. Se guarda en este navegador.</p>
+  <div class="informe-pregunta"><label for="inf-q1">1. Explica con tus palabras cómo has roto los mensajes sin conocer la clave.</label><p class="ayuda">Di qué has probado y cómo has sabido cuál era la buena.</p><textarea id="inf-q1" data-q="q1" placeholder="Escribe tu respuesta..."></textarea><div class="contador-palabras" id="cnt-q1">0 palabras</div></div>
+  <div class="informe-pregunta"><label for="inf-q2">2. Inventa un mensaje para un compañero, cífralo y escribe aquí el mensaje cifrado y la clave.</label><p class="ayuda">Así podrá descifrarlo con la máquina.</p><textarea id="inf-q2" data-q="q2" placeholder="Escribe tu respuesta..."></textarea><div class="contador-palabras" id="cnt-q2">0 palabras</div></div>
+  <div class="feedback" id="fb-informe"></div>
+  <div class="barra-acciones"><span></span><button type="button" class="btn-acad verde" onclick="Extra.terminar()">Recoger insignia ▸</button></div>
+</section>
+
+<section class="ex-bloque ex-insignia-zona" id="ex-insignia" hidden aria-labelledby="h-insignia">
+  <h2 id="h-insignia"><span class="n">5</span>Tu insignia</h2>
+  <div class="diploma-preview">
+    <div class="titulo-dp">Academia Cyber-IES</div>
+    <div class="sub-dp">Misión extra 2 · El cifrado César</div>
+    <div class="icono-dp">🔄</div>
+    <p class="body-dp" style="font-style:italic">Se acredita a</p>
+    <div class="nombres-dp"><span data-acad="nombre1">Agente</span> <span data-acad="nombre2"></span></div>
+    <div class="insignia">Criptógrafo Romano</div>
+    <div class="resumen-dp"><div><span>Puntos del reto:</span> <span id="res-puntos">—</span></div></div>
+    <div class="codigo-final" id="cod-final">CÓDIGO: ————</div>
+  </div>
+  <div class="barra-acciones centro">
+    <button type="button" class="btn-acad oro" onclick="Extra.descargar()">📥 Descargar insignia (PNG)</button>
+    <a class="btn-acad secundario" href="../index.html#extra">⭐ Volver a las misiones extra</a>
+  </div>
+</section>
+
+</div>
+</main>
+
+<footer style="text-align:center;padding:30px 14px 50px;color:var(--t2);font-size:.85rem">
+  IES Jiménez de Quesada · Santa Fe (Granada)<br>
+  Academia Cyber-IES · Misiones extra · Curso 2026-27 · Manuel Alonso Herrera
+</footer>
+<script src="../../../assets/js/common.js"></script>
+<script src="../assets/js/academia.js"></script>
+<script src="extra.js"></script>
+<script>
+(function () {
+  var A = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+  function limpia(s) { return s.toUpperCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/Ñ/g, 'N').replace(/[^A-Z ]/g, ''); }
+  function cesar(s, k) { return s.split('').map(function (c) { var i = A.indexOf(c); return i < 0 ? c : A[(i + k + 26) % 26]; }).join(''); }
+  var txt = document.getElementById('cs-txt'), k = document.getElementById('cs-k');
+  function pinta() {
+    var modo = Number(document.querySelector('input[name=cs-modo]:checked').value);
+    document.getElementById('cs-kv').textContent = k.value;
+    document.getElementById('cs-out').textContent = cesar(limpia(txt.value), modo * Number(k.value));
+  }
+  [txt, k].forEach(function (e) { e.addEventListener('input', pinta); });
+  document.querySelectorAll('input[name=cs-modo]').forEach(function (e) { e.addEventListener('change', pinta); });
+  document.getElementById('cs-todas').addEventListener('click', function () {
+    var l = document.getElementById('cs-lista'), t = limpia(txt.value), h = '';
+    for (var c = 1; c <= 25; c++) h += 'Clave ' + (c < 10 ? '&nbsp;' : '') + c + ': ' + cesar(t, -c) + '<br>';
+    l.innerHTML = '<b>Descifrando «' + t + '» con cada clave:</b><br>' + h; l.hidden = false;
+  });
+  pinta();
+})();
+
+const CFG = {
+ "id": "m02",
+ "num": 2,
+ "titulo": "El cifrado César",
+ "archivo": "cesar",
+ "icono": "🔄",
+ "insignia": "Criptógrafo Romano",
+ "frase": "Sin la clave no se lee; con 25 claves, se prueba",
+ "grupos": {
+  "preg": [
+   {
+    "p": "Cifra <code>HOLA</code> con clave 3.",
+    "ops": [
+     "JNKC",
+     "HOLA",
+     "KROD",
+     "LSPE"
+    ],
+    "ok": 2,
+    "explica": "H→K, O→R, L→O, A→D."
+   },
+   {
+    "p": "Descifra <code>FDVD</code>, que se cifró con clave 3.",
+    "ops": [
+     "CASA",
+     "COSA",
+     "CAMA",
+     "IGYG"
+    ],
+    "ok": 0,
+    "explica": "Para descifrar se retrocede 3 posiciones: F→C, D→A, V→S, D→A."
+   },
+   {
+    "p": "Con clave 1, ¿en qué letra se convierte la <b>Z</b>?",
+    "ops": [
+     "En la Y",
+     "En la A",
+     "En la Z",
+     "En ninguna"
+    ],
+    "ok": 1,
+    "explica": "El alfabeto es circular: después de la Z se vuelve a empezar por la A."
+   },
+   {
+    "p": "Con un alfabeto de 26 letras, ¿cuántas claves útiles tiene el César?",
+    "ops": [
+     "10",
+     "26",
+     "25",
+     "Infinitas"
+    ],
+    "ok": 2,
+    "explica": "Las claves van de 1 a 25. La clave 26 deja cada letra en su sitio: no cifra nada."
+   },
+   {
+    "p": "Rompe este mensaje sin saber la clave: <code>QRV YHPRV HQ HO SDWLR</code>",
+    "ops": [
+     "NO HAY CLASE EL LUNES",
+     "VEN A MI CASA",
+     "NOS VAMOS AL PARQUE",
+     "NOS VEMOS EN EL PATIO"
+    ],
+    "ok": 3,
+    "explica": "Probando las claves, la 3 da un mensaje con sentido: NOS VEMOS EN EL PATIO."
+   },
+   {
+    "p": "Y este, que lleva otra clave: <code>LS YLJYLV LTWPLGH H SHZ VUJL</code>",
+    "ops": [
+     "EL BUS SALE A LAS ONCE",
+     "LA CLASE EMPIEZA A LAS NUEVE",
+     "EL EXAMEN ES A LAS ONCE",
+     "EL RECREO EMPIEZA A LAS ONCE"
+    ],
+    "ok": 3,
+    "explica": "Es la clave 7. Con «probar todas las claves» aparece en la línea 7."
+   },
+   {
+    "p": "Si cifras con clave 3 y el resultado lo vuelves a cifrar con clave 4, es lo mismo que cifrar con clave…",
+    "ops": [
+     "34",
+     "12",
+     "1",
+     "7"
+    ],
+    "ok": 3,
+    "explica": "Los desplazamientos se suman: 3 + 4 = 7."
+   },
+   {
+    "p": "¿Por qué el César no sirve hoy para proteger nada?",
+    "ops": [
+     "Porque solo tiene 25 claves y se prueban todas en un instante",
+     "Porque usa letras",
+     "Porque no se puede descifrar",
+     "Porque lo inventó un romano"
+    ],
+    "ok": 0,
+    "explica": "Es un cifrado débil frente a la fuerza bruta: hay tan pocas claves que se prueban todas a mano."
+   }
+  ]
+ }
+};
+if (typeof EXTRA_HOOKS !== "undefined") Object.assign(CFG, EXTRA_HOOKS);
+if (document.readyState !== "loading") Extra.init(CFG); else document.addEventListener("DOMContentLoaded", function () { Extra.init(CFG); });
+</script>
+<script data-goatcounter="https://malonso72.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#5B3D9B">
+<link rel="icon" type="image/svg+xml" href="../../../favicon.svg">
+<title>Misión extra 5 · Las apps que piden demasiado · Academia Cyber-IES</title>
+<link rel="canonical" href="https://cyr1-ies-jdq.malonso72.workers.dev/trimestres/t3-ciberseguridad/extra/m05.html">
+<meta name="description" content="Misión extra 5 de la Academia Cyber-IES: permisos de las apps y principio de mínimo privilegio.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@300;400;500;600;700&family=Barlow+Condensed:wght@600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../assets/css/common.css">
+<link rel="stylesheet" href="../assets/css/academia.css">
+<link rel="stylesheet" href="extra.css">
+</head>
+<body>
+<a href="#main-content" class="skip-link">Saltar al contenido principal</a>
+
+<header class="curso-hd">
+  <span class="curso-sb">Academia Cyber-IES · Misión extra 5</span>
+</header>
+
+<nav class="curso-navcross" role="navigation">
+  <a href="../../../index.html"><span>🏠</span><span class="nc-lbl">Índice</span></a>
+  <span class="nc-sep">·</span>
+  <a href="../index.html#extra"><span>🎓</span><span class="nc-lbl">Academia</span></a>
+  <span class="nc-sep">·</span>
+  <span class="nc-current"><span>📱</span><span class="nc-lbl">Extra 5 · Permisos</span></span>
+</nav>
+
+<main id="main-content">
+<section class="acad-hero">
+  <div class="acad-num">⭐ MISIÓN EXTRA 5 DE 8 · VOLUNTARIA · DESPUÉS DE LA S07</div>
+  <h1>Las apps que piden demasiado</h1>
+  <p class="acad-sub">Cada app que instalas te pide permisos: cámara, micrófono, ubicación, contactos… Decide como un experto cuáles tienen sentido y cuáles son una puerta abierta a tus datos.</p>
+</section>
+
+<div class="acad-main">
+
+<div class="ex-nota"><strong>⭐ Misión voluntaria.</strong> Puedes hacerla en clase si terminas antes la sesión, o en casa. Se hace en este orden: lees, pruebas el simulador, resuelves el reto, escribes el informe y descargas tu insignia. La insignia se sube a la tarea «Misiones extra» de Moodle.</div>
+
+<div class="acad-identidad">
+  <div class="pareja">
+    <div><label for="nombre1">Tu nombre</label><input type="text" id="nombre1" data-acad="nombre1" placeholder="Nombre y apellido"></div>
+    <div><label for="nombre2">Compañero/a (si la hacéis en pareja)</label><input type="text" id="nombre2" data-acad="nombre2" placeholder="Opcional"></div>
+  </div>
+</div>
+
+<section class="ex-bloque" aria-labelledby="h-saber">
+  <h2 id="h-saber"><span class="n">1</span>Lo que necesitas saber</h2>
+  <div class="ex-def"><b>Permiso.</b> Autorización que das a una app para usar una parte del móvil (cámara, micrófono) o tus datos (ubicación, contactos, fotos).</div>
+  <div class="ex-def"><b>Permiso necesario.</b> El que la app necesita para hacer aquello para lo que la instalas. Un mapa necesita tu ubicación; una cámara de fotos, la cámara.</div>
+  <div class="ex-def"><b>Permiso innecesario.</b> El que no tiene relación con lo que hace la app. Si lo concedes, la app recoge datos tuyos sin darte nada a cambio.</div>
+  <div class="ex-def"><b>Principio de mínimo privilegio.</b> Regla de seguridad que consiste en dar a cada app solo los permisos que necesita para funcionar, y ninguno más.</div>
+  <div class="ex-def"><b>Revocar un permiso.</b> Quitar un permiso que ya habías dado. Se hace desde los Ajustes del móvil, en el apartado de la app o en el de permisos.</div>
+</section>
+
+<section class="ex-bloque" aria-labelledby="h-sim">
+  <h2 id="h-sim"><span class="n">2</span>El móvil de Sofía</h2>
+  <div class="ex-sim"><h3>📱 El móvil de Sofía</h3><p>Sofía ha instalado estas seis apps y cada una le pide permisos. Fíjate en para qué sirve cada una antes de decidir.</p>
+  <table class="ex-tabla"><thead><tr><th>App</th><th>Para qué sirve</th><th>Qué permisos pide</th></tr></thead><tbody>
+    <tr><td>🔦 <b>Linterna Pro</b></td><td>Enciende el flash como linterna.</td><td>Contactos, Ubicación, Micrófono</td></tr>
+    <tr><td>🗺️ <b>MapaFácil</b></td><td>Te indica cómo llegar a los sitios.</td><td>Ubicación, Contactos</td></tr>
+    <tr><td>📸 <b>FotoFiltros</b></td><td>Hace fotos con filtros y las guarda.</td><td>Cámara, Fotos y archivos, Contactos</td></tr>
+    <tr><td>🧱 <b>Bloques Mágicos</b></td><td>Juego de construir sin conexión.</td><td>Micrófono, Ubicación, Contactos</td></tr>
+    <tr><td>💬 <b>Chateo</b></td><td>Mensajes, audios y videollamadas.</td><td>Contactos, Micrófono, Cámara</td></tr>
+    <tr><td>🧮 <b>CalcuPlus</b></td><td>Calculadora.</td><td>Ubicación, Contactos</td></tr>
+  </tbody></table>
+  <p class="ex-nota">En los móviles de hoy algunos permisos se pueden dar <b>solo mientras se usa la app</b> o <b>solo esta vez</b>. Es la opción más prudente cuando la app necesita el permiso de vez en cuando.</p></div>
+</section>
+
+<section class="ex-bloque" aria-labelledby="h-reto">
+  <h2 id="h-reto"><span class="n">3</span>El reto</h2>
+  <p>Decide para cada permiso si lo permitirías o lo denegarías. Después contesta las 3 preguntas. Cada pregunta se contesta una sola vez.</p>
+  <h3 style="font-family:var(--cond);margin-top:8px">Los permisos</h3>
+  <div data-grupo="perm"></div>
+  <h3 style="font-family:var(--cond);margin-top:14px">Preguntas</h3>
+  <div data-grupo="preg"></div>
+  <div class="ex-marcador">Puntos del reto: <b id="ex-puntos">0</b></div>
+</section>
+
+<section class="ex-bloque" aria-labelledby="h-informe">
+  <h2 id="h-informe"><span class="n">4</span>Tu informe</h2>
+  <p class="intro-informe">Mínimo 12 palabras por respuesta. Se guarda en este navegador.</p>
+  <div class="informe-pregunta"><label for="inf-q1">1. ¿Qué app te ha sorprendido más por los permisos que pedía? ¿Por qué?</label><p class="ayuda">Explica qué haría con ese permiso.</p><textarea id="inf-q1" data-q="q1" placeholder="Escribe tu respuesta..."></textarea><div class="contador-palabras" id="cnt-q1">0 palabras</div></div>
+  <div class="informe-pregunta"><label for="inf-q2">2. Sin escribir ningún dato tuyo: ¿qué vas a revisar en los permisos de tu móvil o del de tu familia?</label><p class="ayuda">Algo concreto, por ejemplo qué permiso de qué tipo de app.</p><textarea id="inf-q2" data-q="q2" placeholder="Escribe tu respuesta..."></textarea><div class="contador-palabras" id="cnt-q2">0 palabras</div></div>
+  <div class="feedback" id="fb-informe"></div>
+  <div class="barra-acciones"><span></span><button type="button" class="btn-acad verde" onclick="Extra.terminar()">Recoger insignia ▸</button></div>
+</section>
+
+<section class="ex-bloque ex-insignia-zona" id="ex-insignia" hidden aria-labelledby="h-insignia">
+  <h2 id="h-insignia"><span class="n">5</span>Tu insignia</h2>
+  <div class="diploma-preview">
+    <div class="titulo-dp">Academia Cyber-IES</div>
+    <div class="sub-dp">Misión extra 5 · Las apps que piden demasiado</div>
+    <div class="icono-dp">📱</div>
+    <p class="body-dp" style="font-style:italic">Se acredita a</p>
+    <div class="nombres-dp"><span data-acad="nombre1">Agente</span> <span data-acad="nombre2"></span></div>
+    <div class="insignia">Guardián de Permisos</div>
+    <div class="resumen-dp"><div><span>Puntos del reto:</span> <span id="res-puntos">—</span></div></div>
+    <div class="codigo-final" id="cod-final">CÓDIGO: ————</div>
+  </div>
+  <div class="barra-acciones centro">
+    <button type="button" class="btn-acad oro" onclick="Extra.descargar()">📥 Descargar insignia (PNG)</button>
+    <a class="btn-acad secundario" href="../index.html#extra">⭐ Volver a las misiones extra</a>
+  </div>
+</section>
+
+</div>
+</main>
+
+<footer style="text-align:center;padding:30px 14px 50px;color:var(--t2);font-size:.85rem">
+  IES Jiménez de Quesada · Santa Fe (Granada)<br>
+  Academia Cyber-IES · Misiones extra · Curso 2026-27 · Manuel Alonso Herrera
+</footer>
+<script src="../../../assets/js/common.js"></script>
+<script src="../assets/js/academia.js"></script>
+<script src="extra.js"></script>
+<script>
+
+const CFG = {
+ "id": "m05",
+ "num": 5,
+ "titulo": "Las apps que piden demasiado",
+ "archivo": "permisos",
+ "icono": "📱",
+ "insignia": "Guardián de Permisos",
+ "frase": "Cada app, solo lo que necesita",
+ "grupos": {
+  "perm": [
+   {
+    "p": "🔦 <b>Linterna Pro</b> (enciende el flash como linterna) pide <b>Contactos</b>.",
+    "ops": [
+     "✅ Permitir",
+     "⛔ Denegar"
+    ],
+    "ok": 1,
+    "explica": "Una linterna no necesita saber a quién conoces."
+   },
+   {
+    "p": "🔦 <b>Linterna Pro</b> (enciende el flash como linterna) pide <b>Ubicación</b>.",
+    "ops": [
+     "✅ Permitir",
+     "⛔ Denegar"
+    ],
+    "ok": 1,
+    "explica": "Para dar luz no hace falta saber dónde estás."
+   },
+   {
+    "p": "🔦 <b>Linterna Pro</b> (enciende el flash como linterna) pide <b>Micrófono</b>.",
+    "ops": [
+     "✅ Permitir",
+     "⛔ Denegar"
+    ],
+    "ok": 1,
+    "explica": "Una linterna no tiene nada que escuchar."
+   },
+   {
+    "p": "🗺️ <b>MapaFácil</b> (te indica cómo llegar a los sitios) pide <b>Ubicación</b>.",
+    "ops": [
+     "✅ Permitir",
+     "⛔ Denegar"
+    ],
+    "ok": 0,
+    "explica": "Sin saber dónde estás no puede guiarte."
+   },
+   {
+    "p": "🗺️ <b>MapaFácil</b> (te indica cómo llegar a los sitios) pide <b>Contactos</b>.",
+    "ops": [
+     "✅ Permitir",
+     "⛔ Denegar"
+    ],
+    "ok": 1,
+    "explica": "Para darte la ruta no necesita tus contactos."
+   },
+   {
+    "p": "📸 <b>FotoFiltros</b> (hace fotos con filtros y las guarda) pide <b>Cámara</b>.",
+    "ops": [
+     "✅ Permitir",
+     "⛔ Denegar"
+    ],
+    "ok": 0,
+    "explica": "Para hacer fotos necesita la cámara."
+   },
+   {
+    "p": "📸 <b>FotoFiltros</b> (hace fotos con filtros y las guarda) pide <b>Fotos y archivos</b>.",
+    "ops": [
+     "✅ Permitir",
+     "⛔ Denegar"
+    ],
+    "ok": 0,
+    "explica": "Necesita guardar las fotos en tu galería."
+   },
+   {
+    "p": "📸 <b>FotoFiltros</b> (hace fotos con filtros y las guarda) pide <b>Contactos</b>.",
+    "ops": [
+     "✅ Permitir",
+     "⛔ Denegar"
+    ],
+    "ok": 1,
+    "explica": "Los filtros no necesitan tus contactos."
+   },
+   {
+    "p": "🧱 <b>Bloques Mágicos</b> (juego de construir sin conexión) pide <b>Micrófono</b>.",
+    "ops": [
+     "✅ Permitir",
+     "⛔ Denegar"
+    ],
+    "ok": 1,
+    "explica": "El juego no tiene chat de voz: no lo necesita."
+   },
+   {
+    "p": "🧱 <b>Bloques Mágicos</b> (juego de construir sin conexión) pide <b>Ubicación</b>.",
+    "ops": [
+     "✅ Permitir",
+     "⛔ Denegar"
+    ],
+    "ok": 1,
+    "explica": "Un juego sin conexión no necesita saber dónde estás."
+   },
+   {
+    "p": "🧱 <b>Bloques Mágicos</b> (juego de construir sin conexión) pide <b>Contactos</b>.",
+    "ops": [
+     "✅ Permitir",
+     "⛔ Denegar"
+    ],
+    "ok": 1,
+    "explica": "Muchos juegos lo piden para publicidad o para invitar a tus amigos: no es necesario."
+   },
+   {
+    "p": "💬 <b>Chateo</b> (mensajes, audios y videollamadas) pide <b>Contactos</b>.",
+    "ops": [
+     "✅ Permitir",
+     "⛔ Denegar"
+    ],
+    "ok": 0,
+    "explica": "Para encontrar a tus amigos necesita tus contactos."
+   },
+   {
+    "p": "💬 <b>Chateo</b> (mensajes, audios y videollamadas) pide <b>Micrófono</b>.",
+    "ops": [
+     "✅ Permitir",
+     "⛔ Denegar"
+    ],
+    "ok": 0,
+    "explica": "Para mandar audios y llamar necesita el micrófono."
+   },
+   {
+    "p": "💬 <b>Chateo</b> (mensajes, audios y videollamadas) pide <b>Cámara</b>.",
+    "ops": [
+     "✅ Permitir",
+     "⛔ Denegar"
+    ],
+    "ok": 0,
+    "explica": "Para las videollamadas necesita la cámara."
+   },
+   {
+    "p": "🧮 <b>CalcuPlus</b> (calculadora) pide <b>Ubicación</b>.",
+    "ops": [
+     "✅ Permitir",
+     "⛔ Denegar"
+    ],
+    "ok": 1,
+    "explica": "Una calculadora no necesita saber dónde estás."
+   },
+   {
+    "p": "🧮 <b>CalcuPlus</b> (calculadora) pide <b>Contactos</b>.",
+    "ops": [
+     "✅ Permitir",
+     "⛔ Denegar"
+    ],
+    "ok": 1,
+    "explica": "Una calculadora no necesita tus contactos."
+   }
+  ],
+  "preg": [
+   {
+    "p": "¿Qué dice el principio de mínimo privilegio?",
+    "ops": [
+     "Que las apps gratis no piden permisos",
+     "Que los permisos no se pueden quitar",
+     "Que cada app tenga solo los permisos que necesita para funcionar",
+     "Que hay que dar todos los permisos para que la app vaya bien"
+    ],
+    "ok": 2,
+    "explica": "Cada permiso de más es una puerta abierta a tus datos sin ninguna utilidad para ti."
+   },
+   {
+    "p": "Una app gratis pide tus contactos sin necesitarlos. ¿Para qué los quiere, lo más probable?",
+    "ops": [
+     "Para protegerte",
+     "Para recoger datos y usarlos en publicidad o venderlos",
+     "Para nada",
+     "Para funcionar mejor"
+    ],
+    "ok": 1,
+    "explica": "Tus datos y los de tus contactos tienen valor: muchas apps gratis se pagan así."
+   },
+   {
+    "p": "Ya diste un permiso y te arrepientes. ¿Qué haces?",
+    "ops": [
+     "Desinstalo el móvil",
+     "Escribo a la tienda de apps",
+     "Lo quito en Ajustes del móvil, en el apartado de la app o de permisos",
+     "Nada: ya no se puede cambiar"
+    ],
+    "ok": 2,
+    "explica": "Los permisos se pueden revocar en cualquier momento desde los Ajustes."
+   }
+  ]
+ }
+};
+if (typeof EXTRA_HOOKS !== "undefined") Object.assign(CFG, EXTRA_HOOKS);
+if (document.readyState !== "loading") Extra.init(CFG); else document.addEventListener("DOMContentLoaded", function () { Extra.init(CFG); });
+</script>
+<script data-goatcounter="https://malonso72.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#5B3D9B">
+<link rel="icon" type="image/svg+xml" href="../../../favicon.svg">
+<title>Misión extra 3 · Romper un código contando letras · Academia Cyber-IES</title>
+<link rel="canonical" href="https://cyr1-ies-jdq.malonso72.workers.dev/trimestres/t3-ciberseguridad/extra/m03.html">
+<meta name="description" content="Misión extra 3 de la Academia Cyber-IES: cifrado de sustitución y análisis de frecuencias para romperlo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@300;400;500;600;700&family=Barlow+Condensed:wght@600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../assets/css/common.css">
+<link rel="stylesheet" href="../assets/css/academia.css">
+<link rel="stylesheet" href="extra.css">
+</head>
+<body>
+<a href="#main-content" class="skip-link">Saltar al contenido principal</a>
+
+<header class="curso-hd">
+  <span class="curso-sb">Academia Cyber-IES · Misión extra 3</span>
+</header>
+
+<nav class="curso-navcross" role="navigation">
+  <a href="../../../index.html"><span>🏠</span><span class="nc-lbl">Índice</span></a>
+  <span class="nc-sep">·</span>
+  <a href="../index.html#extra"><span>🎓</span><span class="nc-lbl">Academia</span></a>
+  <span class="nc-sep">·</span>
+  <span class="nc-current"><span>📊</span><span class="nc-lbl">Extra 3 · Contar letras</span></span>
+</nav>
+
+<main id="main-content">
+<section class="acad-hero">
+  <div class="acad-num">⭐ MISIÓN EXTRA 3 DE 8 · VOLUNTARIA · DESPUÉS DE LA S03</div>
+  <h1>Romper un código contando letras</h1>
+  <p class="acad-sub">Este cifrado no se rompe por fuerza bruta: tiene demasiadas claves. Pero tiene un punto débil: las letras no aparecen todas el mismo número de veces.</p>
+</section>
+
+<div class="acad-main">
+
+<div class="ex-nota"><strong>⭐ Misión voluntaria.</strong> Puedes hacerla en clase si terminas antes la sesión, o en casa. Se hace en este orden: lees, pruebas el simulador, resuelves el reto, escribes el informe y descargas tu insignia. La insignia se sube a la tarea «Misiones extra» de Moodle.</div>
+
+<div class="acad-identidad">
+  <div class="pareja">
+    <div><label for="nombre1">Tu nombre</label><input type="text" id="nombre1" data-acad="nombre1" placeholder="Nombre y apellido"></div>
+    <div><label for="nombre2">Compañero/a (si la hacéis en pareja)</label><input type="text" id="nombre2" data-acad="nombre2" placeholder="Opcional"></div>
+  </div>
+</div>
+
+<section class="ex-bloque" aria-labelledby="h-saber">
+  <h2 id="h-saber"><span class="n">1</span>Lo que necesitas saber</h2>
+  <div class="ex-def"><b>Cifrado de sustitución.</b> Cifrado que cambia cada letra del alfabeto por otra, siempre la misma, pero sin un orden fijo como en el César. La clave es la tabla completa de cambios.</div>
+  <div class="ex-def"><b>Número de claves.</b> Hay tantas claves como formas de ordenar las 26 letras: 26 × 25 × 24 × … × 1, más de 400 cuatrillones. Ningún ordenador puede probarlas todas.</div>
+  <div class="ex-def"><b>Frecuencia de una letra.</b> Número de veces que aparece una letra en un texto, comparado con el total de letras. En español las más frecuentes son la E (casi un 14 %) y la A (más de un 12 %), seguidas de la O, la S, la R y la N.</div>
+  <div class="ex-def"><b>Análisis de frecuencias.</b> Técnica para romper un cifrado de sustitución: se cuenta cuántas veces aparece cada letra cifrada y se compara con las frecuencias del idioma. Las letras cifradas que más se repiten esconden, casi seguro, a la E y a la A. La describió el sabio árabe Al-Kindi en el siglo IX.</div>
+  <div class="ex-def"><b>Punto débil.</b> El cifrado de sustitución cambia las letras, pero conserva cuántas veces aparece cada una. Por eso cuenta más la longitud del mensaje: cuanto más largo, mejor funciona el análisis.</div>
+</section>
+
+<section class="ex-bloque" aria-labelledby="h-sim">
+  <h2 id="h-sim"><span class="n">2</span>La mesa de descifrado</h2>
+  <p>Este es el mensaje que ha interceptado la Academia. Cuenta las letras con el gráfico, prueba sustituciones y ve descifrándolo. Empieza por las dos más frecuentes y sigue por palabras cortas: una palabra de una letra suele ser la Y o la A.</p>
+  <div class="ex-sim" id="sim">
+    <h3>📊 Mesa de descifrado</h3>
+    <p><b>Mensaje interceptado:</b></p>
+    <div class="ex-res ex-mono" id="fr-cif"></div>
+    <p style="margin-top:12px"><b>Frecuencia de cada letra cifrada</b> (de más a menos):</p>
+    <div id="fr-graf" class="ex-res"></div>
+    <p style="margin-top:12px"><b>Tus sustituciones.</b> Elige qué letra real crees que hay detrás de cada letra cifrada. El mensaje de abajo se va descifrando solo.</p>
+    <div id="fr-tabla" style="display:flex;flex-wrap:wrap;gap:6px"></div>
+    <p style="margin-top:12px"><b>Lo que llevas descifrado</b> (las rayas son letras que aún no has puesto):</p>
+    <div class="ex-res ex-mono" id="fr-claro"></div>
+    <p style="margin-top:12px"><button type="button" class="btn-acad" id="fr-comprobar">✔ Comprobar mi descifrado (una sola vez)</button></p>
+    <div class="feedback" id="fb-fr"></div>
+  </div>
+</section>
+
+<section class="ex-bloque" aria-labelledby="h-reto">
+  <h2 id="h-reto"><span class="n">3</span>El reto</h2>
+  <p>Primero descifra el mensaje en la mesa y comprueba tu descifrado: vale hasta 3 puntos. Después contesta las preguntas. Cada pregunta se contesta una sola vez.</p>
+  <div data-grupo="preg"></div>
+  <div class="ex-marcador">Puntos del reto: <b id="ex-puntos">0</b></div>
+</section>
+
+<section class="ex-bloque" aria-labelledby="h-informe">
+  <h2 id="h-informe"><span class="n">4</span>Tu informe</h2>
+  <p class="intro-informe">Mínimo 12 palabras por respuesta. Se guarda en este navegador.</p>
+  <div class="informe-pregunta"><label for="inf-q1">1. Explica paso a paso cómo has descifrado el mensaje.</label><p class="ayuda">Por qué letras empezaste y qué pistas usaste después.</p><textarea id="inf-q1" data-q="q1" placeholder="Escribe tu respuesta..."></textarea><div class="contador-palabras" id="cnt-q1">0 palabras</div></div>
+  <div class="informe-pregunta"><label for="inf-q2">2. ¿Por qué contar letras funciona con este cifrado y no hacía falta con el César?</label><p class="ayuda">Piensa en cuántas claves tiene cada uno.</p><textarea id="inf-q2" data-q="q2" placeholder="Escribe tu respuesta..."></textarea><div class="contador-palabras" id="cnt-q2">0 palabras</div></div>
+  <div class="feedback" id="fb-informe"></div>
+  <div class="barra-acciones"><span></span><button type="button" class="btn-acad verde" onclick="Extra.terminar()">Recoger insignia ▸</button></div>
+</section>
+
+<section class="ex-bloque ex-insignia-zona" id="ex-insignia" hidden aria-labelledby="h-insignia">
+  <h2 id="h-insignia"><span class="n">5</span>Tu insignia</h2>
+  <div class="diploma-preview">
+    <div class="titulo-dp">Academia Cyber-IES</div>
+    <div class="sub-dp">Misión extra 3 · Romper un código contando letras</div>
+    <div class="icono-dp">📊</div>
+    <p class="body-dp" style="font-style:italic">Se acredita a</p>
+    <div class="nombres-dp"><span data-acad="nombre1">Agente</span> <span data-acad="nombre2"></span></div>
+    <div class="insignia">Descifrador de Al-Kindi</div>
+    <div class="resumen-dp"><div><span>Puntos del reto:</span> <span id="res-puntos">—</span></div></div>
+    <div class="codigo-final" id="cod-final">CÓDIGO: ————</div>
+  </div>
+  <div class="barra-acciones centro">
+    <button type="button" class="btn-acad oro" onclick="Extra.descargar()">📥 Descargar insignia (PNG)</button>
+    <a class="btn-acad secundario" href="../index.html#extra">⭐ Volver a las misiones extra</a>
+  </div>
+</section>
+
+</div>
+</main>
+
+<footer style="text-align:center;padding:30px 14px 50px;color:var(--t2);font-size:.85rem">
+  IES Jiménez de Quesada · Santa Fe (Granada)<br>
+  Academia Cyber-IES · Misiones extra · Curso 2026-27 · Manuel Alonso Herrera
+</footer>
+<script src="../../../assets/js/common.js"></script>
+<script src="../assets/js/academia.js"></script>
+<script src="extra.js"></script>
+<script>
+const CIF3 = "HQTALJFCHQJ JOHQRH TJD LARA CQ WZYLJIA IH DCDRZRCWZAQ WAQRJQIA XHRLJD WAPA TJWZJ HX DJFZA JLJFH JX NZQIZ TJWH PJD IH PZX JQAD XJ WXJBH HLJ VCH XJ H E XJ J DAQ XJD XHRLJD VCH PJD DH LHGZRHQ HQ QCHDRLA ZIZAPJ";
+const SOL3 = {"J": "A", "F": "B", "W": "C", "I": "D", "H": "E", "Y": "F", "O": "G", "T": "H", "Z": "I", "S": "J", "N": "K", "X": "L", "P": "M", "Q": "N", "A": "O", "G": "P", "V": "Q", "L": "R", "D": "S", "R": "T", "C": "U", "B": "V", "U": "W", "M": "X", "E": "Y", "K": "Z"};
+let fr3 = { hecho: false, puntos: 0 };
+const EXTRA_HOOKS = {
+  extraTotal: 3,
+  extraPuntos: function () { return fr3.puntos; },
+  extraHecho: function () { return fr3.hecho; }
+};
+(function () {
+  var A = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', mapa = {};
+  document.getElementById('fr-cif').textContent = CIF3;
+  var cuenta = {}; CIF3.replace(/[A-Z]/g, function (c) { cuenta[c] = (cuenta[c] || 0) + 1; });
+  var orden = Object.keys(cuenta).sort(function (a, b) { return cuenta[b] - cuenta[a]; });
+  var max = cuenta[orden[0]];
+  document.getElementById('fr-graf').innerHTML = orden.map(function (c) {
+    return '<div style="display:flex;align-items:center;gap:8px;font-family:var(--mono)"><b style="width:1.2em">' + c + '</b>' +
+      '<span style="display:inline-block;height:12px;background:var(--acad-violeta);border-radius:3px;width:' + Math.round(cuenta[c] / max * 260) + 'px"></span>' + cuenta[c] + '</div>';
+  }).join('');
+  document.getElementById('fr-tabla').innerHTML = orden.map(function (c) {
+    return '<label style="display:inline-flex;align-items:center;gap:4px;border:1px solid var(--bd);border-radius:6px;padding:4px 6px;background:#fff">' +
+      '<b class="ex-mono">' + c + '</b>→<select data-c="' + c + '" aria-label="Letra real para la ' + c + ' cifrada"><option value="">?</option>' +
+      A.split('').map(function (x) { return '<option>' + x + '</option>'; }).join('') + '</select></label>';
+  }).join('');
+  function pinta() {
+    document.getElementById('fr-claro').textContent = CIF3.split('').map(function (c) { return c === ' ' ? ' ' : (mapa[c] || '_'); }).join('');
+  }
+  document.querySelectorAll('#fr-tabla select').forEach(function (s) {
+    s.addEventListener('change', function () { if (s.value) mapa[s.dataset.c] = s.value; else delete mapa[s.dataset.c]; pinta(); });
+  });
+  document.getElementById('fr-comprobar').addEventListener('click', function () {
+    if (fr3.hecho) return;
+    var letras = Object.keys(cuenta), bien = letras.filter(function (c) { return mapa[c] === SOL3[c]; }).length;
+    var pct = bien / letras.length;
+    fr3.puntos = pct === 1 ? 3 : pct >= 0.8 ? 2 : pct >= 0.5 ? 1 : 0;
+    fr3.hecho = true;
+    this.disabled = true;
+    document.querySelectorAll('#fr-tabla select').forEach(function (s) { s.disabled = true; });
+    Academia.mostrarFeedback(document.getElementById('fb-fr'), fr3.puntos === 3 ? 'bien' : 'mal',
+      '<span class="et">' + bien + ' de ' + letras.length + ' letras bien · ' + fr3.puntos + ' / 3 puntos</span>El mensaje era: ' + "ENHORABUENA AGENTE HAS ROTO UN CIFRADO DE SUSTITUCION CONTANDO LETRAS COMO HACIA EL SABIO ARABE AL KINDI HACE MAS DE MIL A\u00d1OS LA CLAVE ERA QUE LA E Y LA A SON LAS LETRAS QUE MAS SE REPITEN EN NUESTRO IDIOMA");
+    Extra.actualizar();
+  });
+  pinta();
+})();
+
+const CFG = {
+ "id": "m03",
+ "num": 3,
+ "titulo": "Romper un código contando letras",
+ "archivo": "frecuencias",
+ "icono": "📊",
+ "insignia": "Descifrador de Al-Kindi",
+ "frase": "Las letras se esconden, pero no dejan de contar",
+ "grupos": {
+  "preg": [
+   {
+    "p": "Mira el gráfico de frecuencias. ¿Qué letra cifrada aparece más veces?",
+    "ops": [
+     "Q",
+     "J",
+     "A",
+     "D"
+    ],
+    "ok": 1,
+    "explica": "Es la J, con 26 apariciones."
+   },
+   {
+    "p": "Las dos letras cifradas que más se repiten son la J y la H. ¿Qué letras del español son las mejores candidatas?",
+    "ops": [
+     "La K y la W",
+     "La B y la C",
+     "La Z y la X",
+     "La E y la A"
+    ],
+    "ok": 3,
+    "explica": "En español las letras más frecuentes son la E y la A. En un texto corto el orden entre ellas puede cambiar."
+   },
+   {
+    "p": "Una vez descifrado, ¿qué dice el mensaje?",
+    "ops": [
+     "Felicita al agente por romper el cifrado contando letras",
+     "Avisa de que mañana hay examen",
+     "Pide la contraseña del correo",
+     "Explica cómo funciona el cifrado César"
+    ],
+    "ok": 0,
+    "explica": "Dice: ENHORABUENA AGENTE HAS ROTO UN CIFRADO DE SUSTITUCION CONTANDO LETRAS COMO HACIA EL SABIO ARABE AL KINDI HACE MAS DE MIL AÑOS LA CLAVE ERA QUE LA E Y LA A SON LAS LETRAS QUE MAS SE REPITEN EN NUESTRO IDIOMA."
+   },
+   {
+    "p": "¿Por qué este cifrado no se puede romper probando todas las claves, como el César?",
+    "ops": [
+     "Porque las letras no se repiten",
+     "Porque está prohibido",
+     "Porque las claves posibles son más de 400 cuatrillones: ni un ordenador las prueba todas",
+     "Porque no tiene clave"
+    ],
+    "ok": 2,
+    "explica": "Cada orden posible del alfabeto es una clave: 26 × 25 × 24 × … × 1, más de 400 cuatrillones."
+   },
+   {
+    "p": "El análisis de frecuencias funciona mejor con…",
+    "ops": [
+     "Mensajes largos",
+     "Mensajes sin vocales",
+     "Mensajes muy cortos",
+     "Mensajes en números"
+    ],
+    "ok": 0,
+    "explica": "Cuanto más largo es el mensaje, más se parecen sus frecuencias a las del idioma."
+   }
+  ]
+ }
+};
+if (typeof EXTRA_HOOKS !== "undefined") Object.assign(CFG, EXTRA_HOOKS);
+if (document.readyState !== "loading") Extra.init(CFG); else document.addEventListener("DOMContentLoaded", function () { Extra.init(CFG); });
+</script>
+<script data-goatcounter="https://malonso72.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

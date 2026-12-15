@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#5B3D9B">
+<link rel="icon" type="image/svg+xml" href="../../../favicon.svg">
+<title>Misión extra 6 · Me han robado la cuenta · Academia Cyber-IES</title>
+<link rel="canonical" href="https://cyr1-ies-jdq.malonso72.workers.dev/trimestres/t3-ciberseguridad/extra/m06.html">
+<meta name="description" content="Misión extra 6 de la Academia Cyber-IES: cómo recuperar y proteger una cuenta que ha sido robada.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@300;400;500;600;700&family=Barlow+Condensed:wght@600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../assets/css/common.css">
+<link rel="stylesheet" href="../assets/css/academia.css">
+<link rel="stylesheet" href="extra.css">
+</head>
+<body>
+<a href="#main-content" class="skip-link">Saltar al contenido principal</a>
+
+<header class="curso-hd">
+  <span class="curso-sb">Academia Cyber-IES · Misión extra 6</span>
+</header>
+
+<nav class="curso-navcross" role="navigation">
+  <a href="../../../index.html"><span>🏠</span><span class="nc-lbl">Índice</span></a>
+  <span class="nc-sep">·</span>
+  <a href="../index.html#extra"><span>🎓</span><span class="nc-lbl">Academia</span></a>
+  <span class="nc-sep">·</span>
+  <span class="nc-current"><span>🚑</span><span class="nc-lbl">Extra 6 · Cuenta robada</span></span>
+</nav>
+
+<main id="main-content">
+<section class="acad-hero">
+  <div class="acad-num">⭐ MISIÓN EXTRA 6 DE 8 · VOLUNTARIA · DESPUÉS DE LA S10</div>
+  <h1>Me han robado la cuenta</h1>
+  <p class="acad-sub">Las sesiones de clase te enseñan a evitar los ataques. Esta te enseña qué hacer cuando ya ha pasado: el plan de rescate de una cuenta robada, paso a paso.</p>
+</section>
+
+<div class="acad-main">
+
+<div class="ex-nota"><strong>⭐ Misión voluntaria.</strong> Puedes hacerla en clase si terminas antes la sesión, o en casa. Se hace en este orden: lees, pruebas el simulador, resuelves el reto, escribes el informe y descargas tu insignia. La insignia se sube a la tarea «Misiones extra» de Moodle.</div>
+
+<div class="acad-identidad">
+  <div class="pareja">
+    <div><label for="nombre1">Tu nombre</label><input type="text" id="nombre1" data-acad="nombre1" placeholder="Nombre y apellido"></div>
+    <div><label for="nombre2">Compañero/a (si la hacéis en pareja)</label><input type="text" id="nombre2" data-acad="nombre2" placeholder="Opcional"></div>
+  </div>
+</div>
+
+<section class="ex-bloque" aria-labelledby="h-saber">
+  <h2 id="h-saber"><span class="n">1</span>Lo que necesitas saber</h2>
+  <div class="ex-def"><b>Cuenta comprometida.</b> Cuenta en la que ha entrado otra persona sin permiso, normalmente porque ha conseguido la contraseña.</div>
+  <div class="ex-def"><b>Recuperación de cuenta.</b> Proceso que ofrece el propio servicio para demostrar que la cuenta es tuya, mediante tu correo o tu teléfono de recuperación, a los que envía un código.</div>
+  <div class="ex-def"><b>Correo y teléfono de recuperación.</b> Datos de contacto que la cuenta usa para devolverte el acceso. Si el intruso los cambia por los suyos, puede volver a quitarte la cuenta.</div>
+  <div class="ex-def"><b>Sesión abierta.</b> Dispositivo desde el que alguien ha entrado en la cuenta y sigue conectado. Cerrar la sesión en todos los dispositivos expulsa a cualquiera que esté dentro.</div>
+  <div class="ex-def"><b>Verificación en dos pasos.</b> Sistema que, además de la contraseña, pide un código que llega a tu móvil. Con la contraseña sola ya no se puede entrar.</div>
+  <div class="ex-def"><b>Plan de rescate.</b> Orden de actuación ante una cuenta robada: recuperar el acceso por la vía oficial, cambiar la contraseña, cerrar todas las sesiones, revisar los datos de recuperación, activar la verificación en dos pasos, cambiar la contraseña donde se repetía y avisar a contactos y familia.</div>
+</section>
+
+<section class="ex-bloque" aria-labelledby="h-sim">
+  <h2 id="h-sim"><span class="n">2</span>Los ajustes de la cuenta</h2>
+  <div class="ex-sim" id="sim">
+    <h3>⚙️ Ajustes de seguridad de la cuenta de Lucas</h3>
+    <p>Lucas acaba de recuperar su cuenta. Haz tú los tres arreglos que faltan y pulsa «Guardar cambios».</p>
+    <p><b>Sesiones abiertas</b> (marca las que hay que cerrar):</p>
+    <label style="display:block"><input type="checkbox" data-ses="0"> 📱 Móvil de Lucas · Granada · ahora mismo</label>
+    <label style="display:block"><input type="checkbox" data-ses="1"> 💻 Windows · Moscú · hace 2 horas</label>
+    <label style="display:block"><input type="checkbox" data-ses="1"> 📱 Android · Lagos · ayer</label>
+    <p style="margin-top:10px"><label for="rec"><b>Correo de recuperación:</b></label>
+      <select id="rec"><option value="1">sop0rte.cuentas@mail-rapido.ru (puesto por el intruso)</option><option value="0">El correo de Lucas de siempre</option></select></p>
+    <p><label><input type="checkbox" id="dosp"> <b>Verificación en dos pasos</b> (pedir un código al móvil de Lucas al entrar desde un dispositivo nuevo)</label></p>
+    <p><button type="button" class="btn-acad" id="guardar">💾 Guardar cambios (una sola vez)</button></p>
+    <div class="feedback" id="fb-ajustes"></div>
+  </div>
+</section>
+
+<section class="ex-bloque" aria-labelledby="h-reto">
+  <h2 id="h-reto"><span class="n">3</span>El reto</h2>
+  <p>Primero arregla los ajustes de la cuenta de Lucas y guarda los cambios: valen hasta 3 puntos. Después acompáñale en los 7 momentos de su historia. Cada pregunta se contesta una sola vez.</p>
+  <div data-grupo="hist"></div>
+  <div class="ex-marcador">Puntos del reto: <b id="ex-puntos">0</b></div>
+</section>
+
+<section class="ex-bloque" aria-labelledby="h-informe">
+  <h2 id="h-informe"><span class="n">4</span>Tu informe</h2>
+  <p class="intro-informe">Mínimo 12 palabras por respuesta. Se guarda en este navegador.</p>
+  <div class="informe-pregunta"><label for="inf-q1">1. Escribe tu plan de rescate: qué harías, en orden, si te robaran una cuenta.</label><p class="ayuda">Al menos cinco pasos.</p><textarea id="inf-q1" data-q="q1" placeholder="Escribe tu respuesta..."></textarea><div class="contador-palabras" id="cnt-q1">0 palabras</div></div>
+  <div class="informe-pregunta"><label for="inf-q2">2. ¿Por qué no basta con cambiar la contraseña después de recuperar la cuenta?</label><p class="ayuda">Piensa en las sesiones y en el correo de recuperación.</p><textarea id="inf-q2" data-q="q2" placeholder="Escribe tu respuesta..."></textarea><div class="contador-palabras" id="cnt-q2">0 palabras</div></div>
+  <div class="feedback" id="fb-informe"></div>
+  <div class="barra-acciones"><span></span><button type="button" class="btn-acad verde" onclick="Extra.terminar()">Recoger insignia ▸</button></div>
+</section>
+
+<section class="ex-bloque ex-insignia-zona" id="ex-insignia" hidden aria-labelledby="h-insignia">
+  <h2 id="h-insignia"><span class="n">5</span>Tu insignia</h2>
+  <div class="diploma-preview">
+    <div class="titulo-dp">Academia Cyber-IES</div>
+    <div class="sub-dp">Misión extra 6 · Me han robado la cuenta</div>
+    <div class="icono-dp">🚑</div>
+    <p class="body-dp" style="font-style:italic">Se acredita a</p>
+    <div class="nombres-dp"><span data-acad="nombre1">Agente</span> <span data-acad="nombre2"></span></div>
+    <div class="insignia">Rescatador de Cuentas</div>
+    <div class="resumen-dp"><div><span>Puntos del reto:</span> <span id="res-puntos">—</span></div></div>
+    <div class="codigo-final" id="cod-final">CÓDIGO: ————</div>
+  </div>
+  <div class="barra-acciones centro">
+    <button type="button" class="btn-acad oro" onclick="Extra.descargar()">📥 Descargar insignia (PNG)</button>
+    <a class="btn-acad secundario" href="../index.html#extra">⭐ Volver a las misiones extra</a>
+  </div>
+</section>
+
+</div>
+</main>
+
+<footer style="text-align:center;padding:30px 14px 50px;color:var(--t2);font-size:.85rem">
+  IES Jiménez de Quesada · Santa Fe (Granada)<br>
+  Academia Cyber-IES · Misiones extra · Curso 2026-27 · Manuel Alonso Herrera
+</footer>
+<script src="../../../assets/js/common.js"></script>
+<script src="../assets/js/academia.js"></script>
+<script src="extra.js"></script>
+<script>
+let aj6 = { hecho: false, puntos: 0 };
+const EXTRA_HOOKS = {
+  extraTotal: 3,
+  extraPuntos: function () { return aj6.puntos; },
+  extraHecho: function () { return aj6.hecho; }
+};
+document.getElementById('guardar').addEventListener('click', function () {
+  if (aj6.hecho) return;
+  var ses = Array.from(document.querySelectorAll('[data-ses]'));
+  var p1 = ses.every(function (c) { return c.checked === (c.dataset.ses === '1'); });
+  var p2 = document.getElementById('rec').value === '0';
+  var p3 = document.getElementById('dosp').checked;
+  aj6.puntos = [p1, p2, p3].filter(Boolean).length; aj6.hecho = true; this.disabled = true;
+  document.querySelectorAll('#sim input, #sim select').forEach(function (e) { e.disabled = true; });
+  Academia.mostrarFeedback(document.getElementById('fb-ajustes'), aj6.puntos === 3 ? 'bien' : 'mal',
+    '<span class="et">' + aj6.puntos + ' / 3 puntos</span>' +
+    (p1 ? '✅' : '❌') + ' Sesiones: se cierran las dos desconocidas y se deja la de su móvil.<br>' +
+    (p2 ? '✅' : '❌') + ' Correo de recuperación: el suyo de siempre, nunca el del intruso.<br>' +
+    (p3 ? '✅' : '❌') + ' Verificación en dos pasos: activada, para que la contraseña sola no baste.');
+  Extra.actualizar();
+});
+
+const CFG = {
+ "id": "m06",
+ "num": 6,
+ "titulo": "Me han robado la cuenta",
+ "archivo": "cuenta-robada",
+ "icono": "🚑",
+ "insignia": "Rescatador de Cuentas",
+ "frase": "Recuperar, cerrar, proteger y avisar",
+ "grupos": {
+  "hist": [
+   {
+    "p": "Lucas intenta entrar en su red social y le dice «contraseña incorrecta». No la ha cambiado él. ¿Qué hace primero?",
+    "ops": [
+     "Se crea una cuenta nueva y se olvida",
+     "Usa la opción de recuperar la cuenta de la propia red social",
+     "Busca a alguien en internet que «recupera cuentas» y le paga"
+    ],
+    "ok": 1,
+    "explica": "El único camino seguro es el del propio servicio. Los que «recuperan cuentas» suelen ser estafadores.",
+    "n": "Momento 1."
+   },
+   {
+    "p": "Le llega un correo: «Recupera tu cuenta aquí» con un enlace raro. ¿Qué hace?",
+    "ops": [
+     "Entra solo desde la app o escribiendo él mismo la dirección oficial",
+     "Pulsa el enlace para ir más rápido",
+     "Responde al correo con su contraseña antigua"
+    ],
+    "ok": 0,
+    "explica": "Tras un robo llegan muchos correos falsos de «ayuda». Se entra siempre por el camino oficial.",
+    "n": "Momento 2."
+   },
+   {
+    "p": "Recupera el acceso y tiene que poner una contraseña nueva. ¿Cuál?",
+    "ops": [
+     "Una frase larga nueva que no use en ninguna otra cuenta",
+     "Su fecha de nacimiento",
+     "La de antes con un 1 al final"
+    ],
+    "ok": 0,
+    "explica": "El intruso conoce la anterior: la nueva tiene que ser distinta y larga.",
+    "n": "Momento 3."
+   },
+   {
+    "p": "En los ajustes ve tres dispositivos conectados que no conoce. ¿Qué hace?",
+    "ops": [
+     "Cierra solo uno",
+     "Cierra la sesión en todos los dispositivos",
+     "Los deja: no molestan"
+    ],
+    "ok": 1,
+    "explica": "Si no cierra esas sesiones, el intruso sigue dentro aunque haya cambiado la contraseña.",
+    "n": "Momento 4."
+   },
+   {
+    "p": "El intruso había cambiado el correo de recuperación por el suyo. ¿Qué hace Lucas?",
+    "ops": [
+     "Borra su correo",
+     "Pone otra vez su correo y su teléfono, y activa la verificación en dos pasos",
+     "Nada, ya ha recuperado la cuenta"
+    ],
+    "ok": 1,
+    "explica": "Con el correo del intruso, este podría volver a quitarle la cuenta cuando quisiera.",
+    "n": "Momento 5."
+   },
+   {
+    "p": "Usaba la misma contraseña en el correo y en un juego. ¿Qué hace?",
+    "ops": [
+     "La cambia también en esas cuentas",
+     "Nada: solo le han robado la red social",
+     "Borra el juego"
+    ],
+    "ok": 0,
+    "explica": "El intruso probará esa contraseña en todas partes. Hay que cambiarla allí donde se repetía.",
+    "n": "Momento 6."
+   },
+   {
+    "p": "El intruso escribió a sus amigos pidiendo dinero. ¿Qué hace Lucas?",
+    "ops": [
+     "No dice nada por vergüenza",
+     "Contesta al intruso para que pare",
+     "Avisa a sus contactos de que no hagan caso y se lo cuenta a su familia"
+    ],
+    "ok": 2,
+    "explica": "Avisar evita que otros caigan. Que te roben una cuenta no es culpa tuya, y pedir ayuda es lo correcto.",
+    "n": "Momento 7."
+   }
+  ]
+ }
+};
+if (typeof EXTRA_HOOKS !== "undefined") Object.assign(CFG, EXTRA_HOOKS);
+if (document.readyState !== "loading") Extra.init(CFG); else document.addEventListener("DOMContentLoaded", function () { Extra.init(CFG); });
+</script>
+<script data-goatcounter="https://malonso72.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

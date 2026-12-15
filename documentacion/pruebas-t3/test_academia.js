@@ -258,6 +258,54 @@ async function revisarReto(fichero) {
   console.log('  ' + fichero.replace('.html', '') + ' revisado');
 }
 
+// ── las Misiones extra (voluntarias) ─────────────────────────────────────────
+// Se contestan bien todas las preguntas, se completan las partes propias de cada
+// misión (mesa de descifrado, ajustes, taller) y el informe: tiene que dar la insignia
+// con la puntuación máxima. Con el informe vacío, no.
+async function revisarExtra(fichero) {
+  const rel = T3 + '/extra/' + fichero;
+  const P = 'extra/' + fichero.replace('.html', '') + ': ';
+  const ex = w => w.eval('typeof Extra !== "undefined" && Extra.cfg ? Extra : null');
+  const pg = await abrir(rel, { espera: w => motor(w) && ex(w) });
+  comunes(P, pg);
+  const { w, d } = pg;
+  const E = ex(w), A = motor(w);
+  ok(!!E, P + 'no se ha iniciado el motor de las misiones extra');
+  if (!E) { pg.dom.window.close(); return; }
+  ok(!!d.querySelector('input[data-acad="nombre1"]'), P + 'falta el campo del nombre');
+  const n1 = d.getElementById('nombre1'); n1.value = 'Ana Prueba'; A.setNombres('Ana Prueba', null);
+  E.terminar();
+  ok(!A.getCompletadas()[E.cfg.id], P + 'da la insignia sin hacer nada');
+  const fire = (el, t) => el.dispatchEvent(new w.Event(t));
+  if (d.getElementById('fr-comprobar')) {
+    const sol = w.eval('SOL3');
+    d.querySelectorAll('#fr-tabla select').forEach(s => { s.value = sol[s.dataset.c]; fire(s, 'change'); });
+    d.getElementById('fr-comprobar').click();
+  }
+  if (d.getElementById('guardar')) {
+    d.querySelectorAll('[data-ses]').forEach(c => { c.checked = c.dataset.ses === '1'; });
+    d.getElementById('rec').value = '0'; d.getElementById('dosp').checked = true;
+    d.getElementById('guardar').click();
+  }
+  if (d.getElementById('d-comp')) {
+    ['d-tit', 'd-sit', 'd-msg', 'd-sol'].forEach(i => { const e = d.getElementById(i); e.value = i === 'd-tit' ? 'Un caso inventado' : BUENA; fire(e, 'input'); });
+    const pis = d.getElementById('d-pis'); pis.value = 'Mete mucha prisa\nPide dinero por adelantado\nEl remitente es desconocido'; fire(pis, 'input');
+    d.getElementById('d-comp').click();
+  }
+  Object.keys(E.cfg.grupos).forEach(g => E.cfg.grupos[g].forEach((it, i) => E.responder(g, i, it.ok)));
+  d.querySelectorAll('.informe-pregunta textarea').forEach(t => { t.value = BUENA; fire(t, 'input'); });
+  E.terminar();
+  const hecha = A.getCompletadas()[E.cfg.id];
+  ok(!!hecha, P + 'no se completa con todo bien hecho');
+  ok(hecha && hecha.score === hecha.total, P + 'con todo bien no da la puntuación máxima: ' + (hecha && hecha.score + '/' + hecha.total));
+  ok(!d.getElementById('ex-insignia').hidden, P + 'no se muestra la insignia al terminar');
+  ok(/^[BCDFGHJKLMNPQRSTVWXYZ]{4}-\d{4}$/.test(A.getSesion(E.cfg.id).codigo || ''), P + 'falta el código de finalización');
+  const hub = fs.readFileSync(path.join(REPO, T3, 'index.html'), 'utf8');
+  ok(hub.includes('extra/' + fichero), P + 'no está enlazada desde el índice de la Academia');
+  pg.dom.window.close();
+  console.log('  extra/' + fichero.replace('.html', '') + ' revisada');
+}
+
 // ── el motor: funciones puras y el archivo de parejas ────────────────────────
 async function revisarMotor() {
   const P = 'academia.js: ';
@@ -341,6 +389,9 @@ async function revisarMotor() {
 
   for (const s of filtra(sesiones, x => x)) await revisarSesion(s);
   for (const r of filtra(retos, x => x)) await revisarReto(r);
+  const dirExtra = path.join(REPO, T3, 'extra');
+  const extras = fs.existsSync(dirExtra) ? fs.readdirSync(dirExtra).filter(f => /^m\d+\.html$/.test(f)).sort() : [];
+  for (const e of filtra(extras, x => x)) await revisarExtra(e);
   // ningún reto huérfano: cada uno se abre desde alguna sesión
   if (!pedidas.length) {
     const html = fs.readdirSync(path.join(REPO, T3, 'sesiones'))

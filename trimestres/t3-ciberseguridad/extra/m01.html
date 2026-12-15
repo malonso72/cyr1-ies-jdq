@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#5B3D9B">
+<link rel="icon" type="image/svg+xml" href="../../../favicon.svg">
+<title>Misión extra 1 · ¿Cuánto se tarda en romper una contraseña? · Academia Cyber-IES</title>
+<link rel="canonical" href="https://cyr1-ies-jdq.malonso72.workers.dev/trimestres/t3-ciberseguridad/extra/m01.html">
+<meta name="description" content="Misión extra 1 de la Academia Cyber-IES: combinaciones, fuerza bruta y ataque de diccionario con un simulador de contraseñas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@300;400;500;600;700&family=Barlow+Condensed:wght@600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../assets/css/common.css">
+<link rel="stylesheet" href="../assets/css/academia.css">
+<link rel="stylesheet" href="extra.css">
+</head>
+<body>
+<a href="#main-content" class="skip-link">Saltar al contenido principal</a>
+
+<header class="curso-hd">
+  <span class="curso-sb">Academia Cyber-IES · Misión extra 1</span>
+</header>
+
+<nav class="curso-navcross" role="navigation">
+  <a href="../../../index.html"><span>🏠</span><span class="nc-lbl">Índice</span></a>
+  <span class="nc-sep">·</span>
+  <a href="../index.html#extra"><span>🎓</span><span class="nc-lbl">Academia</span></a>
+  <span class="nc-sep">·</span>
+  <span class="nc-current"><span>🔢</span><span class="nc-lbl">Extra 1 · Contraseñas</span></span>
+</nav>
+
+<main id="main-content">
+<section class="acad-hero">
+  <div class="acad-num">⭐ MISIÓN EXTRA 1 DE 8 · VOLUNTARIA · DESPUÉS DE LA S02</div>
+  <h1>¿Cuánto se tarda en romper una contraseña?</h1>
+  <p class="acad-sub">En la S02 viste que la longitud manda. Aquí lo compruebas con números: cuántas combinaciones tiene una contraseña y cuánto tardaría un ordenador en probarlas todas.</p>
+</section>
+
+<div class="acad-main">
+
+<div class="ex-nota"><strong>⭐ Misión voluntaria.</strong> Puedes hacerla en clase si terminas antes la sesión, o en casa. Se hace en este orden: lees, pruebas el simulador, resuelves el reto, escribes el informe y descargas tu insignia. La insignia se sube a la tarea «Misiones extra» de Moodle.</div>
+
+<div class="acad-identidad">
+  <div class="pareja">
+    <div><label for="nombre1">Tu nombre</label><input type="text" id="nombre1" data-acad="nombre1" placeholder="Nombre y apellido"></div>
+    <div><label for="nombre2">Compañero/a (si la hacéis en pareja)</label><input type="text" id="nombre2" data-acad="nombre2" placeholder="Opcional"></div>
+  </div>
+</div>
+
+<section class="ex-bloque" aria-labelledby="h-saber">
+  <h2 id="h-saber"><span class="n">1</span>Lo que necesitas saber</h2>
+  <div class="ex-def"><b>Contraseña.</b> Serie secreta de caracteres que sirve para demostrar que eres tú quien entra en una cuenta.</div>
+  <div class="ex-def"><b>Longitud.</b> Número de caracteres que tiene la contraseña.</div>
+  <div class="ex-def"><b>Tipos de carácter.</b> Familias de símbolos que se pueden usar: minúsculas (26), mayúsculas (26), números (10) y símbolos como ! ? # $ % (unos 32). Cuantos más tipos se admiten, más caracteres hay para elegir en cada posición.</div>
+  <div class="ex-def"><b>Combinaciones.</b> Todas las contraseñas distintas que se pueden formar con unos tipos de carácter y una longitud. Se calculan multiplicando: con 10 opciones en cada posición y 3 posiciones hay 10 × 10 × 10. Cada carácter de más vuelve a multiplicar.</div>
+  <div class="ex-def"><b>Ataque de fuerza bruta.</b> Intento de adivinar una contraseña probando todas las combinaciones, una detrás de otra. Un ordenador muy potente prueba unos diez mil millones por segundo.</div>
+  <div class="ex-def"><b>Ataque de diccionario.</b> Intento de adivinar una contraseña probando primero las que usa mucha gente: palabras, nombres, fechas, 123456… Una contraseña así cae enseguida aunque sea larga.</div>
+</section>
+
+<section class="ex-bloque" aria-labelledby="h-sim">
+  <h2 id="h-sim"><span class="n">2</span>El simulador</h2>
+  <p>Marca los tipos de carácter y mueve la longitud. El simulador calcula las combinaciones y el tiempo que tardaría un ordenador muy potente en probarlas todas.</p>
+  <div class="ex-sim" id="sim">
+    <h3>🔐 Simulador de contraseñas</h3>
+    <p><b>Tipos de carácter:</b><br>
+      <label><input type="checkbox" value="26" checked> Minúsculas (26)</label> &nbsp;
+      <label><input type="checkbox" value="26"> Mayúsculas (26)</label> &nbsp;
+      <label><input type="checkbox" value="10"> Números (10)</label> &nbsp;
+      <label><input type="checkbox" value="32"> Símbolos (32)</label></p>
+    <p><label for="len"><b>Longitud:</b> <span id="lv">8</span> caracteres</label><br>
+      <input type="range" id="len" min="1" max="20" value="8"></p>
+    <div class="ex-res">
+      Caracteres para elegir en cada posición: <b id="alf">26</b><br>
+      Combinaciones: <b id="comb">—</b><br>
+      Tiempo en probarlas todas, a diez mil millones por segundo: <b id="tiempo" class="big">—</b>
+    </div>
+  </div>
+</section>
+
+<section class="ex-bloque" aria-labelledby="h-reto">
+  <h2 id="h-reto"><span class="n">3</span>El reto</h2>
+  <p>Calcula a mano las cuatro primeras y usa el simulador para las demás. Cada pregunta se contesta una sola vez.</p>
+  <div data-grupo="preg"></div>
+  <div class="ex-marcador">Puntos del reto: <b id="ex-puntos">0</b></div>
+</section>
+
+<section class="ex-bloque" aria-labelledby="h-informe">
+  <h2 id="h-informe"><span class="n">4</span>Tu informe</h2>
+  <p class="intro-informe">Mínimo 12 palabras por respuesta. Se guarda en este navegador.</p>
+  <div class="informe-pregunta"><label for="inf-q1">1. Escribe tres normas para crear contraseñas seguras, cada una con su motivo.</label><p class="ayuda">Una de ellas tiene que hablar del ataque de diccionario.</p><textarea id="inf-q1" data-q="q1" placeholder="Escribe tu respuesta..."></textarea><div class="contador-palabras" id="cnt-q1">0 palabras</div></div>
+  <div class="informe-pregunta"><label for="inf-q2">2. ¿Por qué una frase larga de palabras sueltas puede ser más segura que una contraseña corta con símbolos?</label><p class="ayuda">Usa los datos del simulador.</p><textarea id="inf-q2" data-q="q2" placeholder="Escribe tu respuesta..."></textarea><div class="contador-palabras" id="cnt-q2">0 palabras</div></div>
+  <div class="feedback" id="fb-informe"></div>
+  <div class="barra-acciones"><span></span><button type="button" class="btn-acad verde" onclick="Extra.terminar()">Recoger insignia ▸</button></div>
+</section>
+
+<section class="ex-bloque ex-insignia-zona" id="ex-insignia" hidden aria-labelledby="h-insignia">
+  <h2 id="h-insignia"><span class="n">5</span>Tu insignia</h2>
+  <div class="diploma-preview">
+    <div class="titulo-dp">Academia Cyber-IES</div>
+    <div class="sub-dp">Misión extra 1 · ¿Cuánto se tarda en romper una contraseña?</div>
+    <div class="icono-dp">🔢</div>
+    <p class="body-dp" style="font-style:italic">Se acredita a</p>
+    <div class="nombres-dp"><span data-acad="nombre1">Agente</span> <span data-acad="nombre2"></span></div>
+    <div class="insignia">Calculista de Contraseñas</div>
+    <div class="resumen-dp"><div><span>Puntos del reto:</span> <span id="res-puntos">—</span></div></div>
+    <div class="codigo-final" id="cod-final">CÓDIGO: ————</div>
+  </div>
+  <div class="barra-acciones centro">
+    <button type="button" class="btn-acad oro" onclick="Extra.descargar()">📥 Descargar insignia (PNG)</button>
+    <a class="btn-acad secundario" href="../index.html#extra">⭐ Volver a las misiones extra</a>
+  </div>
+</section>
+
+</div>
+</main>
+
+<footer style="text-align:center;padding:30px 14px 50px;color:var(--t2);font-size:.85rem">
+  IES Jiménez de Quesada · Santa Fe (Granada)<br>
+  Academia Cyber-IES · Misiones extra · Curso 2026-27 · Manuel Alonso Herrera
+</footer>
+<script src="../../../assets/js/common.js"></script>
+<script src="../assets/js/academia.js"></script>
+<script src="extra.js"></script>
+<script>
+(function () {
+  var sim = document.getElementById('sim');
+  var cajas = sim.querySelectorAll('input[type=checkbox]');
+  var len = document.getElementById('len');
+  var VEL = 1e10;
+  var ESCALA = [[1e24, 'cuatrillones'], [1e18, 'trillones'], [1e15, 'mil billones'], [1e12, 'billones'], [1e9, 'mil millones'], [1e6, 'millones']];
+  function fmt(v) { return v < 10 ? v.toLocaleString('es-ES', {maximumFractionDigits: 1}) : Math.round(v).toLocaleString('es-ES'); }
+  function enPalabras(n) {
+    if (n < 1e6) return Math.round(n).toLocaleString('es-ES');
+    if (n >= 1e30) return 'más de un millón de cuatrillones';
+    for (var i = 0; i < ESCALA.length; i++) if (n >= ESCALA[i][0]) return fmt(n / ESCALA[i][0]) + ' ' + ESCALA[i][1];
+  }
+  function tiempo(s) {
+    if (s < 1) return 'menos de un segundo';
+    var u = [[31536000, 'años'], [86400, 'días'], [3600, 'horas'], [60, 'minutos'], [1, 'segundos']];
+    for (var i = 0; i < u.length; i++) if (s >= u[i][0]) {
+      var v = s / u[i][0];
+      if (u[i][1] === 'años' && v >= 1e6) return enPalabras(v) + ' de años';
+      return fmt(v) + ' ' + u[i][1];
+    }
+  }
+  function calcular() {
+    var a = 0; cajas.forEach(function (c) { if (c.checked) a += Number(c.value); });
+    var l = Number(len.value);
+    document.getElementById('lv').textContent = l;
+    document.getElementById('alf').textContent = a;
+    if (!a) { document.getElementById('comb').textContent = 'marca al menos un tipo'; document.getElementById('tiempo').textContent = '—'; return; }
+    var n = Math.pow(a, l);
+    document.getElementById('comb').textContent = enPalabras(n);
+    document.getElementById('tiempo').textContent = tiempo(n / VEL);
+  }
+  cajas.forEach(function (c) { c.addEventListener('change', calcular); });
+  len.addEventListener('input', calcular);
+  calcular();
+})();
+
+const CFG = {
+ "id": "m01",
+ "num": 1,
+ "titulo": "¿Cuánto se tarda en romper una contraseña?",
+ "archivo": "contrasenas",
+ "icono": "🔢",
+ "insignia": "Calculista de Contraseñas",
+ "frase": "Cada carácter de más multiplica",
+ "grupos": {
+  "preg": [
+   {
+    "p": "Un PIN de <b>3 cifras</b> (del 000 al 999). ¿Cuántos PIN distintos hay?",
+    "ops": [
+     "999",
+     "1.000",
+     "30",
+     "300"
+    ],
+    "ok": 1,
+    "explica": "En cada posición hay 10 opciones: 10 × 10 × 10 = 1.000 (del 000 al 999)."
+   },
+   {
+    "p": "¿Y de <b>4 cifras</b>?",
+    "ops": [
+     "9.999",
+     "40",
+     "10.000",
+     "4.000"
+    ],
+    "ok": 2,
+    "explica": "10 × 10 × 10 × 10 = 10.000."
+   },
+   {
+    "p": "Cada vez que añades una cifra al PIN, el número de combinaciones…",
+    "ops": [
+     "se suma 10",
+     "se multiplica por 10",
+     "se duplica",
+     "no cambia"
+    ],
+    "ok": 1,
+    "explica": "Cada posición nueva multiplica por las 10 opciones que tiene."
+   },
+   {
+    "p": "¿Cuántas contraseñas distintas de <b>2 letras minúsculas</b> hay? (26 letras, sin la ñ)",
+    "ops": [
+     "26",
+     "650",
+     "52",
+     "676"
+    ],
+    "ok": 3,
+    "explica": "26 × 26 = 676."
+   },
+   {
+    "p": "Con el simulador: 8 caracteres usando <b>los cuatro tipos</b>. ¿Cuánto tarda en probarlas todas?",
+    "ops": [
+     "Menos de un segundo",
+     "Más de mil años",
+     "Unos 7 días",
+     "Unas 2 horas"
+    ],
+    "ok": 2,
+    "explica": "Con 94 caracteres para elegir y 8 posiciones salen unos 6,1 mil billones de combinaciones: unos 7 días."
+   },
+   {
+    "p": "Con el simulador: <b>12 letras minúsculas</b>, sin nada más. ¿Cuánto tarda?",
+    "ops": [
+     "Unos 7 días",
+     "Unas 3 horas",
+     "Unos 110 días",
+     "Un minuto"
+    ],
+    "ok": 2,
+    "explica": "26 elevado a 12 son unos 95 mil billones de combinaciones: unos 110 días. Más que la anterior."
+   },
+   {
+    "p": "Comparando las dos anteriores, ¿qué protege más a una contraseña?",
+    "ops": [
+     "Que sea más larga",
+     "Que lleve símbolos",
+     "Las tres cosas por igual",
+     "Que lleve mayúsculas"
+    ],
+    "ok": 0,
+    "explica": "Cuatro caracteres más pesan más que añadir tipos de carácter. Por eso la longitud manda."
+   },
+   {
+    "p": "<code>Sofia2012!</code> tiene 10 caracteres y los cuatro tipos. ¿Por qué cae enseguida?",
+    "ops": [
+     "Porque no lleva espacios",
+     "Porque lleva una exclamación",
+     "Porque es corta",
+     "Porque nombre y año están en las listas del ataque de diccionario"
+    ],
+    "ok": 3,
+    "explica": "Los atacantes prueban primero nombres, fechas y palabras con números y símbolos al final."
+   }
+  ]
+ }
+};
+if (typeof EXTRA_HOOKS !== "undefined") Object.assign(CFG, EXTRA_HOOKS);
+if (document.readyState !== "loading") Extra.init(CFG); else document.addEventListener("DOMContentLoaded", function () { Extra.init(CFG); });
+</script>
+<script data-goatcounter="https://malonso72.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#5B3D9B">
+<link rel="icon" type="image/svg+xml" href="../../../favicon.svg">
+<title>Misión extra 4 · Leer una URL como un experto · Academia Cyber-IES</title>
+<link rel="canonical" href="https://cyr1-ies-jdq.malonso72.workers.dev/trimestres/t3-ciberseguridad/extra/m04.html">
+<meta name="description" content="Misión extra 4 de la Academia Cyber-IES: partes de una URL, subdominios, acortadores y dominios que imitan a otros.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@300;400;500;600;700&family=Barlow+Condensed:wght@600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../assets/css/common.css">
+<link rel="stylesheet" href="../assets/css/academia.css">
+<link rel="stylesheet" href="extra.css">
+</head>
+<body>
+<a href="#main-content" class="skip-link">Saltar al contenido principal</a>
+
+<header class="curso-hd">
+  <span class="curso-sb">Academia Cyber-IES · Misión extra 4</span>
+</header>
+
+<nav class="curso-navcross" role="navigation">
+  <a href="../../../index.html"><span>🏠</span><span class="nc-lbl">Índice</span></a>
+  <span class="nc-sep">·</span>
+  <a href="../index.html#extra"><span>🎓</span><span class="nc-lbl">Academia</span></a>
+  <span class="nc-sep">·</span>
+  <span class="nc-current"><span>🔬</span><span class="nc-lbl">Extra 4 · Leer URLs</span></span>
+</nav>
+
+<main id="main-content">
+<section class="acad-hero">
+  <div class="acad-num">⭐ MISIÓN EXTRA 4 DE 8 · VOLUNTARIA · DESPUÉS DE LA S03</div>
+  <h1>Leer una URL como un experto</h1>
+  <p class="acad-sub">En la S03 aprendiste a mirar el dominio. Aquí vas más allá: subdominios disfrazados, letras que imitan a otras y enlaces acortados que esconden su destino.</p>
+</section>
+
+<div class="acad-main">
+
+<div class="ex-nota"><strong>⭐ Misión voluntaria.</strong> Puedes hacerla en clase si terminas antes la sesión, o en casa. Se hace en este orden: lees, pruebas el simulador, resuelves el reto, escribes el informe y descargas tu insignia. La insignia se sube a la tarea «Misiones extra» de Moodle.</div>
+
+<div class="acad-identidad">
+  <div class="pareja">
+    <div><label for="nombre1">Tu nombre</label><input type="text" id="nombre1" data-acad="nombre1" placeholder="Nombre y apellido"></div>
+    <div><label for="nombre2">Compañero/a (si la hacéis en pareja)</label><input type="text" id="nombre2" data-acad="nombre2" placeholder="Opcional"></div>
+  </div>
+</div>
+
+<section class="ex-bloque" aria-labelledby="h-saber">
+  <h2 id="h-saber"><span class="n">1</span>Lo que necesitas saber</h2>
+  <div class="ex-def"><b>URL.</b> Dirección completa de una página web, por ejemplo <code>https://www.roblox.com/home</code>.</div>
+  <div class="ex-def"><b>Protocolo.</b> Parte inicial, antes de <code>://</code>. Con <code>https</code> la comunicación va cifrada; eso protege lo que envías, pero no dice nada de quién es la web.</div>
+  <div class="ex-def"><b>Nombre del servidor.</b> Todo lo que hay entre <code>://</code> y la primera barra: <code>www.roblox.com</code>.</div>
+  <div class="ex-def"><b>Dominio.</b> Parte final del nombre del servidor: el nombre registrado más su terminación, como <code>roblox.com</code> o <code>juntadeandalucia.es</code>. Solo puede usarlo quien lo ha registrado. Se encuentra leyendo el nombre del servidor de derecha a izquierda.</div>
+  <div class="ex-def"><b>Subdominio.</b> Lo que va delante del dominio, separado por puntos: <code>www</code>, <code>accounts</code>… Lo elige libremente el dueño del dominio, así que un estafador puede poner delante el nombre de cualquier marca.</div>
+  <div class="ex-def"><b>Ruta.</b> Lo que va después de la primera barra. Indica la página concreta dentro de la web y también la elige el dueño.</div>
+  <div class="ex-def"><b>Acortador de enlaces.</b> Servicio que cambia una URL larga por otra corta, como <code>bit.ly/…</code>. Al acortarla, oculta el destino real.</div>
+  <div class="ex-def"><b>Dominio imitador.</b> Dominio registrado para parecerse a otro: cambia una letra por un número (<code>amaz0n</code>), usa letras que juntas parecen otra (<code>rn</code> por <code>m</code>) o añade palabras (<code>roblox-premios</code>).</div>
+</section>
+
+<section class="ex-bloque" aria-labelledby="h-sim">
+  <h2 id="h-sim"><span class="n">2</span>El desmontador de URLs</h2>
+  <p>Escribe cualquier URL y el desmontador te la separa en partes y te avisa de los trucos más habituales. Prueba con las del reto.</p>
+  <div class="ex-sim" id="sim">
+    <h3>🔬 Desmontador de URLs</h3>
+    <p><label for="u-in"><b>Pega o escribe una URL:</b></label>
+      <input type="text" id="u-in" value="https://caixabank.es.acceso-clientes.com/login" autocomplete="off" spellcheck="false"></p>
+    <div class="ex-res" id="u-out"></div>
+  </div>
+</section>
+
+<section class="ex-bloque" aria-labelledby="h-reto">
+  <h2 id="h-reto"><span class="n">3</span>El reto</h2>
+  <p>Primero clasifica las 10 URLs: legítima, trampa o «no se puede saber». Después contesta las 3 preguntas. Cada pregunta se contesta una sola vez.</p>
+  <h3 style="font-family:var(--cond);margin-top:8px">Las 10 URLs</h3>
+  <div data-grupo="urls"></div>
+  <h3 style="font-family:var(--cond);margin-top:14px">Preguntas</h3>
+  <div data-grupo="preg"></div>
+  <div class="ex-marcador">Puntos del reto: <b id="ex-puntos">0</b></div>
+</section>
+
+<section class="ex-bloque" aria-labelledby="h-informe">
+  <h2 id="h-informe"><span class="n">4</span>Tu informe</h2>
+  <p class="intro-informe">Mínimo 12 palabras por respuesta. Se guarda en este navegador.</p>
+  <div class="informe-pregunta"><label for="inf-q1">1. Explica en tres pasos cómo compruebas si una URL es de fiar.</label><p class="ayuda">Escríbelo como instrucciones para un compañero.</p><textarea id="inf-q1" data-q="q1" placeholder="Escribe tu respuesta..."></textarea><div class="contador-palabras" id="cnt-q1">0 palabras</div></div>
+  <div class="informe-pregunta"><label for="inf-q2">2. ¿Qué truco de los que has visto te parece más difícil de detectar? ¿Por qué?</label><p class="ayuda">Pon un ejemplo inventado.</p><textarea id="inf-q2" data-q="q2" placeholder="Escribe tu respuesta..."></textarea><div class="contador-palabras" id="cnt-q2">0 palabras</div></div>
+  <div class="feedback" id="fb-informe"></div>
+  <div class="barra-acciones"><span></span><button type="button" class="btn-acad verde" onclick="Extra.terminar()">Recoger insignia ▸</button></div>
+</section>
+
+<section class="ex-bloque ex-insignia-zona" id="ex-insignia" hidden aria-labelledby="h-insignia">
+  <h2 id="h-insignia"><span class="n">5</span>Tu insignia</h2>
+  <div class="diploma-preview">
+    <div class="titulo-dp">Academia Cyber-IES</div>
+    <div class="sub-dp">Misión extra 4 · Leer una URL como un experto</div>
+    <div class="icono-dp">🔬</div>
+    <p class="body-dp" style="font-style:italic">Se acredita a</p>
+    <div class="nombres-dp"><span data-acad="nombre1">Agente</span> <span data-acad="nombre2"></span></div>
+    <div class="insignia">Lector de URLs</div>
+    <div class="resumen-dp"><div><span>Puntos del reto:</span> <span id="res-puntos">—</span></div></div>
+    <div class="codigo-final" id="cod-final">CÓDIGO: ————</div>
+  </div>
+  <div class="barra-acciones centro">
+    <button type="button" class="btn-acad oro" onclick="Extra.descargar()">📥 Descargar insignia (PNG)</button>
+    <a class="btn-acad secundario" href="../index.html#extra">⭐ Volver a las misiones extra</a>
+  </div>
+</section>
+
+</div>
+</main>
+
+<footer style="text-align:center;padding:30px 14px 50px;color:var(--t2);font-size:.85rem">
+  IES Jiménez de Quesada · Santa Fe (Granada)<br>
+  Academia Cyber-IES · Misiones extra · Curso 2026-27 · Manuel Alonso Herrera
+</footer>
+<script src="../../../assets/js/common.js"></script>
+<script src="../assets/js/academia.js"></script>
+<script src="extra.js"></script>
+<script>
+(function () {
+  var DOS = ['com.es', 'org.es', 'gob.es', 'edu.es', 'nom.es', 'co.uk', 'org.uk', 'com.mx', 'com.ar'];
+  var CORTOS = ['bit.ly', 'tinyurl.com', 't.co', 'cutt.ly', 'is.gd', 'ow.ly', 'goo.gl', 'shorturl.at'];
+  var MARCAS = ['caixabank', 'santander', 'bbva', 'google', 'microsoft', 'amazon', 'paypal', 'netflix', 'roblox', 'instagram', 'tiktok', 'whatsapp', 'apple', 'juntadeandalucia', 'correos', 'steam', 'epicgames', 'fortnite'];
+  function esc(s) { return s.replace(/[&<>"]/g, function (c) { return {'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]; }); }
+  function analiza(u) {
+    u = u.trim();
+    var m = u.match(/^([a-z]+):\/\/([^\/:?#]+)(.*)$/i);
+    if (!m) return '<b>No parece una URL completa.</b> Tiene que empezar por <code>https://</code> o <code>http://</code>.';
+    var prot = m[1].toLowerCase(), host = m[2].toLowerCase(), ruta = m[3] || '/';
+    var p = host.split('.'), n = DOS.indexOf(p.slice(-2).join('.')) >= 0 ? 3 : 2;
+    var dom = p.slice(-n).join('.'), sub = p.slice(0, -n).join('.');
+    var nombre = p[p.length - n];
+    var avisos = [];
+    if (prot !== 'https') avisos.push('No usa <b>https</b>: la comunicación no va cifrada.');
+    if (CORTOS.indexOf(host) >= 0) avisos.push('Es un <b>acortador</b>: no se ve a qué web lleva de verdad.');
+    MARCAS.forEach(function (mk) { if (sub.indexOf(mk) >= 0 && nombre.indexOf(mk) < 0) avisos.push('La marca <b>' + mk + '</b> está en el subdominio, no en el dominio: es un disfraz.'); });
+    if (/[0-9]/.test(nombre) && /[a-z]/.test(nombre)) avisos.push('El nombre del dominio mezcla letras y números: puede imitar letras (0 por o, 1 por l).');
+    if (nombre.indexOf('rn') >= 0) avisos.push('Contiene «rn», que a simple vista parece una «m».');
+    if (nombre.indexOf('-') >= 0) avisos.push('El dominio lleva guiones: las marcas grandes casi nunca los usan en su dominio principal.');
+    return 'Protocolo: <b>' + esc(prot) + '</b><br>Nombre del servidor completo: <b>' + esc(host) + '</b><br>' +
+      'Subdominio: <b>' + (sub ? esc(sub) : '(ninguno)') + '</b><br>' +
+      '<span style="font-size:1.1rem">Dominio: <b style="background:#FFF3C4;padding:1px 6px;border-radius:4px">' + esc(dom) + '</b></span><br>' +
+      'Ruta: <b>' + esc(ruta) + '</b>' +
+      (avisos.length ? '<div style="margin-top:8px;color:#B71C1C">🚩 ' + avisos.join('<br>🚩 ') + '</div>' : '<div style="margin-top:8px;color:#2E7D32">Sin trucos visibles. Aun así, comprueba que el dominio es el oficial de quien dice ser.</div>');
+  }
+  var inp = document.getElementById('u-in');
+  function pinta() { document.getElementById('u-out').innerHTML = analiza(inp.value); }
+  inp.addEventListener('input', pinta); pinta();
+})();
+
+const CFG = {
+ "id": "m04",
+ "num": 4,
+ "titulo": "Leer una URL como un experto",
+ "archivo": "urls",
+ "icono": "🔬",
+ "insignia": "Lector de URLs",
+ "frase": "El dominio se lee por el final",
+ "grupos": {
+  "urls": [
+   {
+    "p": "<code>https://www.caixabank.es/particular/home</code>",
+    "ops": [
+     "✅ Legítima",
+     "🚩 Trampa",
+     "❓ No se puede saber"
+    ],
+    "ok": 0,
+    "explica": "El dominio es caixabank.es, el oficial del banco."
+   },
+   {
+    "p": "<code>https://caixabank.es.acceso-clientes.com/login</code>",
+    "ops": [
+     "✅ Legítima",
+     "🚩 Trampa",
+     "❓ No se puede saber"
+    ],
+    "ok": 1,
+    "explica": "El dominio es acceso-clientes.com. «caixabank.es» es solo un subdominio puesto delante para engañar."
+   },
+   {
+    "p": "<code>https://rnicrosoft.com/cuenta</code>",
+    "ops": [
+     "✅ Legítima",
+     "🚩 Trampa",
+     "❓ No se puede saber"
+    ],
+    "ok": 1,
+    "explica": "Pone «rn» y no «m»: rnicrosoft.com imita a microsoft.com."
+   },
+   {
+    "p": "<code>https://amaz0n-ofertas.es/premio</code>",
+    "ops": [
+     "✅ Legítima",
+     "🚩 Trampa",
+     "❓ No se puede saber"
+    ],
+    "ok": 1,
+    "explica": "Lleva un cero en lugar de la «o», y el dominio no es amazon.es."
+   },
+   {
+    "p": "<code>https://accounts.google.com/signin</code>",
+    "ops": [
+     "✅ Legítima",
+     "🚩 Trampa",
+     "❓ No se puede saber"
+    ],
+    "ok": 0,
+    "explica": "El dominio es google.com; «accounts» es un subdominio de Google."
+   },
+   {
+    "p": "<code>https://bit.ly/3xR9tQe</code>",
+    "ops": [
+     "✅ Legítima",
+     "🚩 Trampa",
+     "❓ No se puede saber"
+    ],
+    "ok": 2,
+    "explica": "Es un acortador: no se ve a dónde lleva. Hay que desconfiar y no pulsar si no sabes quién te lo manda."
+   },
+   {
+    "p": "<code>https://www.juntadeandalucia.es/educacion</code>",
+    "ops": [
+     "✅ Legítima",
+     "🚩 Trampa",
+     "❓ No se puede saber"
+    ],
+    "ok": 0,
+    "explica": "El dominio es juntadeandalucia.es, el oficial."
+   },
+   {
+    "p": "<code>https://juntadeandalucia.es-ayudas.info/solicitud</code>",
+    "ops": [
+     "✅ Legítima",
+     "🚩 Trampa",
+     "❓ No se puede saber"
+    ],
+    "ok": 1,
+    "explica": "El dominio es es-ayudas.info. Lo de delante es un subdominio inventado."
+   },
+   {
+    "p": "<code>https://www.roblox.com.free-robux.gift/</code>",
+    "ops": [
+     "✅ Legítima",
+     "🚩 Trampa",
+     "❓ No se puede saber"
+    ],
+    "ok": 1,
+    "explica": "El dominio es free-robux.gift. «roblox.com» va delante para despistar."
+   },
+   {
+    "p": "<code>https://www.roblox.com/home</code>",
+    "ops": [
+     "✅ Legítima",
+     "🚩 Trampa",
+     "❓ No se puede saber"
+    ],
+    "ok": 0,
+    "explica": "El dominio es roblox.com, el oficial."
+   }
+  ],
+  "preg": [
+   {
+    "p": "¿Cuál es el dominio de <code>https://ayuda.netflix.com/es/node/123</code>?",
+    "ops": [
+     "ayuda.netflix.com",
+     "netflix.com",
+     "es",
+     "node"
+    ],
+    "ok": 1,
+    "explica": "Se lee el final de lo que hay antes de la primera barra: netflix.com."
+   },
+   {
+    "p": "¿Qué parte de una URL nunca puede inventarse un estafador?",
+    "ops": [
+     "Las palabras «login» o «seguro»",
+     "El dominio de la marca auténtica",
+     "El subdominio",
+     "La ruta"
+    ],
+    "ok": 1,
+    "explica": "Subdominios y rutas los pone quien quiere. El dominio de la marca solo lo controla la marca."
+   },
+   {
+    "p": "Te llega un enlace acortado de alguien que no conoces. ¿Qué haces?",
+    "ops": [
+     "Lo reenvío a mis amigos",
+     "Lo abro en modo incógnito",
+     "Lo abro para ver qué es",
+     "No lo abro"
+    ],
+    "ok": 3,
+    "explica": "Un acortador esconde el destino. Si no sabes quién lo manda ni a dónde va, no se pulsa."
+   }
+  ]
+ }
+};
+if (typeof EXTRA_HOOKS !== "undefined") Object.assign(CFG, EXTRA_HOOKS);
+if (document.readyState !== "loading") Extra.init(CFG); else document.addEventListener("DOMContentLoaded", function () { Extra.init(CFG); });
+</script>
+<script data-goatcounter="https://malonso72.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

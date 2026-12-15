@@ -84,6 +84,35 @@ el alumnado recorre por parejas, con su progreso guardado en el navegador.
 - Se edita **a mano** (no hay generador) y por eso tiene su propio test:
   `documentacion/pruebas-t3/` (`node test_academia.js`).
 
+## Orden de los trimestres (curso 2026-27)
+
+Desde diciembre de 2026 el orden es **T1 Scratch, T2 Ciberseguridad, T3 micro:bit**. Las carpetas
+conservan su nombre (`t2-microbit`, `t3-ciberseguridad`) para no romper direcciones; el orden se ve
+en la portada y en las situaciones de aprendizaje de Moodle. El 2.º trimestre tiene 20 clases
+(martes y miércoles, del 12 de enero al 17 de marzo de 2027) para las 18 sesiones.
+
+## Misiones extra de Ciberseguridad (voluntarias)
+
+Ocho misiones en `trimestres/t3-ciberseguridad/extra/` (m01–m08), enlazadas desde el índice de la
+Academia, apartado «Misiones extra». Son voluntarias y para todo el grupo: el que termina antes la
+sesión o quiere ir más allá. Son también el **programa de profundización** del alumno que lo pidió.
+
+| Misión | Tema | Tras |
+|---|---|---|
+| M1 | ¿Cuánto se tarda en romper una contraseña? (combinaciones, fuerza bruta) | S02 |
+| M2 | El cifrado César | S02 |
+| M3 | Romper un código contando letras (análisis de frecuencias) | S03 |
+| M4 | Leer una URL como un experto | S03 |
+| M5 | Las apps que piden demasiado (permisos) | S07 |
+| M6 | Me han robado la cuenta (plan de rescate) | S10 |
+| M7 | Rescate digital (ransomware y copias de seguridad) | S17 |
+| M8 | Diseña una misión para tu clase | S18 |
+
+Cada misión: lo que hay que saber, un simulador, un reto autocorregido, un informe y la insignia
+PNG con la puntuación. Se entregan en **una sola tarea opcional de Moodle** («Misiones extra»), sin
+calificación propia: suben nota a criterio del profesor y nunca restan. Se generan con
+`documentacion/generadores-extra/gen_extra.py`; las soluciones están en `_soluciones/extra-soluciones.md`.
+
 ## Criterios de evaluación
 
 Pendientes de concretar según los descriptores LOMLOE de Andalucía para

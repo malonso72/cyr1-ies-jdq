@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#5B3D9B">
+<link rel="icon" type="image/svg+xml" href="../../../favicon.svg">
+<title>Misión extra 8 · Diseña una misión para tu clase · Academia Cyber-IES</title>
+<link rel="canonical" href="https://cyr1-ies-jdq.malonso72.workers.dev/trimestres/t3-ciberseguridad/extra/m08.html">
+<meta name="description" content="Misión extra 8 de la Academia Cyber-IES: diseñar un caso de ciberseguridad ficticio con pistas y solución.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@300;400;500;600;700&family=Barlow+Condensed:wght@600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../assets/css/common.css">
+<link rel="stylesheet" href="../assets/css/academia.css">
+<link rel="stylesheet" href="extra.css">
+</head>
+<body>
+<a href="#main-content" class="skip-link">Saltar al contenido principal</a>
+
+<header class="curso-hd">
+  <span class="curso-sb">Academia Cyber-IES · Misión extra 8</span>
+</header>
+
+<nav class="curso-navcross" role="navigation">
+  <a href="../../../index.html"><span>🏠</span><span class="nc-lbl">Índice</span></a>
+  <span class="nc-sep">·</span>
+  <a href="../index.html#extra"><span>🎓</span><span class="nc-lbl">Academia</span></a>
+  <span class="nc-sep">·</span>
+  <span class="nc-current"><span>🛠️</span><span class="nc-lbl">Extra 8 · Diseña una misión</span></span>
+</nav>
+
+<main id="main-content">
+<section class="acad-hero">
+  <div class="acad-num">⭐ MISIÓN EXTRA 8 DE 8 · VOLUNTARIA · DESPUÉS DE LA S18</div>
+  <h1>Diseña una misión para tu clase</h1>
+  <p class="acad-sub">Has resuelto muchos casos. Ahora te toca crear uno: una trampa inventada, con sus pistas y su solución, que el profesor podrá usar con tus compañeros.</p>
+</section>
+
+<div class="acad-main">
+
+<div class="ex-nota"><strong>⭐ Misión voluntaria.</strong> Puedes hacerla en clase si terminas antes la sesión, o en casa. Se hace en este orden: lees, pruebas el simulador, resuelves el reto, escribes el informe y descargas tu insignia. La insignia se sube a la tarea «Misiones extra» de Moodle.</div>
+
+<div class="acad-identidad">
+  <div class="pareja">
+    <div><label for="nombre1">Tu nombre</label><input type="text" id="nombre1" data-acad="nombre1" placeholder="Nombre y apellido"></div>
+    <div><label for="nombre2">Compañero/a (si la hacéis en pareja)</label><input type="text" id="nombre2" data-acad="nombre2" placeholder="Opcional"></div>
+  </div>
+</div>
+
+<section class="ex-bloque" aria-labelledby="h-saber">
+  <h2 id="h-saber"><span class="n">1</span>Lo que necesitas saber</h2>
+  <div class="ex-def"><b>Caso de práctica.</b> Situación inventada que se parece a una real y sirve para entrenar a otros a reconocer un ataque sin correr ningún riesgo.</div>
+  <div class="ex-def"><b>Verosimilitud.</b> Cualidad de lo que parece real. Un caso verosímil usa el tipo de mensajes, webs o publicaciones que de verdad llegan a los alumnos.</div>
+  <div class="ex-def"><b>Señal de alarma.</b> Detalle que delata la trampa: urgencia, premio demasiado bueno, dominio falso, petición de datos o dinero, remitente desconocido, faltas de ortografía… Son las que has visto en las sesiones.</div>
+  <div class="ex-def"><b>Solución.</b> Lo que debería hacer la víctima y el motivo, explicado con las señales de alarma del caso.</div>
+  <div class="ex-def"><b>Datos ficticios.</b> Nombres, cuentas, teléfonos y webs inventados. Un caso de práctica nunca usa datos de personas o empresas reales.</div>
+</section>
+
+<section class="ex-bloque" aria-labelledby="h-sim">
+  <h2 id="h-sim"><span class="n">2</span>El taller de misiones</h2>
+  <div class="ex-sim" id="sim">
+    <h3>🛠️ Taller de misiones</h3>
+    <p>Rellena las cinco partes. Debajo verás cómo la verán tus compañeros. Todo debe ser <b>inventado</b>: ni nombres ni datos de personas reales.</p>
+    <p><label for="d-tit"><b>1. Título del caso</b></label><input type="text" id="d-tit" placeholder="Ej.: El premio que nadie ganó"></p>
+    <p><label for="d-sit"><b>2. La situación</b> (qué le pasa a quién, inventado)</label><textarea id="d-sit" rows="3"></textarea></p>
+    <p><label for="d-msg"><b>3. El mensaje, la web o la publicación sospechosa</b> (tal como lo vería la víctima)</label><textarea id="d-msg" rows="3"></textarea></p>
+    <p><label for="d-pis"><b>4. Las pistas</b>: al menos tres señales de que es una trampa, una por línea</label><textarea id="d-pis" rows="3"></textarea></p>
+    <p><label for="d-sol"><b>5. La solución</b>: qué debería hacer la víctima y por qué</label><textarea id="d-sol" rows="3"></textarea></p>
+    <p><button type="button" class="btn-acad" id="d-comp">✔ Revisar mi misión</button>
+       <button type="button" class="btn-acad secundario" id="d-txt">📄 Descargar mi misión (texto)</button></p>
+    <div class="feedback" id="fb-dis"></div>
+    <div class="ex-res" id="d-prev"></div>
+  </div>
+</section>
+
+<section class="ex-bloque" aria-labelledby="h-reto">
+  <h2 id="h-reto"><span class="n">3</span>El reto</h2>
+  <p>Primero completa tu misión en el taller y pulsa «Revisar mi misión»: cada parte completa vale 1 punto, hasta 5. Después contesta las 3 preguntas. Cada pregunta se contesta una sola vez.</p>
+  <div data-grupo="preg"></div>
+  <div class="ex-marcador">Puntos del reto: <b id="ex-puntos">0</b></div>
+</section>
+
+<section class="ex-bloque" aria-labelledby="h-informe">
+  <h2 id="h-informe"><span class="n">4</span>Tu informe</h2>
+  <p class="intro-informe">Mínimo 12 palabras por respuesta. Se guarda en este navegador.</p>
+  <div class="informe-pregunta"><label for="inf-q1">1. ¿Qué sesión de la Academia te ha inspirado tu caso y qué querías que aprendieran tus compañeros?</label><p class="ayuda">Nombra la sesión y la idea principal.</p><textarea id="inf-q1" data-q="q1" placeholder="Escribe tu respuesta..."></textarea><div class="contador-palabras" id="cnt-q1">0 palabras</div></div>
+  <div class="informe-pregunta"><label for="inf-q2">2. ¿Qué ha sido lo más difícil de diseñar la misión: la situación, el mensaje o las pistas? ¿Por qué?</label><p class="ayuda">Cuenta cómo lo resolviste.</p><textarea id="inf-q2" data-q="q2" placeholder="Escribe tu respuesta..."></textarea><div class="contador-palabras" id="cnt-q2">0 palabras</div></div>
+  <div class="feedback" id="fb-informe"></div>
+  <div class="barra-acciones"><span></span><button type="button" class="btn-acad verde" onclick="Extra.terminar()">Recoger insignia ▸</button></div>
+</section>
+
+<section class="ex-bloque ex-insignia-zona" id="ex-insignia" hidden aria-labelledby="h-insignia">
+  <h2 id="h-insignia"><span class="n">5</span>Tu insignia</h2>
+  <div class="diploma-preview">
+    <div class="titulo-dp">Academia Cyber-IES</div>
+    <div class="sub-dp">Misión extra 8 · Diseña una misión para tu clase</div>
+    <div class="icono-dp">🛠️</div>
+    <p class="body-dp" style="font-style:italic">Se acredita a</p>
+    <div class="nombres-dp"><span data-acad="nombre1">Agente</span> <span data-acad="nombre2"></span></div>
+    <div class="insignia">Diseñador de Misiones</div>
+    <div class="resumen-dp"><div><span>Puntos del reto:</span> <span id="res-puntos">—</span></div></div>
+    <div class="codigo-final" id="cod-final">CÓDIGO: ————</div>
+  </div>
+  <div class="barra-acciones centro">
+    <button type="button" class="btn-acad oro" onclick="Extra.descargar()">📥 Descargar insignia (PNG)</button>
+    <a class="btn-acad secundario" href="../index.html#extra">⭐ Volver a las misiones extra</a>
+  </div>
+</section>
+
+</div>
+</main>
+
+<footer style="text-align:center;padding:30px 14px 50px;color:var(--t2);font-size:.85rem">
+  IES Jiménez de Quesada · Santa Fe (Granada)<br>
+  Academia Cyber-IES · Misiones extra · Curso 2026-27 · Manuel Alonso Herrera
+</footer>
+<script src="../../../assets/js/common.js"></script>
+<script src="../assets/js/academia.js"></script>
+<script src="extra.js"></script>
+<script>
+let ds8 = { puntos: 0, hecho: false };
+const EXTRA_HOOKS = {
+  extraTotal: 5,
+  extraPuntos: function () { return ds8.puntos; },
+  extraHecho: function () { return ds8.hecho; }
+};
+(function () {
+  var ids = ['d-tit', 'd-sit', 'd-msg', 'd-pis', 'd-sol'];
+  var nombres = ['el título', 'la situación', 'el mensaje sospechoso', 'las pistas', 'la solución'];
+  var datos = Academia.getSesion('m08');
+  function esc(s) { return s.replace(/[&<>"]/g, function (c) { return {'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]; }); }
+  function val(i) { return document.getElementById(i).value.trim(); }
+  function pinta() {
+    var pistas = val('d-pis').split('\n').filter(function (l) { return l.trim(); });
+    document.getElementById('d-prev').innerHTML = '<b>Vista previa · así lo verán tus compañeros</b><br><br>' +
+      '<b style="font-size:1.1rem">🕵️ ' + esc(val('d-tit') || 'Título del caso') + '</b><br>' + esc(val('d-sit') || 'La situación…') +
+      '<div style="border:1px dashed var(--acad-violeta);border-radius:8px;padding:8px 10px;margin:8px 0;background:#fff">' + esc(val('d-msg') || 'El mensaje sospechoso…').replace(/\n/g, '<br>') + '</div>' +
+      '<b>¿Es una trampa? ¿Qué harías?</b><details style="margin-top:6px"><summary>Ver la solución</summary>' +
+      (pistas.length ? '<ul>' + pistas.map(function (p) { return '<li>' + esc(p) + '</li>'; }).join('') + '</ul>' : '') + esc(val('d-sol')) + '</details>';
+  }
+  ids.forEach(function (i) {
+    var e = document.getElementById(i);
+    if (datos[i]) e.value = datos[i];
+    e.addEventListener('input', function () { Academia.setSesion('m08', { [i]: e.value }); pinta(); });
+  });
+  document.getElementById('d-comp').addEventListener('click', function () {
+    var falta = [], pts = 0;
+    ids.forEach(function (i, k) {
+      var v = val(i), ok;
+      if (i === 'd-tit') ok = v.length >= 6;
+      else if (i === 'd-pis') ok = v.split('\n').filter(function (l) { return l.trim().length >= 6; }).length >= 3;
+      else ok = Academia.respuestaInformeValida(v, 10).ok;
+      if (ok) pts++; else falta.push(nombres[k]);
+    });
+    ds8.puntos = pts; ds8.hecho = pts === 5;
+    Academia.mostrarFeedback(document.getElementById('fb-dis'), ds8.hecho ? 'bien' : 'mal',
+      '<span class="et">' + pts + ' / 5 partes completas</span>' + (ds8.hecho ? 'Tu misión está lista. Descárgala en texto y súbela a Moodle junto con la insignia.'
+        : 'Te falta completar: ' + falta.join(', ') + '. Las pistas, tres como mínimo, una por línea.'));
+    Extra.actualizar();
+  });
+  document.getElementById('d-txt').addEventListener('click', function () {
+    var t = 'MISIÓN DISEÑADA POR: ' + (Academia.getNombre1() || '') + (Academia.getNombre2() ? ' y ' + Academia.getNombre2() : '') + '\n\n' +
+      'TÍTULO: ' + val('d-tit') + '\n\nSITUACIÓN:\n' + val('d-sit') + '\n\nMENSAJE SOSPECHOSO:\n' + val('d-msg') +
+      '\n\nPISTAS:\n' + val('d-pis') + '\n\nSOLUCIÓN:\n' + val('d-sol') + '\n';
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([t], { type: 'text/plain;charset=utf-8' }));
+    a.download = 'M08-mi-mision-' + (Academia.getNombre1() || 'agente').replace(/\s+/g, '_') + '.txt';
+    document.body.appendChild(a); a.click(); a.remove();
+  });
+  pinta();
+})();
+
+const CFG = {
+ "id": "m08",
+ "num": 8,
+ "titulo": "Diseña una misión para tu clase",
+ "archivo": "disena",
+ "icono": "🛠️",
+ "insignia": "Diseñador de Misiones",
+ "frase": "Quien sabe crear la trampa, sabe evitarla",
+ "grupos": {
+  "preg": [
+   {
+    "p": "¿Qué hace que un caso de práctica sea bueno?",
+    "ops": [
+     "Que la situación sea creíble y las pistas se puedan encontrar",
+     "Que tenga muchísimo texto",
+     "Que sea imposible de resolver"
+    ],
+    "ok": 0,
+    "explica": "Un buen caso se parece a la realidad y se puede resolver con lo aprendido."
+   },
+   {
+    "p": "En tu caso, ¿qué datos personales puedes usar?",
+    "ops": [
+     "Solo datos inventados",
+     "Los míos",
+     "Los de un compañero de clase"
+    ],
+    "ok": 0,
+    "explica": "Un caso de práctica nunca lleva datos reales de nadie."
+   },
+   {
+    "p": "¿Para qué sirve la explicación final de la solución?",
+    "ops": [
+     "Para nada",
+     "Para que el caso sea más largo",
+     "Para que el compañero aprenda por qué era una trampa"
+    ],
+    "ok": 2,
+    "explica": "Sin la explicación el compañero sabe si acertó, pero no aprende a reconocer la próxima trampa."
+   }
+  ]
+ }
+};
+if (typeof EXTRA_HOOKS !== "undefined") Object.assign(CFG, EXTRA_HOOKS);
+if (document.readyState !== "loading") Extra.init(CFG); else document.addEventListener("DOMContentLoaded", function () { Extra.init(CFG); });
+</script>
+<script data-goatcounter="https://malonso72.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

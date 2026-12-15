@@ -67,3 +67,19 @@ Y dos decisiones que tomé por mi cuenta:
 - **S12-alt y S13 no se completan con un informe genérico** porque piden palabras clave del
   tema. No es un fallo, es a propósito, así que el test sólo exige que la página diga qué
   falta en vez de quedarse callada.
+
+## 2026-12-15 · Ciberseguridad pasa al 2.º trimestre y llegan las Misiones extra
+
+- **Orden de los trimestres**: Scratch, Ciberseguridad, micro:bit. Manuel estaba cansado de bloques
+  y Ciberseguridad ya estaba hecha. Solo cambian la portada y Moodle; las carpetas no, para no
+  romper direcciones.
+- **Revisión de las 18 sesiones** para el 2.º trimestre: edades de los casos ajustadas a 2027,
+  S04 rehecha con la huella digital ficticia de Sofía (sin que el alumnado use sus cuentas reales),
+  y las correcciones de una revisión externa (dominio en S03, nombres de Interland en español,
+  deepfakes centrados en verificar el origen, caso simulado en S15, S12 sin volver al principio).
+- **Se mantiene el todo o nada** y el «vuelves al principio» en el resto de sesiones: el curso
+  pasado funcionó y obliga a terminar.
+- **Misiones extra (m01–m08)**: el programa de profundización de un alumno se publica como
+  misiones voluntarias para todos, así no se le señala y sirve a quien termina antes. Generador
+  propio (`generadores-extra/`) y comprobación en `pruebas-t3/test_academia.js`.
+
