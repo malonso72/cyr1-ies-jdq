@@ -366,7 +366,7 @@ function descargarInsignia() {
   const datos = Academia.getSesion(SESION_ID);
   Academia.descargarDiploma({
     titulo: 'Guardián de la Privacidad',
-    subtitulo: 'Sesión 12 · Tribunal Digital · Promoción 2026',
+    subtitulo: 'Sesión 12 (alt) · Tribunal Digital · Promoción 2026',
     icono: '⚖️',
     insignia: 'Guardián de la Privacidad',
     nombres: [n1, n2],

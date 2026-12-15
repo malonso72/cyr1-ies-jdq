@@ -365,7 +365,7 @@ function descargarInsignia() {
   var perfecto = (datos.segundas === 0);
   Academia.descargarDiploma({
     titulo: 'Escudo Digital',
-    subtitulo: 'Sesión 12 (alt) · Ciberacoso · Promoción 2026',
+    subtitulo: 'Sesión 12 · Ciberacoso · Promoción 2026',
     icono: '🛡️',
     insignia: perfecto ? 'Escudo Digital' : undefined,
     nombres: [n1, n2],

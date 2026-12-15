@@ -40,9 +40,9 @@ const CONCEPTOS = [
       "Iniciales o apodo es más seguro que nombre real."
     ],
     "quiz": {
-      "p": "¿Cuál de estas bios es MENOS arriesgada para una chica de 13 años?",
+      "p": "¿Cuál de estas bios es MENOS arriesgada para una chica de 14 años?",
       "opciones": [
-        "\"Lucía García · 13 años · Granada · IES Lorca 1ºB\"",
+        "\"Lucía García · 14 años · Granada · IES Lorca 3ºB\"",
         "\"L. · K-pop fan · 📍 Andalucía\"",
         "\"Lucía 2012 · cumpleañera el 12 de marzo\"",
         "\"Lucía García López\""
