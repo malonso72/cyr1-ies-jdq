@@ -60,5 +60,5 @@ h1,h2.hero{font-size:clamp(56px,10vw,140px);line-height:1;margin:.1em 0;text-ali
 </main>
 <div class="counter" id="c">01 / 15</div><div class="nav"><button type="button" aria-label="Diapositiva anterior" onclick="go(-1)">‹</button><button type="button" aria-label="Diapositiva siguiente" onclick="go(1)">›</button></div>
 <script>let s=0;const slides=[...document.querySelectorAll('.slide')];function show(){slides.forEach((x,i)=>x.classList.toggle('active',i===s));document.getElementById('c').textContent=String(s+1).padStart(2,'0')+' / '+String(slides.length).padStart(2,'0')}function go(d){s=Math.max(0,Math.min(slides.length-1,s+d));show()}document.addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();go(1)}if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();go(-1)}});show();</script>
-<script data-goatcounter="https://malonso72.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script data-goatcounter="https://malonso72.goatcounter.com/count" async src="https://gc.zgo.at/count.v5.js" crossorigin="anonymous" integrity="sha384-atnOLvQb9t+jTSipvd75X2yginT4PjVbqDdlJAmxMm+wYElFmeR6EmLP5bYeoRVQ"></script>
 </body></html>
