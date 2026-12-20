@@ -20,3 +20,6 @@ __pycache__/
 # Dependencias de Node. Estaban comprometidas (24 MB, y la copia de jsdom rota).
 # El test del taller instala jsdom en /tmp; aquí no hace falta nada.
 node_modules/
+
+# Estado local de wrangler dev (pruebas en local)
+.wrangler/
