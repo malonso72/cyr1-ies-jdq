@@ -145,3 +145,8 @@ details.criterios .criterios-body{padding:14px 18px;border:1px solid var(--bd);b
 .bg.filas .bc .bi{display:none}
 .bg.filas .bc .bk{color:var(--fil);font-weight:600;font-size:.98rem}
 .bg.filas .bc .bn{font-size:.82rem;color:#5E6B7C;line-height:1.38}
+/* ── Navegación entre sesiones y retos (anterior · índice · siguiente) en filas: icono visible y sin flecha (dic-2026) ── */
+.bg.filas.nav .bc{display:grid;grid-template-columns:auto 1fr;column-gap:10px;row-gap:1px;align-items:center;padding:.55em .95em}
+.bg.filas.nav .bc .bi{display:flex;grid-row:1/3;width:auto;height:auto;margin:0;background:none;box-shadow:none;font-size:1.15rem}
+.bg.filas.nav .bc::after{display:none}
+@media(min-width:600px){.bg.filas.nav{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px 12px}}
