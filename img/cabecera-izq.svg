@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" stroke-opacity=".34">
-<g transform="translate(2 22) scale(.82)">
+<g transform="translate(-18.0 21.5) scale(0.820)">
 <!-- bloques encajables -->
 <g transform="translate(40 50)"><path d="M0 0h20l4 5h12l4-5h80v24H40l-4 5H24l-4-5H0z"/><path d="M16 30h20l4 5h12l4-5h70v24H56l-4 5H40l-4-5H16z"/><path d="M16 60h20l4 5h12l4-5h50v24H56l-4 5H40l-4-5H16z"/><path d="M0 0v120h16M0 120h20l4 5h12l4-5h60v20H0z"/></g>
 <!-- candado -->
